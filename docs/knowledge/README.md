@@ -11,7 +11,7 @@ Each module has a section of its own: its full documentation, and the decisions 
 - [media-image](media-image/README.md)
 - [media-webp](media-webp/README.md)
 - [platform](platform/README.md)
-- [sundries-compose](sundries-compose/README.md)
+- [composables](composables/README.md)
 - [wayfinder](wayfinder/README.md)
 - [wayfinder-cache](wayfinder-cache/README.md)
 - [wayfinder-frame](wayfinder-frame/README.md)

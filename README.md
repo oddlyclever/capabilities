@@ -14,7 +14,7 @@ Some modules also build for native desktop, for command-line tools and desktop a
 |---|---|---|---|
 | `h3spatial`, `jsonlogic`, `media-webp`, `platform` | yes | yes | yes |
 | `media-image` | yes | no: no image codec in the operating system | no: same |
-| `sundries-compose` | yes | no: Compose UI does not build for it | no: same |
+| `composables` | yes | no: Compose UI does not build for it | no: same |
 | `wayfinder-cache` | yes | yes | yes |
 | `wayfinder` and every other `wayfinder-*` module | no: aughtone's format-readable does not build for it yet | no: Compose UI does not build for it | no: same |
 
@@ -34,7 +34,7 @@ Some modules also build for native desktop, for command-line tools and desktop a
 | [`platform`](platform) | What must exist once in a process: on Android, the application context and the activity in front, captured at start-up so no library has to ask for them; and `OsFamily`. |
 | [`media-image`](media-image) | Images downsized and encoded for an upload or a file, as WebP, JPEG or PNG, with the same call on every target. |
 | [`media-webp`](media-webp) | WebP encoding, lossy or lossless, with GPS position and capture time in the file; the same call on every target, with libwebp built in on Android and iOS. |
-| [`sundries-compose`](sundries-compose) | The Compose parts every app ends up writing for itself: `TextCopy`, text that copies itself, with the web fallback for plain http; modifier and test-tag helpers, colour and size conversions, window-size checks, glowing and shimmering text. |
+| [`composables`](composables) | The Compose parts every app ends up writing for itself: `TextCopy`, text that copies itself, with the web fallback for plain http; modifier and test-tag helpers, colour and size conversions, window-size checks, glowing and shimmering text. |
 
 ## How the modules are shaped
 

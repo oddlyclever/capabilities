@@ -73,6 +73,5 @@ include(":media-image")
 include(":h3spatial")
 include(":jsonlogic")
 
-// The Compose parts apps keep writing for themselves, TextCopy among them. Its package is com.oddlyclever.sundries,
-// not the com.oddlyclever.sundries.compose its name would give, by the maintainer's choice: see its README.
-include(":sundries-compose")
+// The Compose parts apps keep writing for themselves, TextCopy among them.
+include(":composables")

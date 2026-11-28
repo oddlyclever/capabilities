@@ -64,7 +64,7 @@ androidx-startup = "1.2.0"
 androidx-test-core = "1.7.0"
 # :media-image reads a photo's EXIF on Android, HEIC included: its orientation, location and capture time.
 androidx-exifinterface = "1.4.2"
-# :sundries-compose: Material 3 and its window-size classes, which are versioned apart from Compose Multiplatform.
+# :composables: Material 3 and its window-size classes, which are versioned apart from Compose Multiplatform.
 # material3 is an alpha on purpose: it is the release built against the Compose Multiplatform version above, so a
 # stable one would hold Compose back. Move it with every Compose bump.
 compose-material3 = "1.10.0-alpha05"
@@ -112,7 +112,7 @@ androidx-test-core = { module = "androidx.test:core", version.ref = "androidx-te
 
 # :media-image's Android EXIF reader.
 androidx-exifinterface = { module = "androidx.exifinterface:exifinterface", version.ref = "androidx-exifinterface" }
-# :media-image decodes and resizes on the web with <img> and <canvas>; :sundries-compose copies text there.
+# :media-image decodes and resizes on the web with <img> and <canvas>; :composables copies text there.
 kotlinx-browser = { module = "org.jetbrains.kotlinx:kotlinx-browser", version.ref = "kotlinxBrowser" }
 
 # H3 for :h3spatial: com.uber:h3 on the JVM, and Uber's own Android packaging of the same binding (ARM and ARM64) on
@@ -122,7 +122,7 @@ uber-h3-android = { module = "com.uber:h3-android", version.ref = "uberH3" }
 
 # :wayfinder's Compose UI tests of its map ornaments, at the Compose Multiplatform version.
 compose-ui-test = { module = "org.jetbrains.compose.ui:ui-test", version.ref = "compose-multiplatform" }
-# :sundries-compose exposes these as api: its helpers extend Compose's own types, and TextCopy is a Material component.
+# :composables exposes these as api: its helpers extend Compose's own types, and TextCopy is a Material component.
 compose-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "compose-multiplatform" }
 compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "compose-multiplatform" }
 compose-ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "compose-multiplatform" }
