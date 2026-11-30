@@ -1,6 +1,5 @@
 import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeTarget
 
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
@@ -10,17 +9,19 @@ plugins {
 
 group = libs.versions.group.get()
 version = libs.versions.versionName.get()
+// The artifactId, not the project's name `image`, names the Kotlin module and the KLIB, so they stay unique among a
+// consumer's libraries.
+base.archivesName = "media-image"
 
-// WebP encoding with metadata on every target. Android and the native targets encode with a libwebp built into this module and
-// committed (native/build-natives.sh); the JVM and the web encode with Skia's libwebp. Metadata is written in
-// common Kotlin, so it is the same everywhere.
+// Images downsized and encoded for an upload or a file: WebP through media-webp on every target, JPEG and PNG through
+// each platform's own encoder. On Android the application context comes from :platform.
 kotlin {
     jvmToolchain(libs.versions.javaVersion.get().toInt())
 
     jvm()
 
     android {
-        namespace = "${libs.versions.namespace.get()}.media.webp"
+        namespace = "${libs.versions.namespace.get()}.media.image"
         compileSdk = libs.versions.android.compileSdk.get().toInt()
         minSdk = libs.versions.android.minSdk.get().toInt()
 
@@ -28,16 +29,8 @@ kotlin {
             jvmTarget.set(JvmTarget.fromTarget(libs.versions.javaVersion.get()))
         }
 
-        optimization {
-            consumerKeepRules.apply {
-                publish = true
-                // libwebp_jni.so binds to NativeWebp by name.
-                file("consumer-rules.pro")
-            }
-        }
 
-        // No host test: the encoder is a native library that loads only on a device. The common tests run there
-        // instead, through the device test below.
+        // No host test: decoding and media-webp's encoder need a device. The common tests run there instead.
         withDeviceTestBuilder {
             sourceSetTreeName = "test"
         }.configure {
@@ -59,33 +52,39 @@ kotlin {
         binaries.executable()
     }
 
-    fun KotlinNativeTarget.libwebpCInterop() {
-        compilations.getByName("main").cinterops.create("libwebp") {
-            defFile(project.file("src/nativeInterop/cinterop/libwebp/libwebp.def"))
-            includeDirs(project.file("src/nativeInterop/cinterop/libwebp/headers"))
-            // libwebp.a is prebuilt per target and committed, like the Android .so files.
-            extraOpts("-libraryPath", project.file("src/nativeInterop/cinterop/libwebp/libs/$targetName").absolutePath)
-        }
-    }
-    iosArm64 { libwebpCInterop() }
-    iosSimulatorArm64 { libwebpCInterop() }
-    // Native desktop, for command-line tools and desktop apps built without a JVM. The same libwebp binding as iOS,
-    // built for each by native/build-natives.sh with Kotlin/Native's own toolchains; the encoder that calls it is in
-    // nativeMain, shared by every native target. No macosX64: Kotlin is retiring it.
-    macosArm64 { libwebpCInterop() }
-    linuxX64 { libwebpCInterop() }
-    linuxArm64 { libwebpCInterop() }
-    mingwX64 { libwebpCInterop() }
+    iosArm64()
+    iosSimulatorArm64()
+
+    // Native macOS, for command-line tools and desktop apps built without a JVM. It shares iOS's code in appleMain,
+    // which is ImageIO and Core Graphics only. No Linux or Windows: neither has an image codec in the operating system,
+    // so a native build there would need one bundled, which is a decision of its own. No macosX64: Kotlin is retiring it.
+    macosArm64()
 
     sourceSets {
+        commonMain {
+            dependencies {
+                implementation(project(":media:webp"))
+                implementation(libs.kotlinx.coroutines.core)
+            }
+        }
+        androidMain {
+            dependencies {
+                // The application context, so ImageProcessor() needs none passed in.
+                implementation(project(":platform"))
+                // A photo's orientation, location and capture time, from JPEG, PNG, WebP and HEIC.
+                implementation(libs.androidx.exifinterface)
+            }
+        }
         jvmMain {
             dependencies {
+                // Decoding, resizing, and JPEG and PNG encoding.
                 implementation(libs.skiko)
             }
         }
         webMain {
             dependencies {
-                implementation(libs.skiko)
+                // The DOM: <img> to decode and <canvas> to resize and encode.
+                implementation(libs.kotlinx.browser)
             }
         }
         commonTest {
@@ -97,11 +96,18 @@ kotlin {
         getByName("androidDeviceTest") {
             dependencies {
                 implementation(libs.kotlin.test)
+                implementation(libs.kotlinx.coroutines.test)
                 implementation(libs.androidx.test.ext.junit)
                 implementation(libs.androidx.test.runner)
             }
         }
-        // Skia's native library for this machine, which the JVM encoder needs at run time.
+        // Skia, which the web tests wait for before encoding WebP.
+        webTest {
+            dependencies {
+                implementation(libs.skiko)
+            }
+        }
+        // Skia's native library for this machine, which decoding and encoding need on the JVM.
         jvmTest {
             dependencies {
                 val os = System.getProperty("os.name").lowercase()
@@ -135,17 +141,6 @@ kotlin.sourceSets {
     getByName("wasmJsTest").resources.srcDir(unpackSkikoWasm)
 }
 
-// The published Android and iOS artifacts carry libwebp in object form, so its BSD licence and Google's patent grant
-// travel with them. A klib cannot carry extra files, so both go into META-INF of every jar this module publishes,
-// including the sources jar beside each klib. org.gradle.jvm.tasks.Jar, not the build-script default Jar: the Kotlin
-// plugin registers its sources jars as the base type, which the default (a subclass) would not match.
-tasks.withType<org.gradle.jvm.tasks.Jar>().configureEach {
-    metaInf {
-        from(layout.projectDirectory.file("native/libwebp/COPYING")) { rename { "LICENSE.libwebp" } }
-        from(layout.projectDirectory.file("native/libwebp/PATENTS")) { rename { "PATENTS.libwebp" } }
-    }
-}
-
 // Ships this library's agent skill in every sources jar, where a consumer's tooling reads it.
 tasks.withType<Zip>()
     .matching { it.name == "sourcesJar" || it.name.endsWith("SourcesJar") }
@@ -166,11 +161,11 @@ mavenPublishing {
         signAllPublications()
     }
 
-    coordinates(group.toString(), "media-webp", version.toString())
+    coordinates(group.toString(), "media-image", version.toString())
 
     pom {
-        name = "media-webp"
-        description = "WebP encoding for Kotlin Multiplatform, lossy or lossless, with GPS and capture-time metadata, the same on every target."
+        name = "media-image"
+        description = "Images downsized and encoded for an upload or a file, as WebP, JPEG or PNG, the same call on every target."
         inceptionYear = "2026"
         url = "https://github.com/oddlyclever/capabilities"
         licenses {
@@ -178,11 +173,6 @@ mavenPublishing {
                 name = "The Apache License, Version 2.0"
                 url = "https://www.apache.org/licenses/LICENSE-2.0"
                 distribution = "https://www.apache.org/licenses/LICENSE-2.0.txt"
-            }
-            license {
-                name = "libwebp: BSD 3-Clause License"
-                url = "https://github.com/webmproject/libwebp/blob/main/COPYING"
-                distribution = "repo"
             }
         }
         developers {

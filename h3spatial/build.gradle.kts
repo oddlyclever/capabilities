@@ -28,6 +28,14 @@ kotlin {
             jvmTarget.set(JvmTarget.fromTarget(libs.versions.javaVersion.get()))
         }
 
+        optimization {
+            consumerKeepRules.apply {
+                publish = true
+                // com.uber:h3-android's native library binds to com.uber.h3core classes by name, and the
+                // AAR ships no keep rules of its own.
+                file("consumer-rules.pro")
+            }
+        }
 
         // No withHostTest, although commonTest exists and AGP warns about it: the H3 binding loads a native library
         // that only exists on a device. The common tests run on Android through the device test below instead.

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Build :media-webp's prebuilt native libraries from the vendored libwebp.
+# Build :media:webp's prebuilt native libraries from the vendored libwebp.
 #
 #   libwebp_jni.so, the encoder and its JNI binding, one per Android ABI -> src/androidMain/jniLibs/<abi>/
 #   libwebp.a, the encoder for cinterop, one per Kotlin/Native target   -> src/nativeInterop/cinterop/libwebp/libs/<target>/

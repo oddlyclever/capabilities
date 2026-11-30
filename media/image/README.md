@@ -10,7 +10,7 @@ Images downsized and encoded for an upload or a file: a photo from the camera or
 implementation("com.oddlyclever:media-image:0.0.9")
 ```
 
-It depends on [media-webp](../media-webp), which encodes the WebP, and on Android on [platform](../platform), which supplies the application context, so `ImageProcessor()` needs nothing passed in. On the JVM it needs Skia's native library at run time, which a Compose desktop app already has; [How Each Target Works](../docs/knowledge/media-image/DOC-0015-how-each-target-works.md) says what anything else adds.
+It depends on [media-webp](../webp), which encodes the WebP, and on Android on [platform](../../platform), which supplies the application context, so `ImageProcessor()` needs nothing passed in. On the JVM it needs Skia's native library at run time, which a Compose desktop app already has; [How Each Target Works](../../docs/knowledge/media-image/DOC-0015-how-each-target-works.md) says what anything else adds.
 
 ## Use
 
@@ -37,12 +37,12 @@ when (val kind = imageKindOf(original)) {
 
 ## Documentation
 
-The full documentation is in the module's section of the [knowledge base](../docs/knowledge/media-image/README.md), which is mirrored to the repository's wiki:
+The full documentation is in the module's section of the [knowledge base](../../docs/knowledge/media-image/README.md), which is mirrored to the repository's wiki:
 
-- [Compressing an Image](../docs/knowledge/media-image/DOC-0013-compressing-an-image.md): every parameter, what `uri` may be, compressing from bytes, the typed failures, the fallback, and telling what an image is.
-- [Keeping Location and Capture Time](../docs/knowledge/media-image/DOC-0014-keeping-location-and-capture-time.md): what `keepMetadata` keeps and where it is written.
-- [How Each Target Works](../docs/knowledge/media-image/DOC-0015-how-each-target-works.md): the decoders and encoders on each target, and what each needs from the app.
-- [No Metadata Unless Asked](../docs/knowledge/media-image/ADR-0007-no-metadata-unless-asked.md), [The Format Asked For, or a Typed Failure](../docs/knowledge/media-image/ADR-0008-the-format-asked-for-or-a-typed-failure.md) and [WebP Through media-webp on Every Target](../docs/knowledge/media-image/ADR-0009-webp-through-media-webp-on-every-target.md): why the module is built the way it is.
+- [Compressing an Image](../../docs/knowledge/media-image/DOC-0013-compressing-an-image.md): every parameter, what `uri` may be, compressing from bytes, the typed failures, the fallback, and telling what an image is.
+- [Keeping Location and Capture Time](../../docs/knowledge/media-image/DOC-0014-keeping-location-and-capture-time.md): what `keepMetadata` keeps and where it is written.
+- [How Each Target Works](../../docs/knowledge/media-image/DOC-0015-how-each-target-works.md): the decoders and encoders on each target, and what each needs from the app.
+- [No Metadata Unless Asked](../../docs/knowledge/media-image/ADR-0007-no-metadata-unless-asked.md), [The Format Asked For, or a Typed Failure](../../docs/knowledge/media-image/ADR-0008-the-format-asked-for-or-a-typed-failure.md) and [WebP Through media-webp on Every Target](../../docs/knowledge/media-image/ADR-0009-webp-through-media-webp-on-every-target.md): why the module is built the way it is.
 
 ## For coding agents
 

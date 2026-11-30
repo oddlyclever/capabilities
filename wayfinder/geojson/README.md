@@ -1,6 +1,6 @@
 # wayfinder-geojson
 
-GeoJSON on a [wayfinder](../wayfinder) map, from text, from a URL, or already in [aughtone-types](https://github.com/aughtone/aughtone-types)' GeoJSON model.
+GeoJSON on a [wayfinder](..) map, from text, from a URL, or already in [aughtone-types](https://github.com/aughtone/aughtone-types)' GeoJSON model.
 
 **Targets:** JVM · Android · iOS (arm64, simulator) · JS · wasmJs
 
@@ -28,16 +28,16 @@ WayfinderMap(state, layers = listOf(basemap)) {
 }
 ```
 
-Points, lines and polygons are drawn, holes and multi-parts included, with one style per layer; below `minZoom` a layer is hidden, and `onFeatureClick` gets the `GeoFeature` tapped. A `GeoFeatureCollection` the app built or parsed itself goes to the `GeoJsonLayer` that takes one, with no text in between. Text that is not GeoJSON draws nothing rather than failing, and so does a `load` that returns null or throws, so a network failure costs the layer, never the app. GeoJSON from another library, such as [h3spatial](../h3spatial)'s cell outlines, comes in as text, so that library needs no dependency on wayfinder.
+Points, lines and polygons are drawn, holes and multi-parts included, with one style per layer; below `minZoom` a layer is hidden, and `onFeatureClick` gets the `GeoFeature` tapped. A `GeoFeatureCollection` the app built or parsed itself goes to the `GeoJsonLayer` that takes one, with no text in between. Text that is not GeoJSON draws nothing rather than failing, and so does a `load` that returns null or throws, so a network failure costs the layer, never the app. GeoJSON from another library, such as [h3spatial](../../h3spatial)'s cell outlines, comes in as text, so that library needs no dependency on wayfinder.
 
 ## Documentation
 
-The full documentation is in the module's section of the [knowledge base](../docs/knowledge/wayfinder-geojson/README.md), which is mirrored to the repository's wiki:
+The full documentation is in the module's section of the [knowledge base](../../docs/knowledge/wayfinder-geojson/README.md), which is mirrored to the repository's wiki:
 
-- [Drawing GeoJSON on a Map](../docs/knowledge/wayfinder-geojson/DOC-0036-drawing-geojson-on-a-map.md): drawing order, styles, `minZoom`, taps and attribution.
-- [Parsing and Loading GeoJSON](../docs/knowledge/wayfinder-geojson/DOC-0037-parsing-and-loading-geojson.md): what is parsed, properties and ids, why a layer shows nothing, and remote layers.
-- [GeoJSON Comes In as Text and Is Fetched by the App](../docs/knowledge/wayfinder-geojson/ADR-0018-geojson-comes-in-as-text-and-is-fetched-by-the-app.md): why the module is shaped the way it is.
-- [The GeoJSON Model Is aughtone-types'](../docs/knowledge/wayfinder-geojson/ADR-0022-the-geojson-model-is-aughtone-types.md): why the model is aughtone-types' and not map-view's.
+- [Drawing GeoJSON on a Map](../../docs/knowledge/wayfinder-geojson/DOC-0036-drawing-geojson-on-a-map.md): drawing order, styles, `minZoom`, taps and attribution.
+- [Parsing and Loading GeoJSON](../../docs/knowledge/wayfinder-geojson/DOC-0037-parsing-and-loading-geojson.md): what is parsed, properties and ids, why a layer shows nothing, and remote layers.
+- [GeoJSON Comes In as Text and Is Fetched by the App](../../docs/knowledge/wayfinder-geojson/ADR-0018-geojson-comes-in-as-text-and-is-fetched-by-the-app.md): why the module is shaped the way it is.
+- [The GeoJSON Model Is aughtone-types'](../../docs/knowledge/wayfinder-geojson/ADR-0022-the-geojson-model-is-aughtone-types.md): why the model is aughtone-types' and not map-view's.
 
 ## Third-party code
 

@@ -7,9 +7,9 @@ Maintainer notes for `media-webp`: where libwebp comes from, how the native libr
 
 ## What is vendored
 
-libwebp's encoder source is vendored under [`native/libwebp`](../../../media-webp/native/libwebp), unmodified, from the release recorded in [`native/PROVENANCE`](../../../media-webp/native/PROVENANCE): today v1.6.0, from the upstream repository at `https://github.com/webmproject/libwebp`. `PROVENANCE` records the tag and the commit it resolved to, and is rewritten by the update script; do not edit it by hand.
+libwebp's encoder source is vendored under [`native/libwebp`](../../../media/webp/native/libwebp), unmodified, from the release recorded in [`native/PROVENANCE`](../../../media/webp/native/PROVENANCE): today v1.6.0, from the upstream repository at `https://github.com/webmproject/libwebp`. `PROVENANCE` records the tag and the commit it resolved to, and is rewritten by the update script; do not edit it by hand.
 
-Only what the build needs is kept: the library sources under `src/` and `sharpyuv/`, and the licence, patent grant and authors list that must travel with anything built from them. Upstream's own build files are removed, since the module builds with its own [`CMakeLists.txt`](../../../media-webp/CMakeLists.txt). libwebp's container libraries, mux and demux, are removed too, because metadata is written in Kotlin; see [Metadata Written in Kotlin](ADR-0011-metadata-written-in-kotlin.md). The decoder is compiled, because parts of the encoder call into it.
+Only what the build needs is kept: the library sources under `src/` and `sharpyuv/`, and the licence, patent grant and authors list that must travel with anything built from them. Upstream's own build files are removed, since the module builds with its own [`CMakeLists.txt`](../../../media/webp/CMakeLists.txt). libwebp's container libraries, mux and demux, are removed too, because metadata is written in Kotlin; see [Metadata Written in Kotlin](ADR-0011-metadata-written-in-kotlin.md). The decoder is compiled, because parts of the encoder call into it.
 
 The Android and native libraries built from it are committed, so a consumer needs no NDK, CMake or network access. Gradle does not build them.
 
@@ -17,8 +17,8 @@ The Android and native libraries built from it are committed, so a consumer need
 
 | Script | What it does |
 |---|---|
-| [`native/update-source.sh`](../../../media-webp/native/update-source.sh) `v1.6.0` | replaces the vendored source with that upstream tag, wholesale, and rewrites `PROVENANCE` |
-| [`native/build-natives.sh`](../../../media-webp/native/build-natives.sh) | rebuilds `libwebp_jni.so` for each Android ABI and `libwebp.a` for each Kotlin/Native target, and copies the headers cinterop parses |
+| [`native/update-source.sh`](../../../media/webp/native/update-source.sh) `v1.6.0` | replaces the vendored source with that upstream tag, wholesale, and rewrites `PROVENANCE` |
+| [`native/build-natives.sh`](../../../media/webp/native/build-natives.sh) | rebuilds `libwebp_jni.so` for each Android ABI and `libwebp.a` for each Kotlin/Native target, and copies the headers cinterop parses |
 
 `update-source.sh` replaces each file it writes wholesale, so a local edit to the vendored source is lost on the next update.
 
@@ -37,7 +37,7 @@ The Android and native libraries built from it are committed, so a consumer need
 
 ## The Android binding
 
-The JNI binding is [`native/jni/webp_jni.c`](../../../media-webp/native/jni/webp_jni.c), over libwebp's simple encoding API. Its methods are registered by name in `JNI_OnLoad`, against the class named in one place, `WEBP_JNI_CLASS`, rather than found by `Java_<package>_<class>_<method>` symbol names. A mismatch then fails loudly when the library loads instead of at the first call. Renaming or moving `NativeWebp` means changing that name, rebuilding the libraries, and updating the keep rule in `consumer-rules.pro`.
+The JNI binding is [`native/jni/webp_jni.c`](../../../media/webp/native/jni/webp_jni.c), over libwebp's simple encoding API. Its methods are registered by name in `JNI_OnLoad`, against the class named in one place, `WEBP_JNI_CLASS`, rather than found by `Java_<package>_<class>_<method>` symbol names. A mismatch then fails loudly when the library loads instead of at the first call. Renaming or moving `NativeWebp` means changing that name, rebuilding the libraries, and updating the keep rule in `consumer-rules.pro`.
 
 The Android build exports only `JNI_OnLoad`: libwebp's functions are compiled with hidden visibility and `WEBP_EXTERN` redefined, so another libwebp in the same app cannot be bound in their place. It links with a 16 KB maximum page size, `--no-undefined` and section garbage collection.
 

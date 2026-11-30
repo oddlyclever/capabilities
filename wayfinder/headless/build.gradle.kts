@@ -5,6 +5,9 @@ plugins {
 
 group = libs.versions.group.get()
 version = libs.versions.versionName.get()
+// The artifactId, not the project's name `headless`, names the Kotlin module and the KLIB, so they stay unique among a
+// consumer's libraries.
+base.archivesName = "wayfinder-headless"
 
 // Map images on a server: one call from coordinates to WebP or PNG bytes. JVM only, deliberately: it exists to bundle
 // Skia's native libraries for the platforms servers run on, which only the JVM loads. Devices use wayfinder-frame.
@@ -13,10 +16,10 @@ kotlin {
 }
 
 dependencies {
-    api(project(":wayfinder-frame"))
+    api(project(":wayfinder:frame"))
     // api: renderMapImage takes a VectorStyle, and MapStyles is where a caller gets one.
-    api(project(":wayfinder-vector"))
-    implementation(project(":wayfinder-raster"))
+    api(project(":wayfinder:vector"))
+    implementation(project(":wayfinder:raster"))
     implementation(libs.kotlinx.coroutines.core)
 
     // Skia's native library is loaded at runtime from whichever of these matches the machine.

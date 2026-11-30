@@ -16,6 +16,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Ver
 
 ### Changed
 
+- **The media and wayfinder modules are grouped by family,** each family in a folder of its own: `media/webp` and `media/image`, and `wayfinder/` holding `wayfinder`'s own code beside `raster`, `vector`, `frame`, `geojson`, `cache` and `headless`. Their Gradle project paths follow the folders, `:media:webp` and `:wayfinder:raster`, while their coordinates and packages stay as they were: `com.oddlyclever:media-webp`, `com.oddlyclever.media.webp`. **Source-incompatible for a composite build:** a `dependencySubstitution` line names the new path, `using(project(":media:webp"))` where it was `using(project(":media-webp"))`.
+
 - **`sundries-compose` is renamed `composables`,** after what it holds. **Source-incompatible:** the dependency `com.oddlyclever:sundries-compose` becomes `com.oddlyclever:composables`, and imports from `com.oddlyclever.sundries` and `com.oddlyclever.sundries.text` become `com.oddlyclever.composables` and `com.oddlyclever.composables.text`. No declaration changed. Its package now follows the module's name, as every other module's does.
 
 - **`wayfinder`, `wayfinder-geojson`**: built on aughtone-types 4.3.0, up from 4.2.0.

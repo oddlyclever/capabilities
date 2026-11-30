@@ -4,59 +4,58 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
     alias(libs.plugins.multiplatformLibrary)
+    alias(libs.plugins.composeMultiplatform)
+    alias(libs.plugins.composeCompiler)
     alias(libs.plugins.vanniktech.mavenPublish)
 }
 
 group = libs.versions.group.get()
 version = libs.versions.versionName.get()
+// The artifactId, not the project's name `geojson`, names the Kotlin module and the KLIB, so they stay unique among a
+// consumer's libraries.
+base.archivesName = "wayfinder-geojson"
 
-// A tile cache that goes in front of the app's TileClient: stores in memory or on disk, and four ways of sharing the work
-// with the network. Compose-free, so a server drawing map images with wayfinder-headless can use it too.
+// GeoJSON on a wayfinder map, from text, from a URL fetched by the app's own load function, or as aughtone-types' GeoJSON
+// model, drawn by the module's own copy of map-view-geojson.
 kotlin {
     jvmToolchain(libs.versions.javaVersion.get().toInt())
 
     jvm()
 
     android {
-        namespace = "${libs.versions.namespace.get()}.wayfinder.cache"
+        namespace = "${libs.versions.namespace.get()}.wayfinder.geojson"
         compileSdk = libs.versions.android.compileSdk.get().toInt()
         minSdk = libs.versions.android.minSdk.get().toInt()
 
         compilerOptions {
             jvmTarget.set(JvmTarget.fromTarget(libs.versions.javaVersion.get()))
         }
-
-        withHostTest {}
     }
 
+    // binaries.executable() on both web targets: since Compose 1.12 a browser test that has Skiko on its classpath
+    // must be bundled by webpack to load it, and the build refuses to run without one (CMP-4906). Nothing published
+    // changes — the klibs and Gradle metadata are identical with and without it.
     js {
         browser()
+        binaries.executable()
     }
 
     @OptIn(ExperimentalWasmDsl::class)
     wasmJs {
         browser()
+        binaries.executable()
     }
 
     iosArm64()
     iosSimulatorArm64()
 
-    // Native desktop, for command-line tools and desktop apps built without a JVM. The module is all common code, and
-    // map-view-core, okio and kotlinx-coroutines build for all four, so they need nothing of their own. No macosX64:
-    // Kotlin is retiring it.
-    macosArm64()
-    linuxX64()
-    linuxArm64()
-    mingwX64()
-
     sourceSets {
         commonMain {
             dependencies {
-                // api: TileKey is in every signature, and FileTileStore is made from an okio FileSystem and Path. Only the
-                // key, not map-view itself, because a cache has no use for Compose.
-                api(libs.mapview.core)
-                api(libs.okio)
-                // The stores' locks, and moving disk work off the caller's thread.
+                api(project(":wayfinder"))
+                // api: GeoFeatureCollection and GeoFeature, the model the layers take and give back, are aughtone's.
+                api(libs.aughtone.types)
+                implementation(libs.kotlinx.serialization.json)
                 implementation(libs.kotlinx.coroutines.core)
             }
         }
@@ -64,7 +63,13 @@ kotlin {
             dependencies {
                 implementation(libs.kotlin.test)
                 implementation(libs.kotlinx.coroutines.test)
-                implementation(libs.okio.fakefilesystem)
+            }
+        }
+        // Skia's native library for this machine, which decoding and drawing an image need on the JVM.
+        jvmTest {
+            dependencies {
+                implementation(compose.desktop.currentOs)
+                implementation(libs.compose.ui.test)
             }
         }
     }
@@ -90,11 +95,11 @@ mavenPublishing {
         signAllPublications()
     }
 
-    coordinates(group.toString(), "wayfinder-cache", version.toString())
+    coordinates(group.toString(), "wayfinder-geojson", version.toString())
 
     pom {
-        name = "wayfinder-cache"
-        description = "A tile cache for wayfinder maps, in front of the app's own tile client: a size-bounded disk store, a memory store, and cache-first, network-first and offline modes."
+        name = "wayfinder-geojson"
+        description = "GeoJSON layers on wayfinder maps, from text, a URL or aughtone-types' GeoJSON model."
         inceptionYear = "2026"
         url = "https://github.com/oddlyclever/capabilities"
         licenses {

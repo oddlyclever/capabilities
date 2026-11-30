@@ -1,6 +1,6 @@
 # wayfinder-cache
 
-The full documentation of [`wayfinder-cache`](../../../wayfinder-cache/README.md): a tile cache in front of the app's `TileClient`. Its README covers installing it and a first use, and its KDoc is the API reference; this section covers the rest.
+The full documentation of [`wayfinder-cache`](../../../wayfinder/cache/README.md): a tile cache in front of the app's `TileClient`. Its README covers installing it and a first use, and its KDoc is the API reference; this section covers the rest.
 
 ## Where it goes
 

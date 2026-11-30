@@ -24,16 +24,16 @@ Some modules also build for native desktop, for command-line tools and desktop a
 |---|---|
 | [`h3spatial`](h3spatial) | Uber's H3 hexagonal grid behind one `String`-cell API: indexing, traversal, hierarchy and GeoJSON, with the same answers on every target. |
 | [`wayfinder`](wayfinder) | Maps for Compose Multiplatform on [map-view](https://github.com/coderwise/mapview-mobile): the map, its state, markers, polylines, controls, recorded tracks and the user's position. The root of the wayfinder family. |
-| [`wayfinder-vector`](wayfinder-vector) | Light and dark styles for map-view's vector tiles, and vector tiles drawn to images on GPUs that cannot draw their paths. |
-| [`wayfinder-raster`](wayfinder-raster) | Raster basemaps for wayfinder: decoded off the main thread, and faded in as they arrive. |
-| [`wayfinder-geojson`](wayfinder-geojson) | GeoJSON on a wayfinder map, from text, a URL or aughtone-types' GeoJSON model. |
-| [`wayfinder-cache`](wayfinder-cache) | A tile cache in front of the app's own tile client, on disk or in memory, with cache-first, network-first and offline modes. Compose-free, so a server can use it too. |
-| [`wayfinder-frame`](wayfinder-frame) | Map frames: a map at one camera position and size, drawn without a composition to an image or to a painter that scales like a vector image; PNG or WebP. |
-| [`wayfinder-headless`](wayfinder-headless) | Map images on a server in one call, WebP or PNG. **JVM only**: it bundles Skia's native libraries for servers. |
+| [`wayfinder-vector`](wayfinder/vector) | Light and dark styles for map-view's vector tiles, and vector tiles drawn to images on GPUs that cannot draw their paths. |
+| [`wayfinder-raster`](wayfinder/raster) | Raster basemaps for wayfinder: decoded off the main thread, and faded in as they arrive. |
+| [`wayfinder-geojson`](wayfinder/geojson) | GeoJSON on a wayfinder map, from text, a URL or aughtone-types' GeoJSON model. |
+| [`wayfinder-cache`](wayfinder/cache) | A tile cache in front of the app's own tile client, on disk or in memory, with cache-first, network-first and offline modes. Compose-free, so a server can use it too. |
+| [`wayfinder-frame`](wayfinder/frame) | Map frames: a map at one camera position and size, drawn without a composition to an image or to a painter that scales like a vector image; PNG or WebP. |
+| [`wayfinder-headless`](wayfinder/headless) | Map images on a server in one call, WebP or PNG. **JVM only**: it bundles Skia's native libraries for servers. |
 | [`jsonlogic`](jsonlogic) | A clean-room [JSONLogic](https://jsonlogic.com) rule evaluator in pure common Kotlin: one rule, the same result on every target. |
 | [`platform`](platform) | What must exist once in a process: on Android, the application context and the activity in front, captured at start-up so no library has to ask for them; and `OsFamily`. |
-| [`media-image`](media-image) | Images downsized and encoded for an upload or a file, as WebP, JPEG or PNG, with the same call on every target. |
-| [`media-webp`](media-webp) | WebP encoding, lossy or lossless, with GPS position and capture time in the file; the same call on every target, with libwebp built in on Android and iOS. |
+| [`media-image`](media/image) | Images downsized and encoded for an upload or a file, as WebP, JPEG or PNG, with the same call on every target. |
+| [`media-webp`](media/webp) | WebP encoding, lossy or lossless, with GPS position and capture time in the file; the same call on every target, with libwebp built in on Android and iOS. |
 | [`composables`](composables) | The Compose parts every app ends up writing for itself: `TextCopy`, text that copies itself, with the web fallback for plain http; modifier and test-tag helpers, colour and size conversions, window-size checks, glowing and shimmering text. |
 
 ## How the modules are shaped
@@ -74,12 +74,13 @@ includeBuild("../capabilities") {
     name = "capabilities"
     dependencySubstitution {
         substitute(module("com.oddlyclever:example")).using(project(":example"))
+        substitute(module("com.oddlyclever:media-webp")).using(project(":media:webp"))
         // one line per module the app uses
     }
 }
 ```
 
-The app keeps depending on the same coordinates, and Gradle builds them from your checkout. This build in turn builds map-view from a checkout of [mapview-mobile](https://github.com/coderwise/mapview-mobile), which has to sit beside it as `../mapview-mobile`, until map-view publishes from that repository.
+Each module needs its line: a module in a family, `media-webp` say, is the project `:media:webp`, which Gradle cannot work out from the coordinates. The app keeps depending on the same coordinates, and Gradle builds them from your checkout. This build in turn builds map-view from a checkout of [mapview-mobile](https://github.com/coderwise/mapview-mobile), which has to sit beside it as `../mapview-mobile`, until map-view publishes from that repository.
 
 To try a local change without a composite build, publish it to your local Maven repository with `./gradlew :example:publishToMavenLocal`.
 
@@ -91,7 +92,7 @@ To try a local change without a composite build, publish it to your local Maven 
 
 A checkout of [mapview-mobile](https://github.com/coderwise/mapview-mobile) must sit beside this one, as `../mapview-mobile`: the wayfinder modules build map-view from it until it publishes from that repository.
 
-`check` compiles every target and runs every module's tests. A single module is `./gradlew :<module>:check`.
+`check` compiles every target and runs every module's tests. A single module is `./gradlew :<path>:check`, such as `:platform:check` or `:media:webp:check`: a family of modules shares a folder, and its project path follows the folder.
 
 The toolchain is Kotlin 2.4.21, Android Gradle Plugin 9.4.1 and Gradle 9.8.0. Gradle provisions the JDK 21 it runs on. Every module builds and targets Java 21, set once by `javaVersion` in `gradle/libs.versions.toml`. Building the iOS and macOS targets needs a Mac with Xcode. A Mac also builds the Linux and Windows targets, but runs only the macOS tests natively; the Linux test executables run in a Linux container.
 

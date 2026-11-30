@@ -1,6 +1,6 @@
 # wayfinder-frame
 
-The full documentation of [`wayfinder-frame`](../../../wayfinder-frame/README.md): map frames, a map drawn at one camera position and size without a composition, as an image, a painter or a `MapFrame` in a layout. Its README covers installing it and a first use, and its KDoc is the API reference; this section covers the rest. For map images on a server in one call, see [wayfinder-headless](../wayfinder-headless/README.md), which is built on this module.
+The full documentation of [`wayfinder-frame`](../../../wayfinder/frame/README.md): map frames, a map drawn at one camera position and size without a composition, as an image, a painter or a `MapFrame` in a layout. Its README covers installing it and a first use, and its KDoc is the API reference; this section covers the rest. For map images on a server in one call, see [wayfinder-headless](../wayfinder-headless/README.md), which is built on this module.
 
 ## Using it
 

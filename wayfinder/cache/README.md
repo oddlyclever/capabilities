@@ -26,11 +26,11 @@ val client = TileClient { source, key ->
 
 A cache is never the reason a tile does not load: a store that cannot be read is a miss, and one that cannot be written is skipped.
 
-It is a cache, not offline maps on its own: nothing here downloads an area ahead of time, and `FileTileStore` evicts by size from a directory the system may clear. [Caching Tiles](../docs/knowledge/wayfinder-cache/README.md) says what that means for a map that has to work with no network.
+It is a cache, not offline maps on its own: nothing here downloads an area ahead of time, and `FileTileStore` evicts by size from a directory the system may clear. [Caching Tiles](../../docs/knowledge/wayfinder-cache/README.md) says what that means for a map that has to work with no network.
 
 ## Documentation
 
-The full documentation is in the module's section of the [knowledge base](../docs/knowledge/wayfinder-cache/README.md), which is mirrored to the repository's wiki.
+The full documentation is in the module's section of the [knowledge base](../../docs/knowledge/wayfinder-cache/README.md), which is mirrored to the repository's wiki.
 
 ## Third-party code
 

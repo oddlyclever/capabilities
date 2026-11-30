@@ -45,29 +45,29 @@ includeBuild("../mapview-mobile") {
     }
 }
 
-// One `include(":<module>")` per module, each a standalone Kotlin Multiplatform library published as
-// `com.oddlyclever:<module>`. A module that drops a standard target says which, and why, beside its line.
+// One `include(...)` per module, each a standalone Kotlin Multiplatform library. The artifactId is the project path with
+// its colons as dashes: `:media:webp` is published as `com.oddlyclever:media-webp`. A family of modules shares a folder,
+// and a module that drops a standard target says which, and why, beside its line.
 
-// wayfinder: maps on map-view, with tracks and the user's position. The base every wayfinder-<part> extension builds on.
+// wayfinder: maps on map-view, with tracks and the user's position. The base every :wayfinder:<part> builds on, so it
+// keeps its own code beside the folders of its parts.
 include(":wayfinder")
-
-include(":wayfinder-raster")
-include(":wayfinder-vector")
-include(":wayfinder-frame")
-include(":wayfinder-geojson")
+include(":wayfinder:raster")
+include(":wayfinder:vector")
+include(":wayfinder:frame")
+include(":wayfinder:geojson")
 // A tile cache for the app's TileClient, in memory or on disk. Compose-free, so a server can use it too.
-include(":wayfinder-cache")
+include(":wayfinder:cache")
 // JVM only: wayfinder-headless bundles Skia native libraries for servers. Devices use wayfinder-frame.
-include(":wayfinder-headless")
+include(":wayfinder:headless")
 
 // WebP encoding with metadata, on every target.
-include(":media-webp")
+include(":media:webp")
+// Images downsized and encoded for an upload or a file.
+include(":media:image")
 
 // The application context and the activity in front, captured once at process start; and OsFamily.
 include(":platform")
-
-// Images downsized and encoded for an upload or a file.
-include(":media-image")
 
 // Uber H3 hexagonal grid indexing behind one String-cell API, on every standard target.
 include(":h3spatial")

@@ -11,17 +11,19 @@ plugins {
 
 group = libs.versions.group.get()
 version = libs.versions.versionName.get()
+// The artifactId, not the project's name `raster`, names the Kotlin module and the KLIB, so they stay unique among a
+// consumer's libraries.
+base.archivesName = "wayfinder-raster"
 
-// Map frames: a map drawn at one camera position and size, without a composition, for a device or a server, with a
-// recorded track over it and the image encoded. Depends on wayfinder alone; the vector and raster modules each supply
-// layers through wayfinder's MapFrameLayer, so an app takes only the one it draws.
+// Raster tiles for wayfinder: tile bytes decoded to images off the main thread, and a slot that fades a tile in
+// when it arrives. Depends on map-view-tiles-raster, which draws the image, and on nothing else beyond wayfinder.
 kotlin {
     jvmToolchain(libs.versions.javaVersion.get().toInt())
 
     jvm()
 
     android {
-        namespace = "${libs.versions.namespace.get()}.wayfinder.frame"
+        namespace = "${libs.versions.namespace.get()}.wayfinder.raster"
         compileSdk = libs.versions.android.compileSdk.get().toInt()
         minSdk = libs.versions.android.minSdk.get().toInt()
 
@@ -51,8 +53,8 @@ kotlin {
         commonMain {
             dependencies {
                 api(project(":wayfinder"))
-                // WebP encoding, with libwebp built in on Android and iOS; api, since encodeToWebp takes its metadata.
-                api(project(":media-webp"))
+                // api: RasterSlot draws what this module decodes, and its slot wraps RasterSlot.
+                api(libs.mapview.tiles.raster)
                 implementation(libs.kotlinx.coroutines.core)
             }
         }
@@ -91,11 +93,11 @@ mavenPublishing {
         signAllPublications()
     }
 
-    coordinates(group.toString(), "wayfinder-frame", version.toString())
+    coordinates(group.toString(), "wayfinder-raster", version.toString())
 
     pom {
-        name = "wayfinder-frame"
-        description = "Map frames: a map drawn at one camera position and size, without a composition, on a device or a server, as a painter or a PNG or WebP image."
+        name = "wayfinder-raster"
+        description = "Raster tiles for wayfinder: tile bytes decoded to images off the main thread, and a raster slot that fades each tile in as it arrives."
         inceptionYear = "2026"
         url = "https://github.com/oddlyclever/capabilities"
         licenses {

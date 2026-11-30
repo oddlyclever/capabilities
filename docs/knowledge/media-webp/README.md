@@ -1,6 +1,6 @@
 # media-webp
 
-The full documentation of [`media-webp`](../../../media-webp/README.md): WebP encoding, lossy or lossless, with GPS position and capture time in the file, and libwebp built in on Android and iOS. Its README covers installing it and a first use, and its KDoc is the API reference; this section covers the rest.
+The full documentation of [`media-webp`](../../../media/webp/README.md): WebP encoding, lossy or lossless, with GPS position and capture time in the file, and libwebp built in on Android and iOS. Its README covers installing it and a first use, and its KDoc is the API reference; this section covers the rest.
 
 ## Using it
 

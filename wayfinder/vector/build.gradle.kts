@@ -11,16 +11,20 @@ plugins {
 
 group = libs.versions.group.get()
 version = libs.versions.versionName.get()
+// The artifactId, not the project's name `vector`, names the Kotlin module and the KLIB, so they stay unique among a
+// consumer's libraries.
+base.archivesName = "wayfinder-vector"
 
-// GeoJSON on a wayfinder map, from text, from a URL fetched by the app's own load function, or as aughtone-types' GeoJSON
-// model, drawn by the module's own copy of map-view-geojson.
+// Vector tiles for wayfinder: light and dark styles for map-view's vector renderer, and drawing a vector tile to an
+// image on devices whose GPU driver cannot be trusted with its paths. Depends on map-view-tiles-vector, and on
+// map-view-tiles-raster to show those images.
 kotlin {
     jvmToolchain(libs.versions.javaVersion.get().toInt())
 
     jvm()
 
     android {
-        namespace = "${libs.versions.namespace.get()}.wayfinder.geojson"
+        namespace = "${libs.versions.namespace.get()}.wayfinder.vector"
         compileSdk = libs.versions.android.compileSdk.get().toInt()
         minSdk = libs.versions.android.minSdk.get().toInt()
 
@@ -50,9 +54,10 @@ kotlin {
         commonMain {
             dependencies {
                 api(project(":wayfinder"))
-                // api: GeoFeatureCollection and GeoFeature, the model the layers take and give back, are aughtone's.
-                api(libs.aughtone.types)
-                implementation(libs.kotlinx.serialization.json)
+                // api: VectorStyle and VectorTile are what this module's styles and decoding hand back.
+                api(libs.mapview.tiles.vector)
+                // api: a vector tile drawn to an image is shown with RasterSlot.
+                api(libs.mapview.tiles.raster)
                 implementation(libs.kotlinx.coroutines.core)
             }
         }
@@ -66,7 +71,6 @@ kotlin {
         jvmTest {
             dependencies {
                 implementation(compose.desktop.currentOs)
-                implementation(libs.compose.ui.test)
             }
         }
     }
@@ -92,11 +96,11 @@ mavenPublishing {
         signAllPublications()
     }
 
-    coordinates(group.toString(), "wayfinder-geojson", version.toString())
+    coordinates(group.toString(), "wayfinder-vector", version.toString())
 
     pom {
-        name = "wayfinder-geojson"
-        description = "GeoJSON layers on wayfinder maps, from text, a URL or aughtone-types' GeoJSON model."
+        name = "wayfinder-vector"
+        description = "Vector tiles for wayfinder: light and dark styles for map-view's vector renderer, and vector tiles drawn to images where a GPU driver cannot draw their paths."
         inceptionYear = "2026"
         url = "https://github.com/oddlyclever/capabilities"
         licenses {

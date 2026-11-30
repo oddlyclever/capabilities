@@ -1,6 +1,6 @@
 # wayfinder-headless
 
-The full documentation of [`wayfinder-headless`](../../../wayfinder-headless/README.md): map images on a server in one call, JVM only. Its README covers installing it and a first use, and its KDoc is the API reference; this section covers the rest.
+The full documentation of [`wayfinder-headless`](../../../wayfinder/headless/README.md): map images on a server in one call, JVM only. Its README covers installing it and a first use, and its KDoc is the API reference; this section covers the rest.
 
 ## Using it
 

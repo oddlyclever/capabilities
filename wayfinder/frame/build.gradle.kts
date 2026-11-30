@@ -11,17 +11,20 @@ plugins {
 
 group = libs.versions.group.get()
 version = libs.versions.versionName.get()
+// The artifactId, not the project's name `frame`, names the Kotlin module and the KLIB, so they stay unique among a
+// consumer's libraries.
+base.archivesName = "wayfinder-frame"
 
-// Vector tiles for wayfinder: light and dark styles for map-view's vector renderer, and drawing a vector tile to an
-// image on devices whose GPU driver cannot be trusted with its paths. Depends on map-view-tiles-vector, and on
-// map-view-tiles-raster to show those images.
+// Map frames: a map drawn at one camera position and size, without a composition, for a device or a server, with a
+// recorded track over it and the image encoded. Depends on wayfinder alone; the vector and raster modules each supply
+// layers through wayfinder's MapFrameLayer, so an app takes only the one it draws.
 kotlin {
     jvmToolchain(libs.versions.javaVersion.get().toInt())
 
     jvm()
 
     android {
-        namespace = "${libs.versions.namespace.get()}.wayfinder.vector"
+        namespace = "${libs.versions.namespace.get()}.wayfinder.frame"
         compileSdk = libs.versions.android.compileSdk.get().toInt()
         minSdk = libs.versions.android.minSdk.get().toInt()
 
@@ -51,10 +54,8 @@ kotlin {
         commonMain {
             dependencies {
                 api(project(":wayfinder"))
-                // api: VectorStyle and VectorTile are what this module's styles and decoding hand back.
-                api(libs.mapview.tiles.vector)
-                // api: a vector tile drawn to an image is shown with RasterSlot.
-                api(libs.mapview.tiles.raster)
+                // WebP encoding, with libwebp built in on Android and iOS; api, since encodeToWebp takes its metadata.
+                api(project(":media:webp"))
                 implementation(libs.kotlinx.coroutines.core)
             }
         }
@@ -93,11 +94,11 @@ mavenPublishing {
         signAllPublications()
     }
 
-    coordinates(group.toString(), "wayfinder-vector", version.toString())
+    coordinates(group.toString(), "wayfinder-frame", version.toString())
 
     pom {
-        name = "wayfinder-vector"
-        description = "Vector tiles for wayfinder: light and dark styles for map-view's vector renderer, and vector tiles drawn to images where a GPU driver cannot draw their paths."
+        name = "wayfinder-frame"
+        description = "Map frames: a map drawn at one camera position and size, without a composition, on a device or a server, as a painter or a PNG or WebP image."
         inceptionYear = "2026"
         url = "https://github.com/oddlyclever/capabilities"
         licenses {

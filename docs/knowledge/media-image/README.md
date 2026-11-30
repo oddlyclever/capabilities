@@ -1,6 +1,6 @@
 # media-image
 
-The full documentation of [`media-image`](../../../media-image/README.md): images downsized and encoded for an upload or a file, as WebP, JPEG or PNG, stood upright, with the same call on every target. Its README covers installing it and a first use, and its KDoc is the API reference; this section covers the rest.
+The full documentation of [`media-image`](../../../media/image/README.md): images downsized and encoded for an upload or a file, as WebP, JPEG or PNG, stood upright, with the same call on every target. Its README covers installing it and a first use, and its KDoc is the API reference; this section covers the rest.
 
 ## Using it
 

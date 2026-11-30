@@ -1,6 +1,6 @@
 # wayfinder-vector
 
-Vector tiles for [wayfinder](../wayfinder): a vector basemap for `WayfinderMap`, light and dark styles for map-view's vector renderer, and vector tiles drawn as images on devices whose GPU driver cannot be trusted with their paths.
+Vector tiles for [wayfinder](..): a vector basemap for `WayfinderMap`, light and dark styles for map-view's vector renderer, and vector tiles drawn as images on devices whose GPU driver cannot be trusted with their paths.
 
 **Targets:** JVM · Android · iOS (arm64, simulator) · JS · wasmJs
 
@@ -32,13 +32,13 @@ Make the client, and any style of your own, once: a layer keeps its tiles across
 
 ## Documentation
 
-The full documentation is in the module's section of the [knowledge base](../docs/knowledge/wayfinder-vector/README.md), which is mirrored to the repository's wiki:
+The full documentation is in the module's section of the [knowledge base](../../docs/knowledge/wayfinder-vector/README.md), which is mirrored to the repository's wiki:
 
-- [Vector Basemaps](../docs/knowledge/wayfinder-vector/DOC-0041-vector-basemaps.md): every parameter, the schema and bytes a tile must be, keeping tiles across recompositions, and why a map comes out blank.
-- [Light, Dark and Custom Styles](../docs/knowledge/wayfinder-vector/DOC-0042-light-dark-and-custom-styles.md): the two styles, following dark mode, a palette of your own, and turning names off.
-- [Drawing Tiles as Images](../docs/knowledge/wayfinder-vector/DOC-0043-drawing-tiles-as-images.md): `rasterize`, for a device whose GPU driver faults on complex paths.
-- [Vector Tiles on a Map Frame](../docs/knowledge/wayfinder-vector/DOC-0044-vector-tiles-on-a-map-frame.md): `vectorFrameLayer` for a map drawn to an image, with names.
-- [GPU Paths Everywhere, Images Only When the App Asks](../docs/knowledge/wayfinder-vector/ADR-0020-gpu-paths-everywhere-images-only-when-the-app-asks.md) and [A Dark Map as a Recolouring of map-view's Style](../docs/knowledge/wayfinder-vector/ADR-0021-a-dark-map-as-a-recolouring-of-map-views-style.md): why the module is built the way it is.
+- [Vector Basemaps](../../docs/knowledge/wayfinder-vector/DOC-0041-vector-basemaps.md): every parameter, the schema and bytes a tile must be, keeping tiles across recompositions, and why a map comes out blank.
+- [Light, Dark and Custom Styles](../../docs/knowledge/wayfinder-vector/DOC-0042-light-dark-and-custom-styles.md): the two styles, following dark mode, a palette of your own, and turning names off.
+- [Drawing Tiles as Images](../../docs/knowledge/wayfinder-vector/DOC-0043-drawing-tiles-as-images.md): `rasterize`, for a device whose GPU driver faults on complex paths.
+- [Vector Tiles on a Map Frame](../../docs/knowledge/wayfinder-vector/DOC-0044-vector-tiles-on-a-map-frame.md): `vectorFrameLayer` for a map drawn to an image, with names.
+- [GPU Paths Everywhere, Images Only When the App Asks](../../docs/knowledge/wayfinder-vector/ADR-0020-gpu-paths-everywhere-images-only-when-the-app-asks.md) and [A Dark Map as a Recolouring of map-view's Style](../../docs/knowledge/wayfinder-vector/ADR-0021-a-dark-map-as-a-recolouring-of-map-views-style.md): why the module is built the way it is.
 
 ## For coding agents
 

@@ -10,7 +10,7 @@ WebP encoding for Kotlin Multiplatform: lossy or lossless, with GPS position and
 implementation("com.oddlyclever:media-webp:0.0.9")
 ```
 
-There is no dependency-injection container and nothing to initialise. Android and iOS encode with a libwebp built into this library. On the JVM and the web it uses Skia, which a Compose app already has; anything else adds Skia's native library itself, as [Platform Notes](../docs/knowledge/media-webp/DOC-0018-platform-notes.md) describes.
+There is no dependency-injection container and nothing to initialise. Android and iOS encode with a libwebp built into this library. On the JVM and the web it uses Skia, which a Compose app already has; anything else adds Skia's native library itself, as [Platform Notes](../../docs/knowledge/media-webp/DOC-0018-platform-notes.md) describes.
 
 ## Encode
 
@@ -31,13 +31,13 @@ On the JVM, `bufferedImage.toRgbaPixels().encodeToWebp()`. Pass `compression = W
 
 ## Documentation
 
-The full documentation is in the module's section of the [knowledge base](../docs/knowledge/media-webp/README.md), which is mirrored to the repository's wiki:
+The full documentation is in the module's section of the [knowledge base](../../docs/knowledge/media-webp/README.md), which is mirrored to the repository's wiki:
 
-- [Encoding a WebP](../docs/knowledge/media-webp/DOC-0016-encoding-a-webp.md): every call and parameter, straight-alpha pixels, how each target encodes, and what throws.
-- [Writing Metadata](../docs/knowledge/media-webp/DOC-0017-writing-metadata.md): the EXIF tags, the file layout, and metadata on a WebP from somewhere else.
-- [Platform Notes](../docs/knowledge/media-webp/DOC-0018-platform-notes.md): Android ABIs and R8, iOS linking, and Skia on the JVM and the web.
-- [The Vendored libwebp](../docs/knowledge/media-webp/DOC-0019-the-vendored-libwebp.md): maintainer notes on updating libwebp and rebuilding the native libraries.
-- [libwebp Built In on Android and iOS](../docs/knowledge/media-webp/ADR-0010-libwebp-built-in-on-android-and-ios.md) and [Metadata Written in Kotlin](../docs/knowledge/media-webp/ADR-0011-metadata-written-in-kotlin.md): why the module is built the way it is.
+- [Encoding a WebP](../../docs/knowledge/media-webp/DOC-0016-encoding-a-webp.md): every call and parameter, straight-alpha pixels, how each target encodes, and what throws.
+- [Writing Metadata](../../docs/knowledge/media-webp/DOC-0017-writing-metadata.md): the EXIF tags, the file layout, and metadata on a WebP from somewhere else.
+- [Platform Notes](../../docs/knowledge/media-webp/DOC-0018-platform-notes.md): Android ABIs and R8, iOS linking, and Skia on the JVM and the web.
+- [The Vendored libwebp](../../docs/knowledge/media-webp/DOC-0019-the-vendored-libwebp.md): maintainer notes on updating libwebp and rebuilding the native libraries.
+- [libwebp Built In on Android and iOS](../../docs/knowledge/media-webp/ADR-0010-libwebp-built-in-on-android-and-ios.md) and [Metadata Written in Kotlin](../../docs/knowledge/media-webp/ADR-0011-metadata-written-in-kotlin.md): why the module is built the way it is.
 
 ## For coding agents
 

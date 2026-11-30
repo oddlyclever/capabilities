@@ -1,6 +1,6 @@
 # wayfinder-raster
 
-Raster tiles for [wayfinder](../wayfinder): a raster basemap for `WayfinderMap`, tile bytes decoded to images off the main thread, and tiles that fade in as they arrive.
+Raster tiles for [wayfinder](..): a raster basemap for `WayfinderMap`, tile bytes decoded to images off the main thread, and tiles that fade in as they arrive.
 
 **Targets:** JVM · Android · iOS (arm64, simulator) · JS · wasmJs
 
@@ -26,12 +26,12 @@ Make the client once: a layer keeps its tiles across recompositions only while i
 
 ## Documentation
 
-The full documentation is in the module's section of the [knowledge base](../docs/knowledge/wayfinder-raster/README.md), which is mirrored to the repository's wiki:
+The full documentation is in the module's section of the [knowledge base](../../docs/knowledge/wayfinder-raster/README.md), which is mirrored to the repository's wiki:
 
-- [Raster Basemaps](../docs/knowledge/wayfinder-raster/DOC-0038-raster-basemaps.md): every parameter, stacking, the fade, keeping tiles across recompositions, and memory.
-- [Missing and Broken Tiles](../docs/knowledge/wayfinder-raster/DOC-0039-missing-and-broken-tiles.md): what counts as a missing tile, and why a map comes out blank or blurry.
-- [Raster Tiles Outside a WayfinderMap](../docs/knowledge/wayfinder-raster/DOC-0040-raster-tiles-outside-a-wayfindermap.md): `decodeRasterTile`, `FadingRasterSlot`, and `rasterFrameLayer` for a map drawn to an image.
-- [Decode Raster Tiles Upstream and Treat Failure as a Missing Tile](../docs/knowledge/wayfinder-raster/ADR-0019-decode-raster-tiles-upstream-and-treat-failure-as-a-missing-tile.md): why the module is built the way it is.
+- [Raster Basemaps](../../docs/knowledge/wayfinder-raster/DOC-0038-raster-basemaps.md): every parameter, stacking, the fade, keeping tiles across recompositions, and memory.
+- [Missing and Broken Tiles](../../docs/knowledge/wayfinder-raster/DOC-0039-missing-and-broken-tiles.md): what counts as a missing tile, and why a map comes out blank or blurry.
+- [Raster Tiles Outside a WayfinderMap](../../docs/knowledge/wayfinder-raster/DOC-0040-raster-tiles-outside-a-wayfindermap.md): `decodeRasterTile`, `FadingRasterSlot`, and `rasterFrameLayer` for a map drawn to an image.
+- [Decode Raster Tiles Upstream and Treat Failure as a Missing Tile](../../docs/knowledge/wayfinder-raster/ADR-0019-decode-raster-tiles-upstream-and-treat-failure-as-a-missing-tile.md): why the module is built the way it is.
 
 ## For coding agents
 

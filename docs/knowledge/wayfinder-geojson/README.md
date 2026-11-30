@@ -1,6 +1,6 @@
 # wayfinder-geojson
 
-The full documentation of [`wayfinder-geojson`](../../../wayfinder-geojson/README.md): GeoJSON on a wayfinder map, from text, a URL or aughtone-types' GeoJSON model, drawn by the module's own copy of map-view's GeoJSON drawing. Its README covers installing it and a first use, and its KDoc is the API reference; this section covers the rest.
+The full documentation of [`wayfinder-geojson`](../../../wayfinder/geojson/README.md): GeoJSON on a wayfinder map, from text, a URL or aughtone-types' GeoJSON model, drawn by the module's own copy of map-view's GeoJSON drawing. Its README covers installing it and a first use, and its KDoc is the API reference; this section covers the rest.
 
 ## Using it
 
