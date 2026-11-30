@@ -7,7 +7,7 @@ What must exist exactly once in a process. On Android, that is the application c
 ## Install
 
 ```kotlin
-implementation("com.oddlyclever:platform:0.0.9")
+implementation("com.oddlyclever.platform:platform:0.0.9")
 ```
 
 There is nothing to call and no dependency-injection container. On Android the initializer arrives in the library's manifest and runs by itself, before `Application.onCreate`. An app that removes App Startup's provider installs it by hand, as [Start-Up and the Manual Install](../docs/knowledge/platform/DOC-0021-start-up-and-the-manual-install.md) describes.
@@ -38,4 +38,4 @@ The full documentation is in the module's section of the [knowledge base](../doc
 
 ## For coding agents
 
-The module ships an [Agent Skill](https://agentskills.io/specification), `com-oddlyclever-platform`, for the agents of projects that depend on it: what the library is for, how it's meant to be called, and the mistakes that compile. It is written at [src/commonMain/skills/com-oddlyclever-platform/SKILL.md](src/commonMain/skills/com-oddlyclever-platform/SKILL.md) and published inside every sources jar, at `commonMain/skills/com-oddlyclever-platform/`.
+The module ships an [Agent Skill](https://agentskills.io/specification), `com-oddlyclever-platform-platform`, for the agents of projects that depend on it: what the library is for, how it's meant to be called, and the mistakes that compile. It is written at [src/commonMain/skills/com-oddlyclever-platform-platform/SKILL.md](src/commonMain/skills/com-oddlyclever-platform-platform/SKILL.md) and published inside every sources jar, at `commonMain/skills/com-oddlyclever-platform-platform/`.

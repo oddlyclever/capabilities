@@ -9,7 +9,8 @@ plugins {
     alias(libs.plugins.vanniktech.mavenPublish)
 }
 
-group = libs.versions.group.get()
+// The family's group, so same-named parts of different families stay distinct projects.
+group = "com.oddlyclever.wayfinder"
 version = libs.versions.versionName.get()
 // The artifactId, not the project's name `vector`, names the Kotlin module and the KLIB, so they stay unique among a
 // consumer's libraries.

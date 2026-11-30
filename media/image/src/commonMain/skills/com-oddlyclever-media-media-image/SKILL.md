@@ -1,5 +1,5 @@
 ---
-name: com-oddlyclever-media-image
+name: com-oddlyclever-media-media-image
 description: >-
   Shrink a photo for upload in Kotlin Multiplatform: open an image file, a
   content:// URI, a blob URL or encoded bytes already in memory, downsize it
@@ -14,7 +14,7 @@ description: >-
   geotag, or keeps only the GPS location and capture time when asked. Tells
   an SVG or an animated GIF from its bytes, to upload it as it is rather
   than rasterize it or lose its frames. For encoding a Bitmap, UIImage or
-  raw pixels to WebP, see com.oddlyclever:media-webp.
+  raw pixels to WebP, see com.oddlyclever.media:media-webp.
 license: Apache-2.0
 metadata:
   version: "0.0.9"
@@ -23,7 +23,7 @@ metadata:
 
 # media-image
 
-`com.oddlyclever:media-image`, package `com.oddlyclever.media.image`. Called from Kotlin only: there is no Swift or JavaScript surface.
+`com.oddlyclever.media:media-image`, package `com.oddlyclever.media.image`. Called from Kotlin only: there is no Swift or JavaScript surface.
 
 ## What it solves
 
@@ -109,18 +109,18 @@ What `uri` may be differs by target. Android: a `content://` URI, a `file://` UR
 
 **No metadata by default.** None of the source's EXIF is copied unless `keepMetadata = true`, so a result carries no location. With it, only the GPS location, with its altitude where recorded, and the capture time are written, in every format. A capture time is kept only when the source records the moment exactly, as an original date and time with its UTC offset, or as a GPS date and time stamp; a camera that writes a local time with no offset gives a result with a location but no time. In the browser a location is fetched a second time to read its EXIF, and if that fetch fails the metadata is silently left out; bytes are read as they are. There is no parameter for writing metadata of your own.
 
-**On Android, `ImageProcessor()` reads the application context** that `com.oddlyclever:platform` captures at start-up through App Startup. An app that removes App Startup's `InitializationProvider` from its merged manifest gets an `IllegalStateException` from the constructor saying so; `ImageProcessor(context)`, which exists only in Android code, takes the context instead.
+**On Android, `ImageProcessor()` reads the application context** that `com.oddlyclever.platform:platform` captures at start-up through App Startup. An app that removes App Startup's `InitializationProvider` from its merged manifest gets an `IllegalStateException` from the constructor saying so; `ImageProcessor(context)`, which exists only in Android code, takes the context instead.
 
 ## What moved, and what it used to be called
 
 `media-image` was first released in 0.0.3, and its API has only grown since, so code written for an earlier version still compiles.
 
 - **Since 0.0.9, the image can be given as bytes,** to `compressImage` and `compressImageWithFallback`, and `readSource`, `imageKindOf` and `ImageKind` exist. Before it the input was a location only, and code that wrote bytes to a temporary file, or made a `blob:` URL in the browser, just to pass them in can hand them over directly.
-- **The input is a location or encoded bytes, not pixels.** There is no overload taking a `Bitmap`, a `UIImage` or an Android `Uri` object; pass `uri.toString()`. Encoding in-memory pixels to WebP is `com.oddlyclever:media-webp`, package `com.oddlyclever.media.webp`, which this module uses but does not expose.
+- **The input is a location or encoded bytes, not pixels.** There is no overload taking a `Bitmap`, a `UIImage` or an Android `Uri` object; pass `uri.toString()`. Encoding in-memory pixels to WebP is `com.oddlyclever.media:media-webp`, package `com.oddlyclever.media.webp`, which this module uses but does not expose.
 - **The result is `Result<ProcessedImage>`,** not a `ByteArray` and not a thrown exception, and the call suspends.
 - **Formats are `ImageFormat.Webp`, `ImageFormat.Jpeg` and `ImageFormat.Png`,** not `WEBP`, `JPEG`, Android's `Bitmap.CompressFormat` or a MIME string.
 - **There is no `ImageCompressor`, `compress(…)` or builder,** and no dependency-injection module: construct `ImageProcessor()`.
 
 ## What it is not for
 
-It downsizes, turns upright and encodes; it does not crop, rotate on request, filter, read an image's metadata back to the caller, or upload. It writes only WebP, JPEG and PNG, a single frame, and keeps only location and capture time from the source. It recognises an SVG but does not convert it to anything scalable, and it does not keep a GIF's animation. Encoding pixels the app has already decoded, a `Bitmap`, a `UIImage` or raw RGBA, or writing chosen metadata into a WebP, is `com.oddlyclever:media-webp`.
+It downsizes, turns upright and encodes; it does not crop, rotate on request, filter, read an image's metadata back to the caller, or upload. It writes only WebP, JPEG and PNG, a single frame, and keeps only location and capture time from the source. It recognises an SVG but does not convert it to anything scalable, and it does not keep a GIF's animation. Encoding pixels the app has already decoded, a `Bitmap`, a `UIImage` or raw RGBA, or writing chosen metadata into a WebP, is `com.oddlyclever.media:media-webp`.

@@ -1,5 +1,5 @@
 ---
-name: com-oddlyclever-media-webp
+name: com-oddlyclever-media-media-webp
 description: >-
   Encode pixels already in memory to WebP in Kotlin Multiplatform: an
   Android Bitmap, an iOS UIImage, a JVM BufferedImage or raw RGBA bytes,
@@ -14,7 +14,7 @@ description: >-
   from any encoder, such as a server or Skia; and gives the same tags as a
   bare EXIF block for a JPEG or PNG. For opening a photo file or URI, or an
   encoded JPEG or PNG already in memory, downsizing it or choosing JPEG or
-  PNG, see com.oddlyclever:media-image.
+  PNG, see com.oddlyclever.media:media-image.
 license: Apache-2.0
 metadata:
   version: "0.0.9"
@@ -23,7 +23,7 @@ metadata:
 
 # media-webp
 
-`com.oddlyclever:media-webp`, package `com.oddlyclever.media.webp`. Called from Kotlin only: there is no Swift or JavaScript surface.
+`com.oddlyclever.media:media-webp`, package `com.oddlyclever.media.webp`. Called from Kotlin only: there is no Swift or JavaScript surface.
 
 ## What it solves
 
@@ -76,7 +76,7 @@ For a WebP from somewhere else, `webp.withWebpMetadata(metadata)` rewrites only 
 
 **On the JVM and the web, lossy needs Skia.** On the JVM it uses Skia's native library for the machine at run time, which Skiko's `skiko-awt-runtime-<os>-<arch>` artifacts carry and a Compose desktop app already has; on Linux it needs `libGL.so.1`, `libX11.so.6` and `libEGL.so.1`. In the browser, Skia's WebAssembly must have loaded before the first lossy encode, as it has once a Compose app is showing. Lossless uses no Skia on either.
 
-**Orientation is not written, and pixels are encoded as given.** A `Bitmap` decoded from a camera JPEG holds the sensor's orientation, so a photo taken with the phone held upright encodes sideways. `UIImage.toRgbaPixels()` does turn an image upright from its `imageOrientation`, at its full pixel size, not its point size. Reading a photo's EXIF orientation from a file and standing it upright is what `com.oddlyclever:media-image` does.
+**Orientation is not written, and pixels are encoded as given.** A `Bitmap` decoded from a camera JPEG holds the sensor's orientation, so a photo taken with the phone held upright encodes sideways. `UIImage.toRgbaPixels()` does turn an image upright from its `imageOrientation`, at its full pixel size, not its point size. Reading a photo's EXIF orientation from a file and standing it upright is what `com.oddlyclever.media:media-image` does.
 
 **`withWebpMetadata` replaces the whole EXIF chunk.** A camera's WebP keeps its pixels and any XMP, but its own EXIF tags, such as the camera model or orientation, are dropped and only the fields of the new `WebpMetadata` remain. `WebpMetadata()` with nothing set removes the EXIF. Bytes that are not a WebP throw `WebpException`.
 
@@ -99,4 +99,4 @@ The shapes an agent is likely to guess instead do not exist here:
 
 ## What it is not for
 
-It encodes; it does not decode WebP, read a file's EXIF back, resize, or crop. Opening an image from a file, a URI or a URL, or from its encoded bytes, downsizing it, standing it upright and choosing between WebP, JPEG and PNG is `com.oddlyclever:media-image`, package `com.oddlyclever.media.image`. Animated WebP and XMP metadata are not written.
+It encodes; it does not decode WebP, read a file's EXIF back, resize, or crop. Opening an image from a file, a URI or a URL, or from its encoded bytes, downsizing it, standing it upright and choosing between WebP, JPEG and PNG is `com.oddlyclever.media:media-image`, package `com.oddlyclever.media.image`. Animated WebP and XMP metadata are not written.

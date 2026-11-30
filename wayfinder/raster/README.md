@@ -7,7 +7,7 @@ Raster tiles for [wayfinder](..): a raster basemap for `WayfinderMap`, tile byte
 ## Install
 
 ```kotlin
-implementation("com.oddlyclever:wayfinder-raster:0.0.9")
+implementation("com.oddlyclever.wayfinder:wayfinder-raster:0.0.9")
 ```
 
 It exposes `wayfinder` and map-view-tiles-raster as `api`. There is no dependency-injection container.
@@ -35,4 +35,4 @@ The full documentation is in the module's section of the [knowledge base](../../
 
 ## For coding agents
 
-The module ships an [Agent Skill](https://agentskills.io/specification), `com-oddlyclever-wayfinder-raster`, for the agents of projects that depend on it: what the library is for, how it's meant to be called, and the mistakes that compile. It is written at [src/commonMain/skills/com-oddlyclever-wayfinder-raster/SKILL.md](src/commonMain/skills/com-oddlyclever-wayfinder-raster/SKILL.md) and published inside every sources jar, at `commonMain/skills/com-oddlyclever-wayfinder-raster/`.
+The module ships an [Agent Skill](https://agentskills.io/specification), `com-oddlyclever-wayfinder-wayfinder-raster`, for the agents of projects that depend on it: what the library is for, how it's meant to be called, and the mistakes that compile. It is written at [src/commonMain/skills/com-oddlyclever-wayfinder-wayfinder-raster/SKILL.md](src/commonMain/skills/com-oddlyclever-wayfinder-wayfinder-raster/SKILL.md) and published inside every sources jar, at `commonMain/skills/com-oddlyclever-wayfinder-wayfinder-raster/`.

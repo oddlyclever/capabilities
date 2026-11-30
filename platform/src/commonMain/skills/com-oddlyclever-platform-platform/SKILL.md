@@ -1,5 +1,5 @@
 ---
-name: com-oddlyclever-platform
+name: com-oddlyclever-platform-platform
 description: >-
   Get the Android application Context and the activity currently in front from
   anywhere, without passing a Context through every constructor, in Kotlin
@@ -22,7 +22,7 @@ metadata:
 
 # platform
 
-`com.oddlyclever:platform`, package `com.oddlyclever.platform`. Called from Kotlin only: there is no Swift or JavaScript surface.
+`com.oddlyclever.platform:platform`, package `com.oddlyclever.platform`. Called from Kotlin only: there is no Swift or JavaScript surface.
 
 ## What it solves
 

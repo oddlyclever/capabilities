@@ -1,5 +1,5 @@
 ---
-name: com-oddlyclever-wayfinder
+name: com-oddlyclever-wayfinder-wayfinder
 description: >-
   Show an interactive map in a Compose Multiplatform app on Android, iOS,
   desktop and web: the WayfinderMap composable and its state, the base the other
@@ -13,7 +13,7 @@ description: >-
   zoom range or a bounding box, reading the visible bounds for a search-this-area
   query, taps on the map and on markers, and tile URL templates (XYZ or TMS)
   fetched through your own HTTP client and cache. Drawing a map to an image
-  without a composition is com.oddlyclever:wayfinder-frame.
+  without a composition is com.oddlyclever.wayfinder:wayfinder-frame.
 license: Apache-2.0
 metadata:
   version: "0.0.9"
@@ -22,7 +22,7 @@ metadata:
 
 # wayfinder
 
-`com.oddlyclever:wayfinder`, package `com.oddlyclever.wayfinder`, with tracks and the user's position in `com.oddlyclever.wayfinder.track`. Called from Kotlin only: there is no Swift or JavaScript surface. It is built on map-view (`com.coderwise.libs:map-view`), and map-view's types are part of its API and come with it: `LatLon(lat, lon)`, `TileKey`, `MapCameraState` and `MapOverlayScope` are in `com.coderwise.libs.mapview`.
+`com.oddlyclever.wayfinder:wayfinder`, package `com.oddlyclever.wayfinder`, with tracks and the user's position in `com.oddlyclever.wayfinder.track`. Called from Kotlin only: there is no Swift or JavaScript surface. It is built on map-view (`com.coderwise.libs:map-view`), and map-view's types are part of its API and come with it: `LatLon(lat, lon)`, `TileKey`, `MapCameraState` and `MapOverlayScope` are in `com.coderwise.libs.mapview`.
 
 ## What it solves
 
@@ -35,7 +35,7 @@ Describe the source, give the app's fetching once, make the layer, and pass ever
 ```kotlin
 import com.coderwise.libs.mapview.LatLon
 import com.oddlyclever.wayfinder.*
-import com.oddlyclever.wayfinder.vector.vectorBasemap // from com.oddlyclever:wayfinder-vector
+import com.oddlyclever.wayfinder.vector.vectorBasemap // from com.oddlyclever.wayfinder:wayfinder-vector
 
 val streets = TileSource(
     id = "streets",
@@ -133,4 +133,4 @@ For course-up, set `state.orientation = Orientation.CourseUp` and keep `state.he
 
 ## What it is not for
 
-It draws no basemap by itself: a map with no `layers` shows no tiles. Vector basemaps are in `com.oddlyclever:wayfinder-vector` (package `com.oddlyclever.wayfinder.vector`), raster basemaps in `com.oddlyclever:wayfinder-raster` (`com.oddlyclever.wayfinder.raster`), GeoJSON in `com.oddlyclever:wayfinder-geojson` (`com.oddlyclever.wayfinder.geojson`), maps drawn to images in `com.oddlyclever:wayfinder-frame`, map images on a server in `com.oddlyclever:wayfinder-headless`, and a tile cache for the client in `com.oddlyclever:wayfinder-cache` (`com.oddlyclever.wayfinder.cache`). It does not fetch, cache or store tiles, find the user's location or read a compass, search for places or route between them; the app supplies those.
+It draws no basemap by itself: a map with no `layers` shows no tiles. Vector basemaps are in `com.oddlyclever.wayfinder:wayfinder-vector` (package `com.oddlyclever.wayfinder.vector`), raster basemaps in `com.oddlyclever.wayfinder:wayfinder-raster` (`com.oddlyclever.wayfinder.raster`), GeoJSON in `com.oddlyclever.wayfinder:wayfinder-geojson` (`com.oddlyclever.wayfinder.geojson`), maps drawn to images in `com.oddlyclever.wayfinder:wayfinder-frame`, map images on a server in `com.oddlyclever.wayfinder:wayfinder-headless`, and a tile cache for the client in `com.oddlyclever.wayfinder:wayfinder-cache` (`com.oddlyclever.wayfinder.cache`). It does not fetch, cache or store tiles, find the user's location or read a compass, search for places or route between them; the app supplies those.

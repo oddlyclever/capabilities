@@ -1,5 +1,5 @@
 ---
-name: com-oddlyclever-wayfinder-frame
+name: com-oddlyclever-wayfinder-wayfinder-frame
 description: >-
   Draw a map to an image without showing a live, interactive map: a static
   map, a map snapshot, a route thumbnail or preview for a card or list row, a
@@ -12,7 +12,7 @@ description: >-
   Use instead of capturing a map view off screen, calling a static-maps web
   API, or stitching tiles onto a canvas by hand. Tiles come from vector or
   raster frame layers; for map images in one call on a JVM server, see
-  com.oddlyclever:wayfinder-headless.
+  com.oddlyclever.wayfinder:wayfinder-headless.
 license: Apache-2.0
 metadata:
   version: "0.0.9"
@@ -21,7 +21,7 @@ metadata:
 
 # wayfinder-frame
 
-`com.oddlyclever:wayfinder-frame`, package `com.oddlyclever.wayfinder.frame`. Called from Kotlin only: there is no Swift or JavaScript surface.
+`com.oddlyclever.wayfinder:wayfinder-frame`, package `com.oddlyclever.wayfinder.frame`. Called from Kotlin only: there is no Swift or JavaScript surface.
 
 ## What it solves
 
@@ -68,7 +68,7 @@ MapFrame(
 
 To fetch once and draw more than once, `prepareMap(size, density, position, layers, background)` returns a `PreparedMap`: `toImageBitmap(overlay)` draws it to a bitmap, and `MapFramePainter(map) { projection -> … }` puts it in an `Image`, where it scales as a whole, lines and overlay included. `renderMap` is `prepareMap` followed by `toImageBitmap`. To draw over an image made earlier, build `MapFrameProjection(position, size, density)` with the values it was rendered with.
 
-The layers come from the module that decodes the tiles: `vectorFrameLayer` in `com.oddlyclever:wayfinder-vector` (package `com.oddlyclever.wayfinder.vector`) and `rasterFrameLayer` in `com.oddlyclever:wayfinder-raster` (package `com.oddlyclever.wayfinder.raster`). Any `MapFrameLayer` of your own works too.
+The layers come from the module that decodes the tiles: `vectorFrameLayer` in `com.oddlyclever.wayfinder:wayfinder-vector` (package `com.oddlyclever.wayfinder.vector`) and `rasterFrameLayer` in `com.oddlyclever.wayfinder:wayfinder-raster` (package `com.oddlyclever.wayfinder.raster`). Any `MapFrameLayer` of your own works too.
 
 ## Invariants and traps
 
@@ -84,11 +84,11 @@ The layers come from the module that decodes the tiles: `vectorFrameLayer` in `c
 
 **No names unless a layer gets a `TextMeasurer`.** `vectorFrameLayer` without `names` draws roads and land with no labels, silently. In a composable use `rememberTextMeasurer()`; on the JVM outside one, `TextMeasurer(createFontFamilyResolver(), density, LayoutDirection.Ltr)`.
 
-**WebP here is lossy only.** `encodeToWebp(quality = MAP_WEBP_QUALITY, metadata = null)` takes `quality` 0 to 100, 90 by default, and throws `IllegalArgumentException` outside it or for an image more than 16,383 pixels a side; an encoder failure is `WebpException`, never an empty array. WebP is encoded by libwebp built into `com.oddlyclever:media-webp` on Android and iOS and by Skia on the JVM and the web. `encodeToPng()` uses `Bitmap.compress` on Android and Skia elsewhere, carries no metadata, and throws `IllegalStateException` when the platform refuses the image. There is no JPEG.
+**WebP here is lossy only.** `encodeToWebp(quality = MAP_WEBP_QUALITY, metadata = null)` takes `quality` 0 to 100, 90 by default, and throws `IllegalArgumentException` outside it or for an image more than 16,383 pixels a side; an encoder failure is `WebpException`, never an empty array. WebP is encoded by libwebp built into `com.oddlyclever.media:media-webp` on Android and iOS and by Skia on the JVM and the web. `encodeToPng()` uses `Bitmap.compress` on Android and Skia elsewhere, carries no metadata, and throws `IllegalStateException` when the platform refuses the image. There is no JPEG.
 
 **An empty size or nothing to fit throws.** `renderMap` and `prepareMap` throw `IllegalArgumentException` ("A map image needs a size") for a zero width or height, and `fit` throws for an empty list of points.
 
-**On the JVM, drawing needs Skia's native library for the machine at run time.** A Compose Desktop app already has it; a server process without it fails on the first render with Skiko's `LibraryLoadException`. On Linux, Skia also links against `libGL.so.1`, `libX11.so.6` and `libEGL.so.1`, even with no display. For map images on a server, `com.oddlyclever:wayfinder-headless` bundles Skia for Linux and macOS. Java 21 is required, as for the rest of wayfinder.
+**On the JVM, drawing needs Skia's native library for the machine at run time.** A Compose Desktop app already has it; a server process without it fails on the first render with Skiko's `LibraryLoadException`. On Linux, Skia also links against `libGL.so.1`, `libX11.so.6` and `libEGL.so.1`, even with no display. For map images on a server, `com.oddlyclever.wayfinder:wayfinder-headless` bundles Skia for Linux and macOS. Java 21 is required, as for the rest of wayfinder.
 
 ## What moved, and what it used to be called
 
@@ -100,4 +100,4 @@ The layers come from the module that decodes the tiles: `vectorFrameLayer` in `c
 
 ## What it is not for
 
-It draws a map that does not move; panning, zooming, markers that respond to touch and the user's live position are the interactive map's, in `com.oddlyclever:wayfinder`. It does not fetch tiles or cache them between calls: the layer's load function is the app's, with its own HTTP client and cache. It encodes PNG and lossy WebP only, and draws no map ornaments such as a scale bar, compass or attribution; an image that needs attribution draws it in the overlay.
+It draws a map that does not move; panning, zooming, markers that respond to touch and the user's live position are the interactive map's, in `com.oddlyclever.wayfinder:wayfinder`. It does not fetch tiles or cache them between calls: the layer's load function is the app's, with its own HTTP client and cache. It encodes PNG and lossy WebP only, and draws no map ornaments such as a scale bar, compass or attribution; an image that needs attribution draws it in the overlay.

@@ -9,8 +9,10 @@ plugins {
     alias(libs.plugins.vanniktech.mavenPublish)
 }
 
-group = libs.versions.group.get()
+// The family's group, so same-named parts of different families stay distinct projects.
+group = "com.oddlyclever.wayfinder"
 version = libs.versions.versionName.get()
+base.archivesName = "wayfinder"
 
 // The base of the wayfinder family: what every wayfinder extension shares, on top of map-view. An app that only
 // wants map-view with wayfinder's helpers takes this alone; each extension adds its own dependency and nothing else.

@@ -1,8 +1,7 @@
 [versions]
-# `namespace` is the package/bundleId prefix; each module appends its own name.
-# `group` is the Maven groupId. Both are com.oddlyclever here.
+# `namespace` is the package/bundleId prefix; each module appends its own name. There is no shared Maven group: each
+# module sets its family's, com.oddlyclever.<family>, in its own build file.
 namespace = "com.oddlyclever"
-group = "com.oddlyclever"
 versionName = "0.0.9"
 
 # The Java version of every module: its jvmToolchain, and its Android jvmTarget. 21 because map-view's JVM classes are

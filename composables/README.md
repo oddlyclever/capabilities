@@ -9,7 +9,7 @@ The Compose Multiplatform parts every app ends up writing for itself: text that 
 ## Install
 
 ```kotlin
-implementation("com.oddlyclever:composables:0.0.10")
+implementation("com.oddlyclever.composables:composables:0.0.10")
 ```
 
 There is nothing to set up and no dependency-injection container.
@@ -73,4 +73,4 @@ The native macOS `NSCursor` hover workaround in [ResizeCursor.macos.kt](src/maco
 
 ## For coding agents
 
-The module ships an [Agent Skill](https://agentskills.io/specification), `com-oddlyclever-composables`, for the agents of projects that depend on it: what the library is for, how it's meant to be called, and the mistakes that compile. It is written at [src/commonMain/skills/com-oddlyclever-composables/SKILL.md](src/commonMain/skills/com-oddlyclever-composables/SKILL.md) and published inside every sources jar, at `commonMain/skills/com-oddlyclever-composables/`.
+The module ships an [Agent Skill](https://agentskills.io/specification), `com-oddlyclever-composables-composables`, for the agents of projects that depend on it: what the library is for, how it's meant to be called, and the mistakes that compile. It is written at [src/commonMain/skills/com-oddlyclever-composables-composables/SKILL.md](src/commonMain/skills/com-oddlyclever-composables-composables/SKILL.md) and published inside every sources jar, at `commonMain/skills/com-oddlyclever-composables-composables/`.

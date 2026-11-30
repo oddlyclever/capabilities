@@ -9,7 +9,7 @@ A frame is drawn without a composition: to an image for a share sheet, a notific
 ## Install
 
 ```kotlin
-implementation("com.oddlyclever:wayfinder-frame:0.0.9")
+implementation("com.oddlyclever.wayfinder:wayfinder-frame:0.0.9")
 ```
 
 It depends on `wayfinder`, and on [`media-webp`](../../media/webp) for encoding. Layers come from the module that draws them, `vectorFrameLayer` in wayfinder-vector or `rasterFrameLayer` in wayfinder-raster, so an app takes only the one it uses. There is no dependency-injection container.
@@ -63,4 +63,4 @@ The full documentation is in the module's section of the [knowledge base](../../
 
 ## For coding agents
 
-The module ships an [Agent Skill](https://agentskills.io/specification), `com-oddlyclever-wayfinder-frame`, for the agents of projects that depend on it: what the library is for, how it's meant to be called, and the mistakes that compile. It is written at [src/commonMain/skills/com-oddlyclever-wayfinder-frame/SKILL.md](src/commonMain/skills/com-oddlyclever-wayfinder-frame/SKILL.md) and published inside every sources jar, at `commonMain/skills/com-oddlyclever-wayfinder-frame/`.
+The module ships an [Agent Skill](https://agentskills.io/specification), `com-oddlyclever-wayfinder-wayfinder-frame`, for the agents of projects that depend on it: what the library is for, how it's meant to be called, and the mistakes that compile. It is written at [src/commonMain/skills/com-oddlyclever-wayfinder-wayfinder-frame/SKILL.md](src/commonMain/skills/com-oddlyclever-wayfinder-wayfinder-frame/SKILL.md) and published inside every sources jar, at `commonMain/skills/com-oddlyclever-wayfinder-wayfinder-frame/`.

@@ -1,5 +1,5 @@
 ---
-name: com-oddlyclever-composables
+name: com-oddlyclever-composables-composables
 description: >-
   Copy text to the clipboard from Compose Multiplatform with one composable:
   TextCopy shows text with a copy icon, copies on tap, shows a tick when
@@ -24,7 +24,7 @@ metadata:
 
 # composables
 
-`com.oddlyclever:composables`, package `com.oddlyclever.composables`, with text components in `com.oddlyclever.composables.text`. Called from Kotlin only.
+`com.oddlyclever.composables:composables`, package `com.oddlyclever.composables`, with text components in `com.oddlyclever.composables.text`. Called from Kotlin only.
 
 ## What it solves
 
@@ -143,7 +143,7 @@ VoiceIndicator(level = null, color = MaterialTheme.colorScheme.primary, pattern 
 
 The module was first released in 0.0.7 as `sundries-compose`, and its API has only grown since.
 
-- **Since 0.0.10, the module is `composables`.** The artifact `com.oddlyclever:sundries-compose` became `com.oddlyclever:composables`, and the package `com.oddlyclever.sundries` became `com.oddlyclever.composables`, `.text` included. Code written for 0.0.9 or earlier changes its dependency and its imports; no declaration changed.
+- **Since 0.0.10, the module is `composables`.** The artifact `com.oddlyclever:sundries-compose` became `com.oddlyclever.composables:composables`, and the package `com.oddlyclever.sundries` became `com.oddlyclever.composables`, `.text` included. Code written for 0.0.9 or earlier changes its dependency and its imports; no declaration changed.
 
 - **Since 0.0.10, `GlassSurface`, `Modifier.glassBackdrop`, `rememberGlassBackdrop`, `GlassDefaults` and `LocalBackdropBlur` exist.** Code written for 0.0.9 or earlier that drew a translucent overlay over scrolling content can use them instead.
 

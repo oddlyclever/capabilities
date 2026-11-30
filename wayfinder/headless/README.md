@@ -8,7 +8,7 @@ Map images on a server for [wayfinder](..): coordinates in, WebP or PNG bytes ou
 
 ```kotlin
 dependencies {
-    implementation("com.oddlyclever:wayfinder-headless:0.0.9")
+    implementation("com.oddlyclever.wayfinder:wayfinder-headless:0.0.9")
 }
 ```
 
@@ -41,4 +41,4 @@ The full documentation is in the module's section of the [knowledge base](../../
 
 ## For coding agents
 
-The module ships an [Agent Skill](https://agentskills.io/specification), `com-oddlyclever-wayfinder-headless`, for the agents of projects that depend on it: what the library is for, how it's meant to be called, and the mistakes that compile. It is written at [src/main/skills/com-oddlyclever-wayfinder-headless/SKILL.md](src/main/skills/com-oddlyclever-wayfinder-headless/SKILL.md) and published inside the sources jar, at `skills/com-oddlyclever-wayfinder-headless/`.
+The module ships an [Agent Skill](https://agentskills.io/specification), `com-oddlyclever-wayfinder-wayfinder-headless`, for the agents of projects that depend on it: what the library is for, how it's meant to be called, and the mistakes that compile. It is written at [src/main/skills/com-oddlyclever-wayfinder-wayfinder-headless/SKILL.md](src/main/skills/com-oddlyclever-wayfinder-wayfinder-headless/SKILL.md) and published inside the sources jar, at `skills/com-oddlyclever-wayfinder-wayfinder-headless/`.

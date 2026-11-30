@@ -1,5 +1,5 @@
 ---
-name: com-oddlyclever-h3spatial
+name: com-oddlyclever-h3spatial-h3spatial
 description: >-
   Put latitude/longitude points into Uber H3 hexagonal grid cells in Kotlin
   Multiplatform, with the same cell IDs on the JVM, Android, iOS, JS, Wasm
@@ -20,7 +20,7 @@ metadata:
 
 # h3spatial
 
-`com.oddlyclever:h3spatial`, package `com.oddlyclever.h3spatial`. Called from Kotlin only: there is no Swift or JavaScript surface of its own.
+`com.oddlyclever.h3spatial:h3spatial`, package `com.oddlyclever.h3spatial`. Called from Kotlin only: there is no Swift or JavaScript surface of its own.
 
 ## What it solves
 
@@ -49,7 +49,7 @@ Coordinates come back as `H3LatLng(lat, lng)` in degrees, rounded to eight decim
 
 `isValidCell` is the one call that never throws for bad input; use it on an index from outside before passing it on. Every other call throws `H3SpatialException` for invalid input, the same inputs on every target, and `code` carries H3's own error code: `2` for a bad `k`, `3` for coordinates out of range, `4` for a resolution out of range or the wrong way round, `5` for an invalid cell, `12` for cells at different resolutions, `14` for a result too large to list.
 
-`cellsToGeoJson` returns a `FeatureCollection` with one `Polygon` per cell, its ring closed, positions in GeoJSON's `[lng, lat]` order, and the cell's canonical index in `properties.h3`. It is text so that any GeoJSON reader can take it; to draw it on a wayfinder map, `com.oddlyclever:wayfinder-geojson`, package `com.oddlyclever.wayfinder.geojson`, takes GeoJSON text.
+`cellsToGeoJson` returns a `FeatureCollection` with one `Polygon` per cell, its ring closed, positions in GeoJSON's `[lng, lat]` order, and the cell's canonical index in `properties.h3`. It is text so that any GeoJSON reader can take it; to draw it on a wayfinder map, `com.oddlyclever.wayfinder:wayfinder-geojson`, package `com.oddlyclever.wayfinder.geojson`, takes GeoJSON text.
 
 ## Invariants and traps
 

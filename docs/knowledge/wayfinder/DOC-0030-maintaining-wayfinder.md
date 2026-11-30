@@ -40,4 +40,4 @@ Common behaviour is pinned in `commonTest`, which runs on every target: camera f
 
 ## The agent skill
 
-The module's agent skill is at `src/commonMain/skills/com-oddlyclever-wayfinder/SKILL.md`. The build copies it into every sources jar, at `commonMain/skills/com-oddlyclever-wayfinder/`, where a consumer's tooling reads it.
+The module's agent skill is at `src/commonMain/skills/com-oddlyclever-wayfinder-wayfinder/SKILL.md`. The build copies it into every sources jar, at `commonMain/skills/com-oddlyclever-wayfinder-wayfinder/`, where a consumer's tooling reads it.

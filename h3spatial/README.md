@@ -2,7 +2,7 @@
 
 Uber [H3](https://github.com/uber/h3) hexagonal grid indexing for Kotlin Multiplatform, behind one `H3SpatialService` with a `String` cell vocabulary that is identical on every target.
 
-`com.oddlyclever:h3spatial`
+`com.oddlyclever.h3spatial:h3spatial`
 
 ## What it does
 
@@ -25,7 +25,7 @@ Add it to the `commonMain` source set of the consuming module:
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation("com.oddlyclever:h3spatial:0.0.9")
+            implementation("com.oddlyclever.h3spatial:h3spatial:0.0.9")
         }
     }
 }
@@ -67,7 +67,7 @@ The full documentation is in the module's section of the [knowledge base](../doc
 
 ## For coding agents
 
-The module ships an [Agent Skill](https://agentskills.io/specification), `com-oddlyclever-h3spatial`, for the agents of projects that depend on it: what the library is for, how it's meant to be called, and the mistakes that compile. It is written at [src/commonMain/skills/com-oddlyclever-h3spatial/SKILL.md](src/commonMain/skills/com-oddlyclever-h3spatial/SKILL.md) and published inside every sources jar, at `commonMain/skills/com-oddlyclever-h3spatial/`.
+The module ships an [Agent Skill](https://agentskills.io/specification), `com-oddlyclever-h3spatial-h3spatial`, for the agents of projects that depend on it: what the library is for, how it's meant to be called, and the mistakes that compile. It is written at [src/commonMain/skills/com-oddlyclever-h3spatial-h3spatial/SKILL.md](src/commonMain/skills/com-oddlyclever-h3spatial-h3spatial/SKILL.md) and published inside every sources jar, at `commonMain/skills/com-oddlyclever-h3spatial-h3spatial/`.
 
 ## Third-party code
 

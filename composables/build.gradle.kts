@@ -9,8 +9,10 @@ plugins {
     alias(libs.plugins.vanniktech.mavenPublish)
 }
 
-group = libs.versions.group.get()
+// The family's group, so same-named parts of different families stay distinct projects.
+group = "com.oddlyclever.composables"
 version = libs.versions.versionName.get()
+base.archivesName = "composables"
 
 // The Compose parts apps keep writing for themselves: modifier and test-tag helpers, colour and size conversions,
 // window-size checks, text effects, and copying text to the clipboard with TextCopy.

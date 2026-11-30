@@ -45,9 +45,10 @@ includeBuild("../mapview-mobile") {
     }
 }
 
-// One `include(...)` per module, each a standalone Kotlin Multiplatform library. The artifactId is the project path with
-// its colons as dashes: `:media:webp` is published as `com.oddlyclever:media-webp`. A family of modules shares a folder,
-// and a module that drops a standard target says which, and why, beside its line.
+// One `include(...)` per module, each a standalone Kotlin Multiplatform library. A family is one folder, one Maven group,
+// one subtree and one package root: `:media:webp`, in `media/webp/`, is `com.oddlyclever.media:media-webp`, its artifactId
+// the path with its colons as dashes. A module in no family is a family of one, `com.oddlyclever.platform:platform`. A
+// module that drops a standard target says which, and why, beside its line.
 
 // wayfinder: maps on map-view, with tracks and the user's position. The base every :wayfinder:<part> builds on, so it
 // keeps its own code beside the folders of its parts.

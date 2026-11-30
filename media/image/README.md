@@ -7,7 +7,7 @@ Images downsized and encoded for an upload or a file: a photo from the camera or
 ## Install
 
 ```kotlin
-implementation("com.oddlyclever:media-image:0.0.9")
+implementation("com.oddlyclever.media:media-image:0.0.9")
 ```
 
 It depends on [media-webp](../webp), which encodes the WebP, and on Android on [platform](../../platform), which supplies the application context, so `ImageProcessor()` needs nothing passed in. On the JVM it needs Skia's native library at run time, which a Compose desktop app already has; [How Each Target Works](../../docs/knowledge/media-image/DOC-0015-how-each-target-works.md) says what anything else adds.
@@ -46,4 +46,4 @@ The full documentation is in the module's section of the [knowledge base](../../
 
 ## For coding agents
 
-The module ships an [Agent Skill](https://agentskills.io/specification), `com-oddlyclever-media-image`, for the agents of projects that depend on it: what the library is for, how it's meant to be called, and the mistakes that compile. It is written at [src/commonMain/skills/com-oddlyclever-media-image/SKILL.md](src/commonMain/skills/com-oddlyclever-media-image/SKILL.md) and published inside every sources jar, at `commonMain/skills/com-oddlyclever-media-image/`.
+The module ships an [Agent Skill](https://agentskills.io/specification), `com-oddlyclever-media-media-image`, for the agents of projects that depend on it: what the library is for, how it's meant to be called, and the mistakes that compile. It is written at [src/commonMain/skills/com-oddlyclever-media-media-image/SKILL.md](src/commonMain/skills/com-oddlyclever-media-media-image/SKILL.md) and published inside every sources jar, at `commonMain/skills/com-oddlyclever-media-media-image/`.

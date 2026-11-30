@@ -12,8 +12,8 @@ First released in 0.0.3, and not yet published to Maven Central. Its API is 0.x 
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation("com.oddlyclever:wayfinder:0.0.9")
-            implementation("com.oddlyclever:wayfinder-vector:0.0.9")   // for a vector basemap
+            implementation("com.oddlyclever.wayfinder:wayfinder:0.0.9")
+            implementation("com.oddlyclever.wayfinder:wayfinder-vector:0.0.9")   // for a vector basemap
         }
     }
 }
@@ -78,4 +78,4 @@ The map's ornaments, in `com.oddlyclever.wayfinder.controls`, are derived from m
 
 ## For coding agents
 
-The module ships an [Agent Skill](https://agentskills.io/specification), `com-oddlyclever-wayfinder`, for the agents of projects that depend on it: what the library is for, how it's meant to be called, and the mistakes that compile. It is written at [src/commonMain/skills/com-oddlyclever-wayfinder/SKILL.md](src/commonMain/skills/com-oddlyclever-wayfinder/SKILL.md) and published inside every sources jar, at `commonMain/skills/com-oddlyclever-wayfinder/`.
+The module ships an [Agent Skill](https://agentskills.io/specification), `com-oddlyclever-wayfinder-wayfinder`, for the agents of projects that depend on it: what the library is for, how it's meant to be called, and the mistakes that compile. It is written at [src/commonMain/skills/com-oddlyclever-wayfinder-wayfinder/SKILL.md](src/commonMain/skills/com-oddlyclever-wayfinder-wayfinder/SKILL.md) and published inside every sources jar, at `commonMain/skills/com-oddlyclever-wayfinder-wayfinder/`.

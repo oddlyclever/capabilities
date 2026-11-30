@@ -7,7 +7,7 @@ GeoJSON on a [wayfinder](..) map, from text, from a URL, or already in [aughtone
 ## Install
 
 ```kotlin
-implementation("com.oddlyclever:wayfinder-geojson:0.0.9")
+implementation("com.oddlyclever.wayfinder:wayfinder-geojson:0.0.9")
 ```
 
 It exposes `wayfinder` and aughtone-types as `api`, so `GeoFeatureCollection`, `GeoFeature` and the geometry types, in `io.github.aughtone.types.geo`, are available without declaring them. There is no dependency-injection container.
@@ -45,4 +45,4 @@ The drawing and hit-testing, in `GeoJsonOverlay.kt`, `Draw.kt`, `Shapes.kt` and 
 
 ## For coding agents
 
-The module ships an [Agent Skill](https://agentskills.io/specification), `com-oddlyclever-wayfinder-geojson`, for the agents of projects that depend on it: what the library is for, how it's meant to be called, and the mistakes that compile. It is written at [src/commonMain/skills/com-oddlyclever-wayfinder-geojson/SKILL.md](src/commonMain/skills/com-oddlyclever-wayfinder-geojson/SKILL.md) and published inside every sources jar, at `commonMain/skills/com-oddlyclever-wayfinder-geojson/`.
+The module ships an [Agent Skill](https://agentskills.io/specification), `com-oddlyclever-wayfinder-wayfinder-geojson`, for the agents of projects that depend on it: what the library is for, how it's meant to be called, and the mistakes that compile. It is written at [src/commonMain/skills/com-oddlyclever-wayfinder-wayfinder-geojson/SKILL.md](src/commonMain/skills/com-oddlyclever-wayfinder-wayfinder-geojson/SKILL.md) and published inside every sources jar, at `commonMain/skills/com-oddlyclever-wayfinder-wayfinder-geojson/`.

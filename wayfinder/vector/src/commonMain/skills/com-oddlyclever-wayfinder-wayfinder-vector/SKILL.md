@@ -1,5 +1,5 @@
 ---
-name: com-oddlyclever-wayfinder-vector
+name: com-oddlyclever-wayfinder-wayfinder-vector
 description: >-
   Vector basemaps for a wayfinder map in Compose Multiplatform: streets, roads,
   water, parks, buildings and place names drawn from vector tiles (Mapbox
@@ -11,7 +11,7 @@ description: >-
   sharp at every zoom and rotation, drawing vector tiles to bitmaps on the CPU
   to work around a GPU driver crash, and the same vector basemap on a map
   rendered to an image. Image tiles, such as satellite imagery or a hillshade,
-  are com.oddlyclever:wayfinder-raster.
+  are com.oddlyclever.wayfinder:wayfinder-raster.
 license: Apache-2.0
 metadata:
   version: "0.0.9"
@@ -20,7 +20,7 @@ metadata:
 
 # wayfinder-vector
 
-`com.oddlyclever:wayfinder-vector`, package `com.oddlyclever.wayfinder.vector`. Called from Kotlin only: there is no Swift or JavaScript surface. It brings `com.oddlyclever:wayfinder` with it, and map-view's vector renderer, whose `VectorStyle` and `NameStyle` are in `com.coderwise.libs.mapview.tiles.vector`.
+`com.oddlyclever.wayfinder:wayfinder-vector`, package `com.oddlyclever.wayfinder.vector`. Called from Kotlin only: there is no Swift or JavaScript surface. It brings `com.oddlyclever.wayfinder:wayfinder` with it, and map-view's vector renderer, whose `VectorStyle` and `NameStyle` are in `com.coderwise.libs.mapview.tiles.vector`.
 
 ## What it solves
 
@@ -54,7 +54,7 @@ val Quiet: VectorStyle = MapStyles.Light.copy(poiName = NameStyle(9.5f, enabled 
 val quietBasemap = vectorBasemap(streets, client, style = Quiet)
 ```
 
-For a map drawn without a composition, by `renderMap` or `MapFrame` in `com.oddlyclever:wayfinder-frame`, the same basemap is `vectorFrameLayer`. Give it a `TextMeasurer` to draw names:
+For a map drawn without a composition, by `renderMap` or `MapFrame` in `com.oddlyclever.wayfinder:wayfinder-frame`, the same basemap is `vectorFrameLayer`. Give it a `TextMeasurer` to draw names:
 
 ```kotlin
 val names = rememberTextMeasurer()
@@ -94,4 +94,4 @@ val layer = vectorFrameLayer(streets.zoomRange, style = MapStyles.Dark, names = 
 
 ## What it is not for
 
-It draws OpenMapTiles vector tiles and nothing else: image tiles are `rasterBasemap` in `com.oddlyclever:wayfinder-raster`, and GeoJSON is in `com.oddlyclever:wayfinder-geojson`. It does not host, fetch or cache tiles, and it does not read MapLibre style documents. Its two styles draw footpaths solid, and tunnels and bridges like other roads of their class; map-view's `LayerStyle.dash` and `VectorStyle.roadDetail` can draw both, in a style of your own.
+It draws OpenMapTiles vector tiles and nothing else: image tiles are `rasterBasemap` in `com.oddlyclever.wayfinder:wayfinder-raster`, and GeoJSON is in `com.oddlyclever.wayfinder:wayfinder-geojson`. It does not host, fetch or cache tiles, and it does not read MapLibre style documents. Its two styles draw footpaths solid, and tunnels and bridges like other roads of their class; map-view's `LayerStyle.dash` and `VectorStyle.roadDetail` can draw both, in a style of your own.

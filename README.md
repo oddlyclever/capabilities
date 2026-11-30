@@ -2,7 +2,7 @@
 
 Independent, composable Kotlin Multiplatform libraries, one capability each: maps, spatial indexing, image and WebP encoding, and the platform plumbing they share. Each is a small library you depend on, not code you copy, and none knows anything about the app that uses it.
 
-Every module's coordinates are `com.oddlyclever:<module>`, and every module builds for the same targets:
+Every module's coordinates are `com.oddlyclever.<family>:<artifactId>`: a family's group, and an artifactId that names the family first, such as `com.oddlyclever.media:media-webp` or `com.oddlyclever.wayfinder:wayfinder-raster`. A module in no family is a family of one, `com.oddlyclever.platform:platform`. Every module builds for the same targets:
 
 **JVM · Android · iOS (arm64, simulator) · JS (browser) · wasmJs (browser)**
 
@@ -51,7 +51,7 @@ Some modules also build for native desktop, for command-line tools and desktop a
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation("com.oddlyclever:example:0.0.9")
+            implementation("com.oddlyclever.example:example:0.0.9")
         }
     }
 }
@@ -73,14 +73,14 @@ To work on a module alongside an app, include this repository as a **composite b
 includeBuild("../capabilities") {
     name = "capabilities"
     dependencySubstitution {
-        substitute(module("com.oddlyclever:example")).using(project(":example"))
-        substitute(module("com.oddlyclever:media-webp")).using(project(":media:webp"))
+        substitute(module("com.oddlyclever.example:example")).using(project(":example"))
+        substitute(module("com.oddlyclever.media:media-webp")).using(project(":media:webp"))
         // one line per module the app uses
     }
 }
 ```
 
-Each module needs its line: a module in a family, `media-webp` say, is the project `:media:webp`, which Gradle cannot work out from the coordinates. The app keeps depending on the same coordinates, and Gradle builds them from your checkout. This build in turn builds map-view from a checkout of [mapview-mobile](https://github.com/coderwise/mapview-mobile), which has to sit beside it as `../mapview-mobile`, until map-view publishes from that repository.
+Each module needs its line. Gradle substitutes automatically only where a project's group and name match the coordinates, and a part's project name is its leaf: `:media:webp` is `com.oddlyclever.media:webp` to Gradle, never `media-webp`. The app keeps depending on the same coordinates, and Gradle builds them from your checkout. This build in turn builds map-view from a checkout of [mapview-mobile](https://github.com/coderwise/mapview-mobile), which has to sit beside it as `../mapview-mobile`, until map-view publishes from that repository.
 
 To try a local change without a composite build, publish it to your local Maven repository with `./gradlew :example:publishToMavenLocal`.
 

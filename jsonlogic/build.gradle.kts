@@ -7,8 +7,10 @@ plugins {
     alias(libs.plugins.vanniktech.mavenPublish)
 }
 
-group = libs.versions.group.get()
+// The family's group, so same-named parts of different families stay distinct projects.
+group = "com.oddlyclever.jsonlogic"
 version = libs.versions.versionName.get()
+base.archivesName = "jsonlogic"
 
 // A clean-room JSONLogic (https://jsonlogic.com) rule evaluator. Pure common Kotlin, stdlib only, so one rule evaluates
 // to the same result on every target by construction.

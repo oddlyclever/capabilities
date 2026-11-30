@@ -1,5 +1,5 @@
 ---
-name: com-oddlyclever-wayfinder-raster
+name: com-oddlyclever-wayfinder-wayfinder-raster
 description: >-
   Raster basemaps for a wayfinder map in Compose Multiplatform: image tiles in
   PNG, JPEG or WebP, such as satellite or aerial imagery, a topographic or
@@ -10,7 +10,7 @@ description: >-
   rather than a crash, fade tiles in as they arrive without flicker when the
   user pans back, set a layer's opacity, and draw the same image tiles on a map
   rendered to an image. Street maps drawn from vector tiles are
-  com.oddlyclever:wayfinder-vector.
+  com.oddlyclever.wayfinder:wayfinder-vector.
 license: Apache-2.0
 metadata:
   version: "0.0.9"
@@ -19,7 +19,7 @@ metadata:
 
 # wayfinder-raster
 
-`com.oddlyclever:wayfinder-raster`, package `com.oddlyclever.wayfinder.raster`. Called from Kotlin only: there is no Swift or JavaScript surface. It brings `com.oddlyclever:wayfinder` with it, and map-view's raster slot.
+`com.oddlyclever.wayfinder:wayfinder-raster`, package `com.oddlyclever.wayfinder.raster`. Called from Kotlin only: there is no Swift or JavaScript surface. It brings `com.oddlyclever.wayfinder:wayfinder` with it, and map-view's raster slot.
 
 ## What it solves
 
@@ -47,7 +47,7 @@ fun ImageryMap(state: WayfinderMapState) {
 
 `rasterBasemap(source, client, alpha = 1f, fadeMillis = 300)`: `alpha` scales the whole layer, and `fadeMillis = 0` turns the fade off. A raster layer stacks over a vector basemap the same way, after it in the list.
 
-For a map drawn without a composition, by `renderMap` or `MapFrame` in `com.oddlyclever:wayfinder-frame`, the same tiles are `rasterFrameLayer`:
+For a map drawn without a composition, by `renderMap` or `MapFrame` in `com.oddlyclever.wayfinder:wayfinder-frame`, the same tiles are `rasterFrameLayer`:
 
 ```kotlin
 val frameLayer = rasterFrameLayer(imagery.zoomRange) { key -> imagery.fetch(client, key) }
@@ -81,4 +81,4 @@ For code that builds its own map-view layer, `decodeRasterTile(bytes)` is the de
 
 ## What it is not for
 
-It draws image tiles and nothing else: vector tiles are `vectorBasemap` in `com.oddlyclever:wayfinder-vector`, and GeoJSON is in `com.oddlyclever:wayfinder-geojson`. It does not fetch, cache or store tiles, and it does not reproject, crop or resize them.
+It draws image tiles and nothing else: vector tiles are `vectorBasemap` in `com.oddlyclever.wayfinder:wayfinder-vector`, and GeoJSON is in `com.oddlyclever.wayfinder:wayfinder-geojson`. It does not fetch, cache or store tiles, and it does not reproject, crop or resize them.

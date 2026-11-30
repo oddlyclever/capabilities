@@ -7,8 +7,10 @@ plugins {
     alias(libs.plugins.vanniktech.mavenPublish)
 }
 
-group = libs.versions.group.get()
+// The family's group, so same-named parts of different families stay distinct projects.
+group = "com.oddlyclever.platform"
 version = libs.versions.versionName.get()
+base.archivesName = "platform"
 
 // What must exist exactly once in a process: on Android, the application context and the activity in front, captured
 // at process start by an App Startup initializer this module's manifest merges into the app. And OsFamily.

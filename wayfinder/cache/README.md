@@ -7,7 +7,7 @@ A tile cache for wayfinder maps, in front of the app's own `TileClient`: a store
 ## Install
 
 ```kotlin
-implementation("com.oddlyclever:wayfinder-cache:0.0.9")
+implementation("com.oddlyclever.wayfinder:wayfinder-cache:0.0.9")
 ```
 
 The package is `com.oddlyclever.wayfinder.cache`. It depends on map-view-core for `TileKey` and on okio, both as `api`, and not on Compose or on `wayfinder` itself, so a server drawing map images with `wayfinder-headless` can use it as well as an app. There is no dependency-injection container.
@@ -38,4 +38,4 @@ The module is derived from map-view-cache 0.3.0, part of [map-view](https://gith
 
 ## For coding agents
 
-The module ships an [Agent Skill](https://agentskills.io/specification), `com-oddlyclever-wayfinder-cache`, for the agents of projects that depend on it: what the library is for, how it's meant to be called, and the mistakes that compile. It is written at [src/commonMain/skills/com-oddlyclever-wayfinder-cache/SKILL.md](src/commonMain/skills/com-oddlyclever-wayfinder-cache/SKILL.md) and published inside every sources jar, at `commonMain/skills/com-oddlyclever-wayfinder-cache/`.
+The module ships an [Agent Skill](https://agentskills.io/specification), `com-oddlyclever-wayfinder-wayfinder-cache`, for the agents of projects that depend on it: what the library is for, how it's meant to be called, and the mistakes that compile. It is written at [src/commonMain/skills/com-oddlyclever-wayfinder-wayfinder-cache/SKILL.md](src/commonMain/skills/com-oddlyclever-wayfinder-wayfinder-cache/SKILL.md) and published inside every sources jar, at `commonMain/skills/com-oddlyclever-wayfinder-wayfinder-cache/`.

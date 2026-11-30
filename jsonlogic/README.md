@@ -7,7 +7,7 @@ A clean-room, dependency-free [JSONLogic](https://jsonlogic.com) rule evaluator 
 ## Install
 
 ```kotlin
-implementation("com.oddlyclever:jsonlogic:0.0.9")
+implementation("com.oddlyclever.jsonlogic:jsonlogic:0.0.9")
 ```
 
 The package is `com.oddlyclever.jsonlogic`. It depends on the Kotlin standard library only.
@@ -50,7 +50,7 @@ The full documentation is in the module's section of the [knowledge base](../doc
 
 ## For coding agents
 
-The module ships an [Agent Skill](https://agentskills.io/specification), `com-oddlyclever-jsonlogic`, for the agents of projects that depend on it: what the library is for, how it's meant to be called, and the mistakes that compile. It is written at [src/commonMain/skills/com-oddlyclever-jsonlogic/SKILL.md](src/commonMain/skills/com-oddlyclever-jsonlogic/SKILL.md) and published inside every sources jar, at `commonMain/skills/com-oddlyclever-jsonlogic/`.
+The module ships an [Agent Skill](https://agentskills.io/specification), `com-oddlyclever-jsonlogic-jsonlogic`, for the agents of projects that depend on it: what the library is for, how it's meant to be called, and the mistakes that compile. It is written at [src/commonMain/skills/com-oddlyclever-jsonlogic-jsonlogic/SKILL.md](src/commonMain/skills/com-oddlyclever-jsonlogic-jsonlogic/SKILL.md) and published inside every sources jar, at `commonMain/skills/com-oddlyclever-jsonlogic-jsonlogic/`.
 
 ## Attribution
 

@@ -1,5 +1,5 @@
 ---
-name: com-oddlyclever-wayfinder-geojson
+name: com-oddlyclever-wayfinder-wayfinder-geojson
 description: >-
   GeoJSON on a wayfinder map in Compose Multiplatform: draw the points, lines
   and polygons of a GeoJSON document, from text or fetched from a URL, over the
@@ -21,7 +21,7 @@ metadata:
 
 # wayfinder-geojson
 
-`com.oddlyclever:wayfinder-geojson`, package `com.oddlyclever.wayfinder.geojson`. Called from Kotlin only: there is no Swift or JavaScript surface. It brings `com.oddlyclever:wayfinder` with it, and aughtone-types, whose GeoJSON model it draws: `GeoFeatureCollection`, `GeoFeature`, the geometry types such as `GeoPoint` and `GeoPolygon`, and property readers such as `stringProperty`, all in `io.github.aughtone.types.geo`. `GeoJsonStyle` is this module's.
+`com.oddlyclever.wayfinder:wayfinder-geojson`, package `com.oddlyclever.wayfinder.geojson`. Called from Kotlin only: there is no Swift or JavaScript surface. It brings `com.oddlyclever.wayfinder:wayfinder` with it, and aughtone-types, whose GeoJSON model it draws: `GeoFeatureCollection`, `GeoFeature`, the geometry types such as `GeoPoint` and `GeoPolygon`, and property readers such as `stringProperty`, all in `io.github.aughtone.types.geo`. `GeoJsonStyle` is this module's.
 
 ## What it solves
 
@@ -100,4 +100,4 @@ WayfinderMap(state, layers = listOf(basemap)) {
 
 ## What it is not for
 
-It draws and parses GeoJSON; it does not write, edit or validate it, style features one by one from their properties, or cluster points. Points that should group as the map zooms out are markers with clustering in `com.oddlyclever:wayfinder`. It does not fetch anything itself: `RemoteGeoJsonLayer` uses the app's `load`.
+It draws and parses GeoJSON; it does not write, edit or validate it, style features one by one from their properties, or cluster points. Points that should group as the map zooms out are markers with clustering in `com.oddlyclever.wayfinder:wayfinder`. It does not fetch anything itself: `RemoteGeoJsonLayer` uses the app's `load`.

@@ -1,5 +1,5 @@
 ---
-name: com-oddlyclever-jsonlogic
+name: com-oddlyclever-jsonlogic-jsonlogic
 description: >-
   Evaluate JSONLogic rules in Kotlin Multiplatform: decide true or false, or
   compute a value, from a rule stored as JSON data, with the same answer on
@@ -21,7 +21,7 @@ metadata:
 
 # jsonlogic
 
-`com.oddlyclever:jsonlogic`, package `com.oddlyclever.jsonlogic`. Called from Kotlin only: there is no Swift or JavaScript surface.
+`com.oddlyclever.jsonlogic:jsonlogic`, package `com.oddlyclever.jsonlogic`. Called from Kotlin only: there is no Swift or JavaScript surface.
 
 ## What it solves
 

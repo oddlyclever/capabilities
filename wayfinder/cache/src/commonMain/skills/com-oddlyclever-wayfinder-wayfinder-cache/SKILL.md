@@ -1,5 +1,5 @@
 ---
-name: com-oddlyclever-wayfinder-cache
+name: com-oddlyclever-wayfinder-wayfinder-cache
 description: >-
   A tile cache for wayfinder maps in Kotlin Multiplatform: keeps the bytes the
   app's TileClient fetches in a size-bounded store on disk or in memory, so a
@@ -19,7 +19,7 @@ metadata:
 
 # wayfinder-cache
 
-`com.oddlyclever:wayfinder-cache`, package `com.oddlyclever.wayfinder.cache`. Called from Kotlin only. It brings map-view-core, for `TileKey` in `com.coderwise.libs.mapview`, and okio, both as `api`; it does not bring Compose or `com.oddlyclever:wayfinder`.
+`com.oddlyclever.wayfinder:wayfinder-cache`, package `com.oddlyclever.wayfinder.cache`. Called from Kotlin only. It brings map-view-core, for `TileKey` in `com.coderwise.libs.mapview`, and okio, both as `api`; it does not bring Compose or `com.oddlyclever.wayfinder:wayfinder`.
 
 ## What it solves
 

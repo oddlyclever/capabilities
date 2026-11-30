@@ -7,7 +7,7 @@ WebP encoding for Kotlin Multiplatform: lossy or lossless, with GPS position and
 ## Install
 
 ```kotlin
-implementation("com.oddlyclever:media-webp:0.0.9")
+implementation("com.oddlyclever.media:media-webp:0.0.9")
 ```
 
 There is no dependency-injection container and nothing to initialise. Android and iOS encode with a libwebp built into this library. On the JVM and the web it uses Skia, which a Compose app already has; anything else adds Skia's native library itself, as [Platform Notes](../../docs/knowledge/media-webp/DOC-0018-platform-notes.md) describes.
@@ -41,7 +41,7 @@ The full documentation is in the module's section of the [knowledge base](../../
 
 ## For coding agents
 
-The module ships an [Agent Skill](https://agentskills.io/specification), `com-oddlyclever-media-webp`, for the agents of projects that depend on it: what the library is for, how it's meant to be called, and the mistakes that compile. It is written at [src/commonMain/skills/com-oddlyclever-media-webp/SKILL.md](src/commonMain/skills/com-oddlyclever-media-webp/SKILL.md) and published inside every sources jar, at `commonMain/skills/com-oddlyclever-media-webp/`.
+The module ships an [Agent Skill](https://agentskills.io/specification), `com-oddlyclever-media-media-webp`, for the agents of projects that depend on it: what the library is for, how it's meant to be called, and the mistakes that compile. It is written at [src/commonMain/skills/com-oddlyclever-media-media-webp/SKILL.md](src/commonMain/skills/com-oddlyclever-media-media-webp/SKILL.md) and published inside every sources jar, at `commonMain/skills/com-oddlyclever-media-media-webp/`.
 
 ## Licences
 

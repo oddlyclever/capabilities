@@ -8,8 +8,10 @@ plugins {
     alias(libs.plugins.vanniktech.mavenPublish)
 }
 
-group = libs.versions.group.get()
+// The family's group, so same-named parts of different families stay distinct projects.
+group = "com.oddlyclever.h3spatial"
 version = libs.versions.versionName.get()
+base.archivesName = "h3spatial"
 
 // Every target binds Uber's H3 of one pinned release: com.uber:h3 on the JVM, com.uber:h3-android on
 // Android, the vendored C through cinterop on iOS and native desktop, and h3-js on JS and wasmJs. Their versions move

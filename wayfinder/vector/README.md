@@ -7,7 +7,7 @@ Vector tiles for [wayfinder](..): a vector basemap for `WayfinderMap`, light and
 ## Install
 
 ```kotlin
-implementation("com.oddlyclever:wayfinder-vector:0.0.9")
+implementation("com.oddlyclever.wayfinder:wayfinder-vector:0.0.9")
 ```
 
 It exposes `wayfinder`, map-view-tiles-vector and map-view-tiles-raster as `api`. There is no dependency-injection container.
@@ -42,4 +42,4 @@ The full documentation is in the module's section of the [knowledge base](../../
 
 ## For coding agents
 
-The module ships an [Agent Skill](https://agentskills.io/specification), `com-oddlyclever-wayfinder-vector`, for the agents of projects that depend on it: what the library is for, how it's meant to be called, and the mistakes that compile. It is written at [src/commonMain/skills/com-oddlyclever-wayfinder-vector/SKILL.md](src/commonMain/skills/com-oddlyclever-wayfinder-vector/SKILL.md) and published inside every sources jar, at `commonMain/skills/com-oddlyclever-wayfinder-vector/`.
+The module ships an [Agent Skill](https://agentskills.io/specification), `com-oddlyclever-wayfinder-wayfinder-vector`, for the agents of projects that depend on it: what the library is for, how it's meant to be called, and the mistakes that compile. It is written at [src/commonMain/skills/com-oddlyclever-wayfinder-wayfinder-vector/SKILL.md](src/commonMain/skills/com-oddlyclever-wayfinder-wayfinder-vector/SKILL.md) and published inside every sources jar, at `commonMain/skills/com-oddlyclever-wayfinder-wayfinder-vector/`.
