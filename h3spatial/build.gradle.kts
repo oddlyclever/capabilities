@@ -28,14 +28,6 @@ kotlin {
             jvmTarget.set(JvmTarget.fromTarget(libs.versions.javaVersion.get()))
         }
 
-        optimization {
-            consumerKeepRules.apply {
-                publish = true
-                // com.uber:h3-android's native library binds to com.uber.h3core classes by name, and the
-                // AAR ships no keep rules of its own.
-                file("consumer-rules.pro")
-            }
-        }
 
         // No withHostTest, although commonTest exists and AGP warns about it: the H3 binding loads a native library
         // that only exists on a device. The common tests run on Android through the device test below instead.
@@ -154,7 +146,8 @@ mavenPublishing {
 
     pom {
         name = "h3spatial"
-        description = "Uber H3 hexagonal grid indexing for Kotlin Multiplatform behind one String-cell API: cell indexing, grid traversal and GeoJSON cell rendering on Android, iOS, JVM, JS, wasmJs, macOS, Linux and Windows."
+        description =
+            "Uber H3 hexagonal grid indexing for Kotlin Multiplatform behind one String-cell API: cell indexing, grid traversal and GeoJSON cell rendering on Android, iOS, JVM, JS, wasmJs, macOS, Linux and Windows."
         inceptionYear = "2026"
         url = "https://github.com/oddlyclever/capabilities"
         licenses {

@@ -46,6 +46,22 @@ Each platform's clipboard:
 
 A new page about this module alone goes here, numbered like every other document in the knowledge base. Knowledge that spans several modules goes in the shared sections instead.
 
+## Frosted glass
+
+`GlassSurface` is a surface that shows what is behind it, blurred and tinted, for something that floats over content scrolling beneath it, such as a message box over a conversation. The content behind is marked with `Modifier.glassBackdrop`, which records its drawing as it draws; `rememberGlassBackdrop` makes the handle both are given. The glass draws the part of that recording under itself, blurred by `blur`, then covers it with `tint` at `tintAlpha`, and puts its own content on top. `GlassDefaults` holds the blur and the tint's strength used otherwise.
+
+```kotlin
+val backdrop = rememberGlassBackdrop()
+Box {
+    LazyColumn(Modifier.fillMaxSize().glassBackdrop(backdrop)) { /* … */ }
+    GlassSurface(backdrop, RoundedCornerShape(12.dp), tint = MaterialTheme.colorScheme.surface, modifier = Modifier.align(Alignment.BottomCenter)) {
+        MessageBox()
+    }
+}
+```
+
+The glass must not be inside what carries `glassBackdrop`, since it would then be drawing itself; the two are siblings, the glass over the content. With no backdrop, or where `LocalBackdropBlur` is false, it is drawn solid in its tint. Android draws no blur before version 12, and content showing through unblurred would be unreadable, so an app provides `LocalBackdropBlur provides false` there.
+
 ## Voice indicator
 
 `VoiceIndicator` is a small drawn sign that a microphone is live, for the inside of a button or beside one. Given a loudness level from 0 to 1 it rests almost still in silence and moves with the voice, rising quickly and falling slowly; given `null` it moves by itself, for when an app has no measure of the sound. `VoicePattern` chooses what it draws: a `Wave` line pinned at both ends, `Bars`, `Dots`, `Rings` or a `Breathing` circle. It draws in one colour and nothing else, carries no semantics, and takes `animated = false` for an app that honours reduced motion. In a quiet room the `Wave` rolls slowly, one period across, unless `rollsWhenQuiet = false`; `PulseRing`, a separate piece, draws a ring that spreads from a round button's edge and fades, the other sign of a live microphone in silence.

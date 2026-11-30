@@ -44,6 +44,15 @@ TextShimmer("Thinking", colors = listOf(MaterialTheme.colorScheme.primary, Mater
 VoiceIndicator(level = loudness, color = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
 VoiceIndicator(level = null, color = MaterialTheme.colorScheme.primary, pattern = VoicePattern.Rings, modifier = Modifier.size(24.dp))
 
+// Frosted glass over content that scrolls beneath it: the content behind is marked, and the glass shows it blurred and tinted.
+val backdrop = rememberGlassBackdrop()
+Box {
+    LazyColumn(Modifier.fillMaxSize().glassBackdrop(backdrop)) { /* … */ }
+    GlassSurface(backdrop, RoundedCornerShape(12.dp), tint = MaterialTheme.colorScheme.surface, modifier = Modifier.align(Alignment.BottomCenter)) {
+        MessageBox()
+    }
+}
+
 // A raw text file of the app's, read with the app's own generated Res.
 val terms = rawStringResource("files/legal/terms.md", Res::readBytes)
 ```

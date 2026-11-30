@@ -90,6 +90,24 @@ Box(
 
 `sweepMillis`, `pauseMillis` and `band` (a fraction of the width) tune the timing and the band. Only drawing changes as the band moves, so it costs no recomposition.
 
+A surface that floats over content scrolling beneath it, such as a message box over a conversation, is frosted glass with `GlassSurface`: the content behind is marked with `Modifier.glassBackdrop`, and the glass shows the part of it underneath, blurred and covered with a tint, with its own content on top.
+
+```kotlin
+import com.oddlyclever.composables.GlassSurface
+import com.oddlyclever.composables.glassBackdrop
+import com.oddlyclever.composables.rememberGlassBackdrop
+
+val backdrop = rememberGlassBackdrop()
+Box {
+    LazyColumn(Modifier.fillMaxSize().glassBackdrop(backdrop)) { /* … */ }
+    GlassSurface(backdrop, RoundedCornerShape(12.dp), tint = MaterialTheme.colorScheme.surface, modifier = Modifier.align(Alignment.BottomCenter)) {
+        MessageBox()
+    }
+}
+```
+
+With no backdrop, or where `LocalBackdropBlur` is false, the same call draws a solid surface in the tint, so it needs no platform check at the call. `GlassDefaults` holds the blur and the tint's strength it uses unless told otherwise.
+
 A live microphone is shown with `VoiceIndicator`, not with a hand-drawn animation: a small drawing for the inside of a button, in one colour. Pass it the loudness as a number from 0 to 1 and it rests almost still in silence and moves with the voice; pass `null` where the app has no measure of the sound and it moves by itself.
 
 ```kotlin
@@ -118,11 +136,15 @@ VoiceIndicator(level = null, color = MaterialTheme.colorScheme.primary, pattern 
 - **Expecting colours from a `TextShimmer`'s style or spans.** Its letters are drawn in `color` and the band's colours only.
 - **Writing a second "is loading" announcement next to a running `TextShimmer`.** It already tells a screen reader that it is in progress; another live region repeats it.
 - **Passing `colors = emptyList()` to stop the shimmer.** It does stop the band, but `active = false` says so and also drops the progress semantics.
+- **A `GlassSurface` inside what carries `glassBackdrop`.** The glass would then be part of the drawing it shows; put the two side by side, the glass over the content in a `Box`.
+- **Blurring where the platform cannot.** Android draws no blur before version 12. Provide `LocalBackdropBlur provides false` there, and the glass is drawn solid in its tint rather than letting the content show through sharp.
 
 ## What changed between versions
 
 The module was first released in 0.0.7 as `sundries-compose`, and its API has only grown since.
 
 - **Since 0.0.10, the module is `composables`.** The artifact `com.oddlyclever:sundries-compose` became `com.oddlyclever:composables`, and the package `com.oddlyclever.sundries` became `com.oddlyclever.composables`, `.text` included. Code written for 0.0.9 or earlier changes its dependency and its imports; no declaration changed.
+
+- **Since 0.0.10, `GlassSurface`, `Modifier.glassBackdrop`, `rememberGlassBackdrop`, `GlassDefaults` and `LocalBackdropBlur` exist.** Code written for 0.0.9 or earlier that drew a translucent overlay over scrolling content can use them instead.
 
 - **Since 0.0.10, `TextShimmer`, `Modifier.shimmer` and `ShimmerMotion` exist.** Code written for 0.0.9 or earlier that drew its own animated gradient over a "loading" label can use them instead.
