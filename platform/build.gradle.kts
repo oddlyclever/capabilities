@@ -20,7 +20,7 @@ kotlin {
     jvm()
 
     android {
-        namespace = "${libs.versions.namespace.get()}.platform"
+        namespace = project.group.toString()
         compileSdk = libs.versions.android.compileSdk.get().toInt()
         minSdk = libs.versions.android.minSdk.get().toInt()
 

@@ -24,7 +24,7 @@ kotlin {
     jvm()
 
     android {
-        namespace = "${libs.versions.namespace.get()}.wayfinder.raster"
+        namespace = "${project.group}.raster"
         compileSdk = libs.versions.android.compileSdk.get().toInt()
         minSdk = libs.versions.android.minSdk.get().toInt()
 

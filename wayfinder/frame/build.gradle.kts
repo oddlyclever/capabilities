@@ -25,7 +25,7 @@ kotlin {
     jvm()
 
     android {
-        namespace = "${libs.versions.namespace.get()}.wayfinder.frame"
+        namespace = "${project.group}.frame"
         compileSdk = libs.versions.android.compileSdk.get().toInt()
         minSdk = libs.versions.android.minSdk.get().toInt()
 

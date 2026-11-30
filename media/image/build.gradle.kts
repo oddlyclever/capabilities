@@ -22,7 +22,7 @@ kotlin {
     jvm()
 
     android {
-        namespace = "${libs.versions.namespace.get()}.media.image"
+        namespace = "${project.group}.image"
         compileSdk = libs.versions.android.compileSdk.get().toInt()
         minSdk = libs.versions.android.minSdk.get().toInt()
 

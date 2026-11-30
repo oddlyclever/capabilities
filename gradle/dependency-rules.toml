@@ -31,12 +31,6 @@ npm = "webpack"
 [held.versionName]
 reason = "The project's own version, which belongs to the release."
 
-[held.namespace]
-reason = "The project's package prefix."
-
-[held.group]
-reason = "The project's Maven groupId."
-
 # A set moves only when every member has the same newer release; otherwise all of it holds.
 [sets.h3]
 keys = ["uberH3", "h3Js"]
