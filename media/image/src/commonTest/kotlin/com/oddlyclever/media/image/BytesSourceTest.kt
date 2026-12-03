@@ -1,5 +1,8 @@
 package com.oddlyclever.media.image
 
+import com.oddlyclever.media.webp.RgbaPixels
+import com.oddlyclever.media.webp.WebpCompression
+import com.oddlyclever.media.webp.encodeToWebp
 import kotlinx.coroutines.test.runTest
 import kotlin.math.abs
 import kotlin.test.Test
@@ -40,6 +43,43 @@ class BytesSourceTest {
                     "$format from a ${if (jpeg) "JPEG" else "PNG"}",
                 )
             }
+        }
+    }
+
+    @Test
+    fun aWebpSourceIsDecodedAsWellAsWritten() = runTest {
+        awaitSkia()
+        // Left half red, right half blue, lossless so the colours survive exactly.
+        val rgba = ByteArray(80 * 40 * 4)
+        for (y in 0 until 40) for (x in 0 until 80) {
+            val i = (y * 80 + x) * 4
+            if (x < 40) rgba[i] = -1 else rgba[i + 2] = -1
+            rgba[i + 3] = -1
+        }
+        val webp = RgbaPixels(80, 40, rgba).encodeToWebp(compression = WebpCompression.Lossless)
+        for (format in ImageFormat.entries) {
+            val image = processor.compressImage(webp, format, maxDimension = 40).orFail("$format from a WebP")
+            assertEquals(40 to 20, image.width to image.height, "$format size")
+            pixelAt(image.bytes, 5, 10)?.let { assertTrue(isRed(it), "$format left is ${it.toString(16)}") }
+            pixelAt(image.bytes, 35, 10)?.let { assertTrue(isBlue(it), "$format right is ${it.toString(16)}") }
+        }
+    }
+
+    @Test
+    fun aGifSourceIsDecoded() = runTest {
+        awaitSkia()
+        // One red pixel: a two-colour global table, red then black, and LZW codes clear, 0, end in three bits each.
+        val gif = byteArrayOf(
+            0x47, 0x49, 0x46, 0x38, 0x39, 0x61, 1, 0, 1, 0, 0x80.toByte(), 0, 0,
+            0xFF.toByte(), 0, 0, 0, 0, 0,
+            0x2C, 0, 0, 0, 0, 1, 0, 1, 0, 0,
+            2, 2, 0x44, 1, 0,
+            0x3B,
+        )
+        for (format in ImageFormat.entries) {
+            val image = processor.compressImage(gif, format).orFail("$format from a GIF")
+            assertEquals(1 to 1, image.width to image.height, "$format size")
+            pixelAt(image.bytes, 0, 0)?.let { assertTrue(isRed(it), "$format pixel is ${it.toString(16)}") }
         }
     }
 

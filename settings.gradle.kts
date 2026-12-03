@@ -76,3 +76,7 @@ include(":jsonlogic")
 
 // The Compose parts apps keep writing for themselves, TextCopy among them.
 include(":composables")
+
+// Asks the platform's wallet for a digital credential: Credential Manager on Android, the Digital Credentials API in a
+// browser. Dependency-free but for Credential Manager, so anything can take it.
+include(":wallet")

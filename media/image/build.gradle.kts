@@ -1,5 +1,6 @@
 import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeTarget
 
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
@@ -57,9 +58,23 @@ kotlin {
     iosSimulatorArm64()
 
     // Native macOS, for command-line tools and desktop apps built without a JVM. It shares iOS's code in appleMain,
-    // which is ImageIO and Core Graphics only. No Linux or Windows: neither has an image codec in the operating system,
-    // so a native build there would need one bundled, which is a decision of its own. No macosX64: Kotlin is retiring it.
+    // which is ImageIO and Core Graphics only. No macosX64: Kotlin is retiring it.
     macosArm64()
+
+    // Native Linux and Windows, which have no image codec in the operating system, so one is bundled: stb decodes JPEG,
+    // PNG and GIF and encodes JPEG and PNG, through a bridge native/build-natives.sh builds into libstb.a for each
+    // target with Kotlin/Native's own toolchains. WebP goes through media-webp's libwebp, as on every native target.
+    fun KotlinNativeTarget.stbCInterop() {
+        compilations.getByName("main").cinterops.create("stb") {
+            defFile(project.file("src/nativeInterop/cinterop/stb/stb.def"))
+            includeDirs(project.file("src/nativeInterop/cinterop/stb/headers"))
+            // libstb.a is prebuilt per target and committed, like media-webp's libwebp.a.
+            extraOpts("-libraryPath", project.file("src/nativeInterop/cinterop/stb/libs/$targetName").absolutePath)
+        }
+    }
+    linuxX64 { stbCInterop() }
+    linuxArm64 { stbCInterop() }
+    mingwX64 { stbCInterop() }
 
     sourceSets {
         commonMain {
@@ -143,6 +158,16 @@ kotlin.sourceSets {
 }
 
 // Ships this library's agent skill in every sources jar, where a consumer's tooling reads it.
+// The Linux and Windows klibs embed libstb.a, which is stb in object form, taken under the MIT licence, whose notice
+// must travel with it. A klib cannot carry extra files, so it goes into META-INF of every jar this module publishes, including the
+// sources jar beside each klib. org.gradle.jvm.tasks.Jar, not the build-script default Jar: the Kotlin plugin registers
+// its sources jars as the base type, which the default (a subclass) would not match.
+tasks.withType<org.gradle.jvm.tasks.Jar>().configureEach {
+    metaInf {
+        from(layout.projectDirectory.file("native/stb/LICENSE")) { rename { "LICENSE.stb" } }
+    }
+}
+
 tasks.withType<Zip>()
     .matching { it.name == "sourcesJar" || it.name.endsWith("SourcesJar") }
     .configureEach {
@@ -174,6 +199,11 @@ mavenPublishing {
                 name = "The Apache License, Version 2.0"
                 url = "https://www.apache.org/licenses/LICENSE-2.0"
                 distribution = "https://www.apache.org/licenses/LICENSE-2.0.txt"
+            }
+            license {
+                name = "stb: The MIT License"
+                url = "https://github.com/nothings/stb/blob/master/LICENSE"
+                distribution = "repo"
             }
         }
         developers {

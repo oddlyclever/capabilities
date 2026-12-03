@@ -1,7 +1,7 @@
 # How Each Target Works
 
 DOC-0015 · 2026-11-04
-Keywords: BitmapFactory inSampleSize, out of memory decoding a large photo, ImageIO thumbnail, CGImageSourceCreateThumbnailAtIndex, Skia decode on the JVM, canvas resize in the browser, toBlob, Safari WebP, AppContext, App Startup, InitializationProvider removed, IllegalStateException application context, ImageProcessor(context), skiko-awt-runtime missing, libGL.so.1, HEIC on the JVM, cross-origin image tainted canvas, SecurityError, Skia WebAssembly not loaded, WebP fails in the browser, compress from bytes in memory, CGImageSourceCreateWithData, ByteArrayInputStream, object URL, readSource memory
+Keywords: image codec on Linux or Windows without system libraries, stb_image, libjpeg, BitmapFactory inSampleSize, out of memory decoding a large photo, ImageIO thumbnail, CGImageSourceCreateThumbnailAtIndex, Skia decode on the JVM, canvas resize in the browser, toBlob, Safari WebP, AppContext, App Startup, InitializationProvider removed, IllegalStateException application context, ImageProcessor(context), skiko-awt-runtime missing, libGL.so.1, HEIC on the JVM, cross-origin image tainted canvas, SecurityError, Skia WebAssembly not loaded, WebP fails in the browser, compress from bytes in memory, CGImageSourceCreateWithData, ByteArrayInputStream, object URL, readSource memory
 
 Each target decodes and resizes with what the platform has, and encodes WebP with media-webp. This page covers what each one uses, what it needs from the app, and where it differs.
 
@@ -12,6 +12,7 @@ Each target decodes and resizes with what the platform has, and encodes WebP wit
 | Android | `BitmapFactory`, subsampling while decoding so a large photo never sits in memory whole, turned upright from ExifInterface's orientation | media-webp, libwebp built in | `Bitmap.compress` |
 | iOS, macOS | ImageIO, which decodes, shrinks and turns upright in one pass, so a large photo is never decoded whole | media-webp, libwebp built in | ImageIO |
 | JVM | Skia, which also reads WebP sources and turns them upright as it decodes | media-webp, Skia | Skia |
+| Linux, Windows | stb for JPEG, PNG and GIF and media-webp for WebP, then media-image's own downsizing and turning upright | media-webp, libwebp built in | stb |
 | JS, wasmJs | an `<img>`, which the browser turns upright, and an offscreen `<canvas>` | media-webp, Skia | the canvas |
 
 WebP goes through media-webp everywhere rather than through each platform's encoder; [WebP Through media-webp on Every Target](ADR-0009-webp-through-media-webp-on-every-target.md) says why.
@@ -29,8 +30,7 @@ Given bytes rather than a location, every target feeds the same decoder from mem
 
 ## iOS and macOS
 
-The two share one implementation, of ImageIO and Core Graphics only, with nothing from UIKit or AppKit. There is no Linux or Windows build: neither operating system has an image codec of its own, and this module bundles none.
-
+The two share one implementation, of ImageIO and Core Graphics only, with nothing from UIKit or AppKit.
 
 - **Decoding** goes through ImageIO, which decodes, shrinks and stands the photo upright in one pass, from the file, so a 48-megapixel photo is never decoded whole. It is never asked for a size larger than the source, so a small image is not scaled up.
 - **A missing file is checked for first,** because ImageIO answers a missing file and one that is not an image alike; the first is `SourceUnreadable` and the second `DecodeFailed`.
@@ -44,6 +44,16 @@ The two share one implementation, of ImageIO and Core Graphics only, with nothin
 - **Skia reads JPEG, PNG, WebP, GIF and BMP,** so a WebP can be resized as well as written. A HEIC file fails as `DecodeFailed` here, while ImageIO on iOS and macOS decodes it.
 - **Resizing** draws with mipmapped sampling, so a large reduction averages the pixels it drops instead of aliasing them.
 - **The whole source file is read into memory** before decoding, so a location and its bytes cost the same here.
+
+## Linux and Windows
+
+Neither has an image codec in the operating system that a library can count on, so one is bundled: [stb](https://github.com/nothings/stb)'s `stb_image` and `stb_image_write`, public domain or MIT, built into `libstb.a` for each target and linked into the klib. A program built with media-image needs nothing on the machine beyond the C library.
+
+- **Decoding** is stb for JPEG, PNG and a GIF's first frame, and media-webp's `decodeWebp` for a still WebP. Each decodes the whole image into memory, so a 48-megapixel photo takes about 200 MB while it is downsized. HEIC, BMP, TIFF and animated WebP fail as `DecodeFailed`.
+- **Downsizing and turning upright** are media-image's own, in common code: every source pixel a result pixel covers is averaged, weighted by how much of it is covered and by its alpha, so a large reduction does not alias and transparent pixels lend no colour to their neighbours. The turn comes from the common EXIF reader, as on the JVM and the web.
+- **JPEG** is stb's baseline encoder at `quality`, written with no metadata, so only what `keepMetadata` asks for is added. **PNG** is stb's, lossless. WebP is media-webp's, as everywhere.
+- **A location** is a path or a `file://` URI. On Windows a path in any language opens, since it is opened with `_wfopen`, not `fopen`, and `file:///C:/photos/a.jpg` names `C:/photos/a.jpg`. The whole file is read into memory either way, so a location and its bytes cost the same.
+- **stb is compiled privately into the library,** exporting only media-image's own bridge, so an app that links another copy of stb, with other options, keeps its own.
 
 ## Web
 

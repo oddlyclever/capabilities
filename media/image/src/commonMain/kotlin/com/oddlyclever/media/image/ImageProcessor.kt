@@ -105,9 +105,9 @@ sealed class ImageProcessingException(
  * Downsizes an image and encodes it, for an upload or a file: a photo from the camera or the gallery made small
  * enough to send, in the format asked for.
  *
- * WebP is encoded by media-webp on every target, with libwebp built in on Android, iOS and macOS, so its output does
- * not depend on the device. JPEG and PNG use each platform's own encoder. Images are only ever made smaller, never
- * larger.
+ * WebP is encoded by media-webp on every target, with libwebp built in on Android, iOS, macOS, Linux and Windows, so
+ * its output does not depend on the device. JPEG and PNG use each platform's own encoder; Linux and Windows have none,
+ * so stb is built in there. Images are only ever made smaller, never larger.
  *
  * A photo is stood upright: one whose EXIF says the camera was held sideways comes out the way it is shown, with its
  * width and height swapped where that turns it a quarter. The EXIF itself is not copied, so the result carries no
@@ -134,8 +134,8 @@ expect class ImageProcessor() {
      * [ImageProcessingException.DecodeFailed] on the other targets; an animated GIF keeps only its first frame on every
      * target. To keep either as it is, read the source with [readSource] and check it with [imageKindOf] first.
      *
-     * @param uri Where the image is: on Android a `content://` or `file://` URI or a path, on iOS, macOS and the JVM
-     *   a `file://` URI or a path, and on the web anything an `<img>` can load from this origin (`blob:`, `data:` or a
+     * @param uri Where the image is: on Android a `content://` or `file://` URI or a path, on iOS, macOS, the JVM,
+     *   Linux and Windows a `file://` URI or a path, and on the web anything an `<img>` can load from this origin (`blob:`, `data:` or a
      *   same-origin URL).
      * @param format The encoding target.
      * @param maxDimension Maximum edge size in pixels.

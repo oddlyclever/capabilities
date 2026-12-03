@@ -13,7 +13,7 @@ Some modules also build for native desktop, for command-line tools and desktop a
 | Module | macOS | Linux | Windows |
 |---|---|---|---|
 | `h3spatial`, `jsonlogic`, `media-webp`, `platform` | yes | yes | yes |
-| `media-image` | yes | no: no image codec in the operating system | no: same |
+| `media-image` | yes | yes | yes |
 | `composables` | yes | no: Compose UI does not build for it | no: same |
 | `wayfinder-cache` | yes | yes | yes |
 | `wayfinder` and every other `wayfinder-*` module | no: aughtone's format-readable does not build for it yet | no: Compose UI does not build for it | no: same |
@@ -35,6 +35,7 @@ Some modules also build for native desktop, for command-line tools and desktop a
 | [`media-image`](media/image) | Images downsized and encoded for an upload or a file, as WebP, JPEG or PNG, with the same call on every target. |
 | [`media-webp`](media/webp) | WebP encoding, lossy or lossless, with GPS position and capture time in the file; the same call on every target, with libwebp built in on Android and iOS. |
 | [`composables`](composables) | The Compose parts every app ends up writing for itself: `TextCopy`, text that copies itself, with the web fallback for plain http; modifier and test-tag helpers, colour and size conversions, window-size checks, glowing and shimmering text. |
+| [`wallet`](wallet) | Asks the platform's wallet for a digital credential in the W3C Digital Credentials request format, and hands back its response untouched: Credential Manager on Android, the Digital Credentials API in a browser. Dependency-free but for Credential Manager. |
 
 ## How the modules are shaped
 

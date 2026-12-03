@@ -4,7 +4,7 @@ The full documentation of [`media-webp`](../../../media/webp/README.md): WebP en
 
 ## Using it
 
-- [Encoding a WebP](DOC-0016-encoding-a-webp.md): every call, raw pixels and straight alpha, quality and lossless, how each target encodes, what throws, and threading.
+- [Encoding a WebP](DOC-0016-encoding-a-webp.md): every call, raw pixels and straight alpha, quality and lossless, how each target encodes, native decoding, what throws, and threading.
 - [Writing Metadata](DOC-0017-writing-metadata.md): the EXIF tags each field becomes, the extended file layout, rewriting the metadata of an existing WebP, and the same tags for JPEG and PNG.
 - [Platform Notes](DOC-0018-platform-notes.md): Android ABIs, page size and R8, iOS linking, Skia on the JVM and the web, and the licences in the published artifacts.
 - [The Vendored libwebp](DOC-0019-the-vendored-libwebp.md): maintainer notes on the vendored source, rebuilding the native libraries, the JNI binding and the Skiko version.

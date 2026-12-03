@@ -1,6 +1,6 @@
 # media-webp
 
-WebP encoding for Kotlin Multiplatform: lossy or lossless, with GPS position and capture time written into the file, and the same call on every target. For photos an app uploads, map images it saves, and anything else that should be small and keep where and when it was made.
+WebP encoding and native decoding for Kotlin Multiplatform: lossy or lossless encoding with GPS position and capture time written into the file on every target, and still WebP decoding on every native target. For photos an app uploads, map images it saves, and anything else that should be small and keep where and when it was made.
 
 **Targets:** JVM · Android · iOS (arm64, simulator) · JS · wasmJs · macOS (arm64) · Linux (x64, arm64) · Windows (x64)
 
@@ -28,6 +28,14 @@ val webp: ByteArray = bitmap.encodeToWebp(                  // Android Bitmap, i
 On the JVM, `bufferedImage.toRgbaPixels().encodeToWebp()`. Pass `compression = WebpCompression.Lossless` to keep every pixel exactly. A failure throws a `WebpException` or an `IllegalArgumentException`; it never returns an empty file. Encoding is CPU-bound, so call it off the main thread.
 
 `webp.withWebpMetadata(metadata)` adds or replaces the metadata of a WebP from any encoder, and `metadata.toExif()` gives the same tags as a bare EXIF block for a JPEG or a PNG.
+
+## Decode
+
+```kotlin
+val pixels: RgbaPixels = webpBytes.decodeWebp()
+```
+
+Available on Kotlin/Native targets (`iosArm64`, `iosSimulatorArm64`, `macosArm64`, `linuxX64`, `linuxArm64`, `mingwX64`) through the vendored `libwebp` decoder; not provided on JVM, Android, JS, or wasmJs. Returns straight (unpremultiplied) RGBA pixels in R, G, B, A order for still WebP images (lossy, lossless, alpha, and containers with metadata). Throws `WebpException` on empty, non-WebP, corrupt, truncated, or animated WebP bytes (`libwebp`'s `demux` library is not vendored). Decoding is CPU-bound, so call it off the main thread.
 
 ## Documentation
 

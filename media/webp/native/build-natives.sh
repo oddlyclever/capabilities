@@ -2,7 +2,7 @@
 # Build :media:webp's prebuilt native libraries from the vendored libwebp.
 #
 #   libwebp_jni.so, the encoder and its JNI binding, one per Android ABI -> src/androidMain/jniLibs/<abi>/
-#   libwebp.a, the encoder for cinterop, one per Kotlin/Native target   -> src/nativeInterop/cinterop/libwebp/libs/<target>/
+#   libwebp.a, encoder and decoder for cinterop, per Kotlin/Native target  -> src/nativeInterop/cinterop/libwebp/libs/<target>/
 #
 #   native/build-natives.sh                   every target
 #   native/build-natives.sh android ios       only those groups; desktop is macosArm64, linuxX64, linuxArm64, mingwX64
@@ -102,7 +102,7 @@ done
 # cinterop parses these headers but links the libraries above; both must come from the same release, so the
 # headers are copied from the vendored source rather than kept by hand.
 install -d "$CINTEROP/headers/webp"
-install -m 644 "$DIR/libwebp/src/webp/encode.h" "$DIR/libwebp/src/webp/types.h" "$CINTEROP/headers/webp/"
+install -m 644 "$DIR/libwebp/src/webp/encode.h" "$DIR/libwebp/src/webp/decode.h" "$DIR/libwebp/src/webp/types.h" "$CINTEROP/headers/webp/"
 
 echo
 echo "Done. Libraries installed:"

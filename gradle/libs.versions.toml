@@ -62,6 +62,8 @@ androidx-startup = "1.2.0"
 androidx-test-core = "1.7.0"
 # :media-image reads a photo's EXIF on Android, HEIC included: its orientation, location and capture time.
 androidx-exifinterface = "1.4.2"
+# :wallet asks Credential Manager for a digital credential on Android; 1.6.0 has GetDigitalCredentialOption.
+androidx-credentials = "1.6.0"
 # :composables: Material 3 and its window-size classes, which are versioned apart from Compose Multiplatform.
 # material3 is an alpha on purpose: it is the release built against the Compose Multiplatform version above, so a
 # stable one would hold Compose back. Move it with every Compose bump.
@@ -110,6 +112,8 @@ androidx-test-core = { module = "androidx.test:core", version.ref = "androidx-te
 
 # :media-image's Android EXIF reader.
 androidx-exifinterface = { module = "androidx.exifinterface:exifinterface", version.ref = "androidx-exifinterface" }
+# :wallet's Android wallet: Credential Manager, the only way an app reaches a digital credential there.
+androidx-credentials = { module = "androidx.credentials:credentials", version.ref = "androidx-credentials" }
 # :media-image decodes and resizes on the web with <img> and <canvas>; :composables copies text there.
 kotlinx-browser = { module = "org.jetbrains.kotlinx:kotlinx-browser", version.ref = "kotlinxBrowser" }
 

@@ -1,20 +1,18 @@
 ---
 name: com-oddlyclever-media-media-webp
 description: >-
-  Encode pixels already in memory to WebP in Kotlin Multiplatform: an
-  Android Bitmap, an iOS UIImage, a JVM BufferedImage or raw RGBA bytes,
-  lossy at a quality or lossless, with libwebp built in on Android, iOS and
-  native desktop so the output does not depend on the Android version or the
-  device maker. Use instead of Bitmap.compress with WEBP or WEBP_LOSSY,
-  which varies by release and can return nothing, instead of binding libwebp
-  through JNI or a CocoaPod yourself, or where iOS or Safari cannot be
-  relied on to write WebP. Also writes metadata into a WebP as EXIF: a
-  geotag (GPS latitude, longitude, altitude), the capture date and time, and
-  the software name; adds, replaces or strips the EXIF of an existing WebP
-  from any encoder, such as a server or Skia; and gives the same tags as a
-  bare EXIF block for a JPEG or PNG. For opening a photo file or URI, or an
-  encoded JPEG or PNG already in memory, downsizing it or choosing JPEG or
-  PNG, see com.oddlyclever.media:media-image.
+  Encode pixels already in memory to WebP in Kotlin Multiplatform and decode
+  still WebP on Kotlin/Native targets: an Android Bitmap, an iOS UIImage, a JVM
+  BufferedImage or raw RGBA bytes, lossy at a quality or lossless, with libwebp
+  built in on Android, iOS and native desktop so the output does not depend on
+  Android version or device maker. Use instead of Bitmap.compress with WEBP or
+  WEBP_LOSSY, which varies by release and can return nothing, instead of binding
+  libwebp through JNI or a CocoaPod yourself, or where iOS or Safari cannot be
+  relied on to write WebP. Also writes EXIF metadata: a geotag (GPS latitude,
+  longitude, altitude), capture date and time, and software name; adds, replaces
+  or strips the EXIF of an existing WebP from any encoder such as Skia; and
+  gives the same tags as a bare EXIF block for JPEG or PNG. For opening a file
+  or URI, downsizing or choosing JPEG or PNG, see com.oddlyclever.media:media-image.
 license: Apache-2.0
 metadata:
   version: "0.0.9"
@@ -60,7 +58,7 @@ val screenshot: ByteArray = pixels.encodeToWebp(compression = WebpCompression.Lo
 
 On the JVM, `bufferedImage.toRgbaPixels().encodeToWebp()`; there is no `encodeToWebp` on `BufferedImage` itself. `Bitmap.toRgbaPixels()` and `UIImage.toRgbaPixels()` exist too, for when the pixels are wanted before encoding. A canvas's `getImageData` in the browser is already straight-alpha RGBA in this order.
 
-For a WebP from somewhere else, `webp.withWebpMetadata(metadata)` rewrites only the RIFF container, and `webp.isWebp()` checks the header. `metadata.toExif()` gives the same tags as a bare TIFF-structured EXIF block, with no `Exif\0\0` prefix, for writing into a JPEG APP1 segment (which wants the prefix) or a PNG `eXIf` chunk.
+For a WebP from somewhere else, `webp.withWebpMetadata(metadata)` rewrites only the RIFF container, and `webp.isWebp()` checks the header. `metadata.toExif()` gives the same tags as a bare TIFF-structured EXIF block, with no `Exif\0\0` prefix, for writing into a JPEG APP1 segment (which wants the prefix) or a PNG `eXIf` chunk. On Kotlin/Native targets (`iosArm64`, `iosSimulatorArm64`, `macosArm64`, `linuxX64`, `linuxArm64`, `mingwX64`), `webp.decodeWebp()` decodes a still WebP back into straight-alpha `RgbaPixels`.
 
 `DEFAULT_WEBP_QUALITY` is 80. Encoding is blocking and CPU-bound, tens of milliseconds for a photo, so call it off the main thread, for instance inside `withContext(Dispatchers.Default)`. In the browser there is no other thread, so a large image holds up the page while it encodes.
 
@@ -86,6 +84,8 @@ For a WebP from somewhere else, `webp.withWebpMetadata(metadata)` rewrites only 
 
 **On iOS and the other native targets, a second static libwebp in the same binary can clash at link time,** for instance one carried by an image library's WebP coder. On Android this library's native code exports only its JNI entry point, and its keep rule for R8 is published with it, so a second libwebp in an Android app does not clash and minification needs nothing from the app.
 
+**`ByteArray.decodeWebp()` is Kotlin/Native only, and still WebP only.** It exists on `iosArm64`, `iosSimulatorArm64`, `macosArm64`, `linuxX64`, `linuxArm64` and `mingwX64`, and is not provided on JVM, Android, JS or wasmJs yet. It returns straight (unpremultiplied) RGBA pixels in R, G, B, A order for lossy, lossless, alpha and metadata-carrying still WebP images, and throws `WebpException` on empty, non-WebP, corrupt, truncated or animated WebP bytes (`libwebp`'s `demux` library is not vendored).
+
 ## What moved, and what it used to be called
 
 `media-webp` was first released in 0.0.3, and nothing in its API has changed since, so no earlier published versions exist. Before that it was built only from source, as the `:webp` module with package `com.oddlyclever.webp`, and never published under that name; imports of `com.oddlyclever.webp` are now `com.oddlyclever.media.webp`.
@@ -99,4 +99,4 @@ The shapes an agent is likely to guess instead do not exist here:
 
 ## What it is not for
 
-It encodes; it does not decode WebP, read a file's EXIF back, resize, or crop. Opening an image from a file, a URI or a URL, or from its encoded bytes, downsizing it, standing it upright and choosing between WebP, JPEG and PNG is `com.oddlyclever.media:media-image`, package `com.oddlyclever.media.image`. Animated WebP and XMP metadata are not written.
+It encodes everywhere and decodes still WebP on Kotlin/Native targets; it does not decode WebP on JVM, Android or the web yet, read a file's EXIF back, resize, or crop. Opening an image from a file, a URI or a URL, or from its encoded bytes, downsizing it, standing it upright and choosing between WebP, JPEG and PNG is `com.oddlyclever.media:media-image`, package `com.oddlyclever.media.image`. Animated WebP and XMP metadata are not written or decoded.

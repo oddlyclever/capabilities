@@ -26,7 +26,7 @@ The Android and native libraries built from it are committed, so a consumer need
 
 - `src/androidMain/jniLibs/<abi>/libwebp_jni.so` for `arm64-v8a`, `armeabi-v7a`, `x86_64` and `x86`, at Android platform 24, the module's minimum SDK, stripped.
 - `src/nativeInterop/cinterop/libwebp/libs/<target>/libwebp.a` for `iosArm64` and `iosSimulatorArm64`, with a deployment target of iOS 14.0, for `macosArm64` at macOS 12, Kotlin/Native's minimum, and for `linuxX64`, `linuxArm64` and `mingwX64`, compiled with Kotlin/Native's own clang against the sysroots it links with, so they need no newer glibc or MinGW runtime than the Kotlin code beside them.
-- `src/nativeInterop/cinterop/libwebp/headers/webp/encode.h` and `types.h`, copied from the vendored source rather than kept by hand, because cinterop parses these headers and links the library, and both must come from the same release.
+- `src/nativeInterop/cinterop/libwebp/headers/webp/encode.h`, `decode.h` and `types.h`, copied from the vendored source rather than kept by hand, because cinterop parses these headers and links the library, and both must come from the same release.
 
 ## Updating libwebp
 

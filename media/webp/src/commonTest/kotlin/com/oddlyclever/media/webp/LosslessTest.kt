@@ -10,7 +10,7 @@ import kotlin.test.fail
 /**
  * Pins the Kotlin lossless encoder: every pixel comes back exactly from a real decoder, whatever the image's colour
  * spread, including one colour, two, and a spread skewed enough that Huffman codes must be shortened to fit. Decoded
- * by Skia on the JVM and the web; on iOS only the encoding is exercised.
+ * by Skia on the JVM and the web, BitmapFactory on Android, and libwebp on native targets.
  */
 class LosslessTest {
 
