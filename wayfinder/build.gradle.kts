@@ -23,7 +23,11 @@ kotlin {
 
     android {
         namespace = project.group.toString()
-        compileSdk = libs.versions.android.compileSdk.get().toInt()
+        compileSdk {
+            version = release(libs.versions.android.compileSdk.get().toInt()) {
+                minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
+            }
+        }
         minSdk = libs.versions.android.minSdk.get().toInt()
 
         compilerOptions {
@@ -51,10 +55,15 @@ kotlin {
     sourceSets {
         commonMain {
             dependencies {
-                // api: map-view's types are wayfinder's vocabulary, so an app depending on wayfinder sees them. map-view
-                // exposes Compose as api in turn, which is where this module's Compose comes from.
+                // api: map-view's types are wayfinder's vocabulary, so an app depending on wayfinder sees them.
                 api(libs.mapview.base)
                 api(libs.mapview.tiles.core)
+                // Compose at this repository's version, named here rather than taken through map-view, which is built
+                // on an older one: wayfinder's API is composables and drawing, and the version it is tested against
+                // is the one it should hand an app.
+                api(libs.compose.runtime)
+                api(libs.compose.foundation)
+                api(libs.compose.ui)
                 // The scale bar's label, and the ornaments' words, in the reader's locale.
                 implementation(libs.aughtone.format.readable)
                 implementation(libs.aughtone.types)

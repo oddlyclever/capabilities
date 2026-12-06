@@ -95,6 +95,7 @@ class PreparedMap internal constructor(
 
     /** This map as an image at its laid-out [size], with [overlay] drawn over it. */
     fun toImageBitmap(overlay: DrawScope.(MapFrameProjection) -> Unit = {}): ImageBitmap {
+        ensureComposeGraphics()
         val image = ImageBitmap(size.width, size.height)
         CanvasDrawScope().draw(density, LayoutDirection.Ltr, Canvas(image), Size(size.width.toFloat(), size.height.toFloat())) {
             draw(overlay)
@@ -117,6 +118,8 @@ suspend fun prepareMap(
     background: Color = Color.Transparent,
 ): PreparedMap = coroutineScope {
     require(size.width > 0 && size.height > 0) { "A map image needs a size; got $size." }
+    // Before the tiles are decoded, which makes images too.
+    ensureComposeGraphics()
     val placed = layers.map { layer -> async { place(layer, size, density, position) } }.awaitAll()
     PreparedMap(size, density, position, placed, background)
 }

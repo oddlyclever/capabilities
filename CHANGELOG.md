@@ -28,7 +28,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Ver
 
 - **`wayfinder`, `wayfinder-geojson`**: built on aughtone-types 4.3.0, up from 4.2.0.
 
-- **map-view 0.4.0,** up from 0.3.0, **built from source,** from [mapview-mobile](https://github.com/coderwise/mapview-mobile), the repository it has moved to, which does not publish yet. A checkout of it must sit beside this one as `../mapview-mobile`, for this build and for an app that includes this one as a composite build. The Android Gradle Plugin moves to 9.5.2, the version map-view builds with, since a composite build needs one version of it.
+- **Kotlin 2.5.0, Compose Multiplatform 1.13.0, Android Gradle Plugin 9.5.3 and Gradle 9.9.3,** up from Kotlin 2.4.21, Compose 1.12.2, AGP 9.4.1 and Gradle 9.8.0, and every module compiles against Android 37.2. An app that uses `composables` or a wayfinder module moves to Compose 1.13, which compiles against Android 37.1 or later; minSdk stays 24.
+
+- **`wayfinder`** names Compose itself, at 1.13.0, where it took it through map-view, which brings 1.12.2.
+
+- **`wayfinder-frame`, `wayfinder-headless`**: drawing a map frame installs Compose's Skia graphics and text first. Since Compose 1.13 only a window installs them, so without this a frame drawn on a server, in a background job or before any window opens fails with "No Compose UI graphics implementation is registered". Android needs nothing.
+
+- **Skiko 0.156.1,** up from 0.150.2, the version Compose Multiplatform 1.13.0 brings. A server using `wayfinder-headless`, `wayfinder-frame` or `media-webp` that adds its own `skiko-awt-runtime` artifact moves it to 0.156.1 too.
+
+- **map-view 0.5.0,** up from 0.3.0, from [mapview-mobile](https://github.com/coderwise/mapview-mobile), the repository it has moved to, which publishes it to Maven Central under the same coordinates, `com.coderwise.libs:map-view` and its siblings. Nothing beside this checkout is needed to build it, or to include it in an app as a composite build.
 
 - **`composables`**: `TextShimmer` and `Modifier.shimmer` sweep a soft band of colour across text, or anything else drawn, the way an agent's "Thinking…" line shows work under way. With nothing set, `TextShimmer` is the muted look, its text at half colour brought back to full as the band crosses; a list of colours gives a colour shimmer whose passes take each colour in turn. `ShimmerMotion` chooses a one-way `Sweep` or a back-and-forth `Bounce`, and the band follows the layout direction. Only drawing changes as it moves, so it recomposes nothing. While it runs, `TextShimmer` is an indeterminate progress bar to accessibility services.
 

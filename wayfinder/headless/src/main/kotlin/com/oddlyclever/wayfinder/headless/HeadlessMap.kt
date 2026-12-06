@@ -1,11 +1,13 @@
 package com.oddlyclever.wayfinder.headless
 
+import androidx.compose.ui.InternalComposeUiApi
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.registerSkikoComposeImplementation
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.font.createFontFamilyResolver
 import androidx.compose.ui.unit.Density
@@ -21,12 +23,12 @@ import com.oddlyclever.wayfinder.DEFAULT_FIT_MAX_ZOOM
 import com.oddlyclever.wayfinder.MapFrameLayer
 import com.oddlyclever.wayfinder.MapFrameTile
 import com.oddlyclever.wayfinder.fit
-import com.oddlyclever.wayfinder.raster.rasterFrameLayer
 import com.oddlyclever.wayfinder.frame.MAP_WEBP_QUALITY
 import com.oddlyclever.wayfinder.frame.MapFrameProjection
 import com.oddlyclever.wayfinder.frame.encodeToPng
 import com.oddlyclever.wayfinder.frame.encodeToWebp
 import com.oddlyclever.wayfinder.frame.renderMap
+import com.oddlyclever.wayfinder.raster.rasterFrameLayer
 import com.oddlyclever.wayfinder.track.HeadingMarker
 import com.oddlyclever.wayfinder.track.LineStyle
 import com.oddlyclever.wayfinder.track.SpeedStyle
@@ -102,6 +104,11 @@ suspend fun renderMapImage(
     val position = imageCamera(everything, size, density, padding, maxZoom)
     val ends = TrackStyle(line = LineStyle.None, speed = SpeedStyle.None, heading = HeadingMarker.None, showAccuracy = false)
 
+    // A server has no window, and since Compose 1.13 only a window installs Compose's Skia graphics and text, which
+    // the measurer and the image below both need. Compose marks the call internal, but it is the only way to install
+    // them without a window, and installing them again is harmless.
+    @OptIn(InternalComposeUiApi::class)
+    registerSkikoComposeImplementation()
     val measurer = if (names) TextMeasurer(createFontFamilyResolver(), density, LayoutDirection.Ltr) else null
     val layer = eitherLayer(zoomRange, style, measurer, tiles)
     val image = renderMap(size, density, position, listOf(layer), background = style.background) { projection ->

@@ -81,7 +81,7 @@ includeBuild("../capabilities") {
 }
 ```
 
-Each module needs its line. Gradle substitutes automatically only where a project's group and name match the coordinates, and a part's project name is its leaf: `:media:webp` is `com.oddlyclever.media:webp` to Gradle, never `media-webp`. The app keeps depending on the same coordinates, and Gradle builds them from your checkout. This build in turn builds map-view from a checkout of [mapview-mobile](https://github.com/coderwise/mapview-mobile), which has to sit beside it as `../mapview-mobile`, until map-view publishes from that repository.
+Each module needs its line. Gradle substitutes automatically only where a project's group and name match the coordinates, and a part's project name is its leaf: `:media:webp` is `com.oddlyclever.media:webp` to Gradle, never `media-webp`. The app keeps depending on the same coordinates, and Gradle builds them from your checkout.
 
 To try a local change without a composite build, publish it to your local Maven repository with `./gradlew :example:publishToMavenLocal`.
 
@@ -91,11 +91,9 @@ To try a local change without a composite build, publish it to your local Maven 
 ./gradlew check
 ```
 
-A checkout of [mapview-mobile](https://github.com/coderwise/mapview-mobile) must sit beside this one, as `../mapview-mobile`: the wayfinder modules build map-view from it until it publishes from that repository.
-
 `check` compiles every target and runs every module's tests. A single module is `./gradlew :<path>:check`, such as `:platform:check` or `:media:webp:check`: a family of modules shares a folder, and its project path follows the folder.
 
-The toolchain is Kotlin 2.4.21, Android Gradle Plugin 9.4.1 and Gradle 9.8.0. Gradle provisions the JDK 21 it runs on. Every module builds and targets Java 21, set once by `javaVersion` in `gradle/libs.versions.toml`. Building the iOS and macOS targets needs a Mac with Xcode. A Mac also builds the Linux and Windows targets, but runs only the macOS tests natively; the Linux test executables run in a Linux container.
+The toolchain is Kotlin 2.5.0, Compose Multiplatform 1.13.0, Android Gradle Plugin 9.5.3 and Gradle 9.9.3, compiling against Android 37.2. Gradle provisions the JDK 21 it runs on. Every module builds and targets Java 21, set once by `javaVersion` in `gradle/libs.versions.toml`. Building the iOS and macOS targets needs a Mac with Xcode. A Mac also builds the Linux and Windows targets, but runs only the macOS tests natively; the Linux test executables run in a Linux container.
 
 ## License
 

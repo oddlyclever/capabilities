@@ -11,8 +11,10 @@ on:
 env:
   # GitHub's hosted Mac has about 7 GB of memory and 3 cores. The Kotlin daemon keeps the 6 GB gradle.properties gives
   # it, which linking the wayfinder modules' JS and Wasm test bundles needs, so the Gradle daemon gets less here than on
-  # a workstation, and two workers keep two Kotlin/Native links or browser test runs from landing at once.
-  GRADLE_OPTS: -Dorg.gradle.jvmargs="-Xmx2g -XX:MaxMetaspaceSize=512m -XX:+UseParallelGC" -Dorg.gradle.workers.max=2
+  # a workstation, and two workers keep two Kotlin/Native links or browser test runs from landing at once. Metaspace is
+  # 1 GB: every module's plugins and tasks load their classes into the one daemon, and a full build with no cache to
+  # restore passed 512 MB, which stops the build mid-task with nothing but "Metaspace" as the reason.
+  GRADLE_OPTS: -Dorg.gradle.jvmargs="-Xmx2g -XX:MaxMetaspaceSize=1g -XX:+UseParallelGC" -Dorg.gradle.workers.max=2
 
 jobs:
   test:
@@ -22,24 +24,9 @@ jobs:
     permissions:
       checks: write
       contents: read
-    # Each repository in its own directory, so settings.gradle.kts finds map-view at ../mapview-mobile as it does on a
-    # workstation.
-    defaults:
-      run:
-        working-directory: capabilities
     steps:
       - name: Check out code
         uses: actions/checkout@v4
-        with:
-          path: capabilities
-
-      # map-view is built from source until it publishes from its own repository. Its default branch, so a change
-      # there can break this build without one here.
-      - name: Check out map-view
-        uses: actions/checkout@v4
-        with:
-          repository: coderwise/mapview-mobile
-          path: mapview-mobile
 
       - name: Set up JDK 21
         uses: actions/setup-java@v4
@@ -57,4 +44,4 @@ jobs:
         uses: mikepenz/action-junit-report@v4
         if: always()
         with:
-          report_paths: 'capabilities/**/build/test-results/**/*.xml'
+          report_paths: '**/build/test-results/**/*.xml'

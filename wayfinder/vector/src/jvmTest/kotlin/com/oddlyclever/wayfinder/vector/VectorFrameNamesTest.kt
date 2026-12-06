@@ -1,10 +1,12 @@
 package com.oddlyclever.wayfinder.vector
 
+import androidx.compose.ui.InternalComposeUiApi
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Canvas
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.drawscope.CanvasDrawScope
+import androidx.compose.ui.platform.registerSkikoComposeImplementation
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.font.createFontFamilyResolver
 import androidx.compose.ui.unit.Density
@@ -20,8 +22,15 @@ import kotlin.test.assertTrue
 /**
  * Pins that a vector frame layer draws a tile's names when it is given a text measurer, through map-view's own
  * decoding and layout, and draws none without one. JVM only: it needs a font family resolver without a context.
+ *
+ * Compose's Skia graphics and text are installed by hand: since Compose 1.13 only a window installs them.
  */
+@OptIn(InternalComposeUiApi::class)
 class VectorFrameNamesTest {
+
+    init {
+        registerSkikoComposeImplementation()
+    }
 
     private val key = TileKey(10, 0, 0)
     private val density = Density(1f)

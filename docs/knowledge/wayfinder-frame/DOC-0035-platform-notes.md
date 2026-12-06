@@ -9,7 +9,8 @@ Keywords: renderMap on a server, LibraryLoadException, libGL.so.1, libX11.so.6, 
 
 Drawing goes through Skia, which on the JVM is a native library that Skiko loads at run time. A Compose for desktop app already has it. Any other JVM process, such as a server, has to provide it:
 
-- **Skia's native library for the machine** on the runtime classpath, such as `org.jetbrains.skiko:skiko-awt-runtime-linux-x64` or `-linux-arm64`, at the Skiko version Compose Multiplatform brings: 0.150.2 with Compose 1.12.2. Without it, the first render fails with Skiko's `LibraryLoadException`.
+- **Skia's native library for the machine** on the runtime classpath, such as `org.jetbrains.skiko:skiko-awt-runtime-linux-x64` or `-linux-arm64`, at the Skiko version Compose Multiplatform brings: 0.156.1 with Compose 1.13.0. Without it, the first render fails with Skiko's `LibraryLoadException`.
+- **Nothing to install for Compose itself.** Since Compose 1.13 only a window installs Compose's Skia graphics and text, and drawing without them fails with "No Compose UI graphics implementation is registered". `prepareMap` and `renderMap` install them before they draw, on every target but Android, which needs nothing, so a server or a background job draws a frame with no window open.
 - **The system libraries Skia links against**, on Linux: `libGL.so.1`, `libX11.so.6` and `libEGL.so.1`. They are needed even though nothing is shown and there is no display. On Debian or Ubuntu they are the packages `libgl1`, `libx11-6` and `libegl1`. Without them, the first render fails with a `LibraryLoadException` naming the missing library.
 - **Java 21 or later,** since map-view's classes are built for it.
 

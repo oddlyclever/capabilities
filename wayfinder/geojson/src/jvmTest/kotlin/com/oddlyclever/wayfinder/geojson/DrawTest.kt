@@ -4,6 +4,7 @@
 
 package com.oddlyclever.wayfinder.geojson
 
+import androidx.compose.ui.InternalComposeUiApi
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Canvas
 import androidx.compose.ui.graphics.Color
@@ -11,6 +12,7 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.CanvasDrawScope
 import androidx.compose.ui.graphics.toPixelMap
+import androidx.compose.ui.platform.registerSkikoComposeImplementation
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
@@ -22,9 +24,15 @@ import kotlin.test.assertEquals
 /**
  * [drawGeoJson] into a 100 px image through a projection of the test's own: the middle of the image
  * is 0, 0 and a degree is 10 px, so a square of 4 degrees either side runs from 10 to 90. A path
- * is only real with graphics behind it, so these run on the desktop target.
+ * is only real with graphics behind it, so these run on the desktop target, with Compose's Skia graphics installed
+ * by hand: since Compose 1.13 only a window installs them.
  */
+@OptIn(InternalComposeUiApi::class)
 class DrawTest {
+
+    init {
+        registerSkikoComposeImplementation()
+    }
 
     private val fill = GeoJsonStyle(fill = Color.Red, stroke = Color.Transparent)
 

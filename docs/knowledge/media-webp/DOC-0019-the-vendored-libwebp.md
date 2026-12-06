@@ -1,7 +1,7 @@
 # The Vendored libwebp
 
 DOC-0019 · 2026-11-04
-Keywords: update libwebp, new libwebp release, re-vendor, PROVENANCE, update-source.sh, build-natives.sh, rebuild native libraries, Android NDK, CMake, Xcode, libwebp.a, libwebp_jni.so, cinterop headers, webp_jni.c, JNI_OnLoad RegisterNatives, rename NativeWebp, NativeWebpTest version check, mux demux not vendored, Skiko version bump, skiko-js-wasm-runtime, maintainer notes
+Keywords: update libwebp, new libwebp release, re-vendor, PROVENANCE, update-source.sh, build-natives.sh, rebuild native libraries, Android NDK, CMake, Xcode, libwebp.a, libwebp_jni.so, cinterop headers, webp_jni.c, JNI_OnLoad RegisterNatives, rename NativeWebp, NativeWebpTest version check, mux demux not vendored, Skiko version bump, skiko-js-wasm-runtime, skiko-runtime variant, maintainer notes
 
 Maintainer notes for `media-webp`: where libwebp comes from, how the native libraries are rebuilt, and what has to move together.
 
@@ -45,4 +45,4 @@ The Android build exports only `JNI_OnLoad`: libwebp's functions are compiled wi
 
 The JVM and the web encode lossy through Skia, which carries its own libwebp, so nothing native is built for them. The Skiko version comes from the repository's version catalog and must be the one Compose Multiplatform brings, moving with every Compose update.
 
-The module's tests need Skia's runtime themselves. The JVM tests add the `skiko-awt-runtime` artifact for the machine they run on. The web tests unpack Skia's WebAssembly from `skiko-js-wasm-runtime` as test resources, since a Compose app's build would otherwise do it and this module uses Skia without Compose; nothing published carries it. Skiko stops publishing that artifact from 0.151.0, so the Compose 1.13 update has to move the web tests to Skiko's other runtime variant. Both web targets also declare `binaries.executable()`, because since Compose 1.12 a browser test with Skiko on its classpath must be bundled by webpack; the published klibs and Gradle metadata are the same with or without it.
+The module's tests need Skia's runtime themselves. The JVM tests add the `skiko-awt-runtime` artifact for the machine they run on. The web tests unpack Skia's WebAssembly as test resources, since a Compose app's build would otherwise do it and this module uses Skia without Compose; nothing published carries it. It comes from Skiko's own artifact, resolved with the `skiko-runtime` usage and the JS platform, which selects the variant holding `skiko.mjs` and `skiko.wasm`; the wasmJs variant carries the same files. Until Skiko 0.151.0 it was a separate artifact, `skiko-js-wasm-runtime`, which Skiko no longer publishes. Both web targets also declare `binaries.executable()`, because since Compose 1.12 a browser test with Skiko on its classpath must be bundled by webpack; the published klibs and Gradle metadata are the same with or without it.

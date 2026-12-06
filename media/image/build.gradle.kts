@@ -1,5 +1,6 @@
 import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.kotlin.gradle.plugin.KotlinPlatformType
 import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeTarget
 
 plugins {
@@ -24,7 +25,11 @@ kotlin {
 
     android {
         namespace = "${project.group}.image"
-        compileSdk = libs.versions.android.compileSdk.get().toInt()
+        compileSdk {
+            version = release(libs.versions.android.compileSdk.get().toInt()) {
+                minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
+            }
+        }
         minSdk = libs.versions.android.minSdk.get().toInt()
 
         compilerOptions {
@@ -143,9 +148,17 @@ kotlin {
 
 // Skia's WebAssembly, which the web tests load. A Compose app's build unpacks it with the app; this module uses Skia
 // without Compose, so its tests unpack it themselves, as test resources. Nothing published carries it.
-val skikoWasmRuntime: Configuration = configurations.create("skikoWasmRuntime")
+// Skiko publishes it as a variant of its own JS artifact, chosen by the skiko-runtime usage; the JS and the wasmJs
+// variant carry the same files, so one serves both test targets.
+val skikoWasmRuntime: Configuration = configurations.create("skikoWasmRuntime") {
+    isCanBeConsumed = false
+    attributes {
+        attribute(Usage.USAGE_ATTRIBUTE, objects.named(Usage::class.java, "skiko-runtime"))
+        attribute(KotlinPlatformType.attribute, KotlinPlatformType.js)
+    }
+}
 dependencies {
-    skikoWasmRuntime(libs.skiko.wasm.runtime)
+    skikoWasmRuntime(libs.skiko)
 }
 val unpackSkikoWasm = tasks.register<Sync>("unpackSkikoWasm") {
     from({ skikoWasmRuntime.map { zipTree(it) } })
