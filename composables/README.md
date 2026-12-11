@@ -61,6 +61,17 @@ On the web, `TextCopy` and `rememberCopier` also copy on a page served over plai
 
 `TextCopy`'s wording is the app's: `CopyStrings` has English defaults, and an app passes its own for another language or to say what is copied, which is what a screen reader user hears.
 
+### A Mac title bar the content is drawn under
+
+On native macOS, an app that hides the window's title and draws its content under a transparent title bar, so the bar takes the app's own background, loses the system's title-bar double-click: the content takes the clicks. One call makes the bar transparent and gives the double-click back:
+
+```kotlin
+// In the window's content, where `window` is its NSWindow; 28 points is macOS's standard title bar.
+remember(window) { window.drawUnderTitleBar(titleBarHeight = 28.0) }
+```
+
+A double-click in that strip, clear of the window buttons, does what the person chose in Desktop & Dock: Fill or Zoom fills the screen the window is on, and a second one puts it back; Minimize puts it in the Dock; Do Nothing does nothing. The content should leave the strip clear, except in full screen. Keep the returned `TitleBar` while the window is open, as `remember` does; `TitleBar.close()` stops watching for the double-click. This is native macOS only: a JVM window on a Mac has not been checked for the same fault yet.
+
 ## Documentation
 
 The full documentation is in the module's section of the [knowledge base](../docs/knowledge/composables/README.md), which is mirrored to the repository's wiki.

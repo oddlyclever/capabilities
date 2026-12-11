@@ -8,6 +8,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Ver
 
 ### Added
 
+- **`composables`**: on native macOS, `NSWindow.drawUnderTitleBar(titleBarHeight)` draws the window's content under a transparent title bar, with no title and the window buttons kept, and gives back the title-bar double-click the content would otherwise take: it fills the screen the window is on and puts it back, minimizes, or does nothing, as the person chose in Desktop & Dock. `TitleBarAction`, `titleBarAction` and `zoomed` are the same choices for any other window.
+
 - **`media-webp`**: `ByteArray.decodeWebp()` decodes a still WebP (lossy, lossless, alpha, or metadata-carrying) to straight-alpha `RgbaPixels` on all Kotlin/Native targets (`iosArm64`, `iosSimulatorArm64`, `macosArm64`, `linuxX64`, `linuxArm64`, `mingwX64`) using the vendored `libwebp` already compiled into the static library, throwing `WebpException` on invalid, truncated, or animated bytes.
 
 - **`wallet`**, `com.oddlyclever.wallet:wallet`: asks the platform's wallet for a digital credential in the W3C Digital Credentials request format, and hands back its response untouched. `CredentialManagerWallet` asks Credential Manager on Android, `BrowserWallet` the Digital Credentials API on JS and wasmJs, and `UnsupportedWallet` answers everywhere else. Every outcome is a `WalletResult`: `Shared` with the response, `Declined`, `NoCredential`, `NotSupported` with an `UnsupportedReason`, or `Failed`. It depends on nothing but the standard library and, on Android, `androidx.credentials:credentials` 1.6.0. A composite build substitutes it with `substitute(module("com.oddlyclever.wallet:wallet")).using(project(":wallet"))`.
