@@ -7,7 +7,7 @@ Asks the platform's wallet for a digital credential, such as a mobile driving li
 ## Install
 
 ```kotlin
-implementation("com.oddlyclever.wallet:wallet:0.0.9")
+implementation("com.oddlyclever.wallet:wallet:0.0.10")
 ```
 
 It depends on nothing but the standard library, and on Android on `androidx.credentials:credentials`. On a device whose Credential Manager comes from Google Play services, the app also depends on `androidx.credentials:credentials-play-services-auth`.

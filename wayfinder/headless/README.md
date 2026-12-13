@@ -8,7 +8,7 @@ Map images on a server for [wayfinder](..): coordinates in, WebP or PNG bytes ou
 
 ```kotlin
 dependencies {
-    implementation("com.oddlyclever.wayfinder:wayfinder-headless:0.0.9")
+    implementation("com.oddlyclever.wayfinder:wayfinder-headless:0.0.10")
 }
 ```
 

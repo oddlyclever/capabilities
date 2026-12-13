@@ -14,7 +14,7 @@ description: >-
   are com.oddlyclever.wayfinder:wayfinder-raster.
 license: Apache-2.0
 metadata:
-  version: "0.0.9"
+  version: "0.0.10"
   repository: https://github.com/oddlyclever/capabilities
 ---
 

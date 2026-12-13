@@ -14,7 +14,7 @@ description: >-
   input throws one exception type, with H3's error code, on every platform.
 license: Apache-2.0
 metadata:
-  version: "0.0.9"
+  version: "0.0.10"
   repository: https://github.com/oddlyclever/capabilities
 ---
 

@@ -7,7 +7,7 @@ GeoJSON on a [wayfinder](..) map, from text, from a URL, or already in [aughtone
 ## Install
 
 ```kotlin
-implementation("com.oddlyclever.wayfinder:wayfinder-geojson:0.0.9")
+implementation("com.oddlyclever.wayfinder:wayfinder-geojson:0.0.10")
 ```
 
 It exposes `wayfinder` and aughtone-types as `api`, so `GeoFeatureCollection`, `GeoFeature` and the geometry types, in `io.github.aughtone.types.geo`, are available without declaring them. There is no dependency-injection container.

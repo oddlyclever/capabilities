@@ -7,7 +7,7 @@ Vector tiles for [wayfinder](..): a vector basemap for `WayfinderMap`, light and
 ## Install
 
 ```kotlin
-implementation("com.oddlyclever.wayfinder:wayfinder-vector:0.0.9")
+implementation("com.oddlyclever.wayfinder:wayfinder-vector:0.0.10")
 ```
 
 It exposes `wayfinder`, map-view-tiles-vector and map-view-tiles-raster as `api`. There is no dependency-injection container.

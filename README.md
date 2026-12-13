@@ -52,7 +52,7 @@ Some modules also build for native desktop, for command-line tools and desktop a
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation("com.oddlyclever.example:example:0.0.9")
+            implementation("com.oddlyclever.example:example:0.0.10")
         }
     }
 }
