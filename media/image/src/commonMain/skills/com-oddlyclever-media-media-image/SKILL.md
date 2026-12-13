@@ -114,6 +114,8 @@ What `uri` may be differs by target. Android: a `content://` URI, a `file://` UR
 
 ## What moved, and what it used to be called
 
+**The Maven group changed after 0.0.9.** `com.oddlyclever:media-image` is now `com.oddlyclever.media:media-image`; the old coordinate has no newer versions. The artifact name, the package and the imports are the same.
+
 `media-image` was first released in 0.0.3, and its API has only grown since, so code written for an earlier version still compiles.
 
 - **Since 0.0.9, the image can be given as bytes,** to `compressImage` and `compressImageWithFallback`, and `readSource`, `imageKindOf` and `ImageKind` exist. Before it the input was a location only, and code that wrote bytes to a temporary file, or made a `blob:` URL in the browser, just to pass them in can hand them over directly.

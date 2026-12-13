@@ -60,6 +60,8 @@ On the web there is no `FileSystem.SYSTEM`: use `MemoryTileStore(maxBytes)`. On 
 
 ## What moved, and what it used to be called
 
+**The Maven group changed after 0.0.9.** `com.oddlyclever:wayfinder-cache` is now `com.oddlyclever.wayfinder:wayfinder-cache`; the old coordinate has no newer versions. The artifact name, the package and the imports are the same.
+
 New in 0.0.7. It is map-view's `map-view-cache` 0.3.0 (`com.coderwise.libs.mapview.cache`), moved into `com.oddlyclever.wayfinder.cache`. Code written against map-view-cache changes its imports and nothing else, except `tileUrl`, which is gone: build URLs with wayfinder's `TileSource.url(key)`.
 
 ## What it is not for

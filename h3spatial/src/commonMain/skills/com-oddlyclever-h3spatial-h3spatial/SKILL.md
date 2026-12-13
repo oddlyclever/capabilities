@@ -73,6 +73,8 @@ Coordinates come back as `H3LatLng(lat, lng)` in degrees, rounded to eight decim
 
 ## What moved, and what it used to be called
 
+**The Maven group changed after 0.0.9.** `com.oddlyclever:h3spatial` is now `com.oddlyclever.h3spatial:h3spatial`; the old coordinate has no newer versions. The artifact name, the package and the imports are the same.
+
 `h3spatial` was first released in 0.0.3, and its API has not changed since.
 
 The likely wrong guess is the API of `com.uber:h3`, which it wraps. There is no `H3Core` here and no `Long` index: cells are `String`s on every target. Two calls are named differently from H3 4: the cell for a point is `latLngToH3`, not `latLngToCell` or `latLngToCellAddress`, and a cell's boundary is `h3ToPolygon`, not `cellToBoundary`. The rest keep H3 4's names: `cellToLatLng`, `gridDisk`, `gridDistance`, `areNeighborCells`, `cellToParent`, `cellToChildren`, `isValidCell`, `isPentagon` and `getResolution`. H3 3's names, such as `geoToH3`, `h3ToGeo`, `kRing` and `h3Distance`, do not exist. The point type is `H3LatLng`, not `LatLng` or `GeoCoord`, and the service is constructed with `H3SpatialService()`, not reached through an `instance` or `newInstance()`.

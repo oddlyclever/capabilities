@@ -2,20 +2,20 @@
 name: com-oddlyclever-composables-composables
 description: >-
   Copy text to the clipboard from Compose Multiplatform with one composable:
-  TextCopy shows text with a copy icon, copies on tap, shows a tick when
-  copied and a warning when the platform refuses, and is one labelled button
-  to a screen reader. rememberCopier gives the same copying to an app's own
-  copy button. Works on Android, iOS, macOS, desktop JVM and the web,
-  including pages served over plain http where navigator.clipboard does not
-  exist. Use instead of LocalClipboardManager, ClipboardManager.setText,
-  UIPasteboard or navigator.clipboard written by hand. Also TextShimmer, a
-  "Thinking…" or loading label with a band of colour sweeping across its
-  letters, an indeterminate progress indicator, and Modifier.shimmer for the
-  same on any content. Also Compose helpers apps keep rewriting: conditional
-  modifiers (addIf, addIfNotNull, addIfNull), optional test tags,
-  ripple-free clicks, hex colours, pixel, dp and sp conversions,
-  window-width checks, glowing text, and raw text files read with the app's
-  own resources.
+  TextCopy shows text with a copy icon, copies on tap, ticks when copied,
+  warns when refused, and is one labelled button to a screen reader;
+  rememberCopier does the same for an app's own copy button. It works on the
+  web over plain http too, where navigator.clipboard does not exist. Use
+  instead of LocalClipboardManager, UIPasteboard or navigator.clipboard by
+  hand. Also TextShimmer, a "Thinking…" or loading label with a band of
+  colour sweeping across it, and Modifier.shimmer for any content;
+  GlassSurface, frosted glass that blurs what scrolls behind it;
+  VoiceIndicator, an animated microphone or recording level; and on native
+  macOS, content drawn under a transparent title bar with double-click to
+  zoom kept. Also conditional modifiers (addIf, addIfNotNull, addIfNull),
+  optional test tags, ripple-free clicks, hex colours, pixel, dp and sp
+  conversions, window-width checks, glowing text, and raw text files read
+  with the app's own resources.
 license: Apache-2.0
 metadata:
   version: "0.0.9"
@@ -120,6 +120,18 @@ VoiceIndicator(level = null, color = MaterialTheme.colorScheme.primary, pattern 
 
 `VoicePattern` is `Wave` (the default), `Bars`, `Dots`, `Rings` or `Breathing`. It carries no semantics, so the button around it says that it is listening, and an app that honours reduced motion passes `animated = false`. The level need not be fitted to any scale: the indicator learns the quietest and loudest it is given. In silence the wave keeps rolling slowly (`rollsWhenQuiet`, on by default), and `PulseRing`, laid behind a round button in a `Box`, adds a ring spreading from its edge while `active`.
 
+A native macOS window whose content is drawn up under a transparent title bar, so the bar takes the app's own background, takes one call in `macosMain`. It also gives back the title-bar double-click, which the content would otherwise swallow:
+
+```kotlin
+import com.oddlyclever.composables.drawUnderTitleBar
+
+// `window` is the NSWindow; 28 points is macOS's standard title bar
+val titleBar = remember(window) { window.drawUnderTitleBar(titleBarHeight = 28.0) }
+DisposableEffect(titleBar) { onDispose { titleBar.close() } }
+```
+
+A double-click in that strip does what the person chose in Desktop & Dock: fills the screen the window is on and then puts it back, minimizes, or does nothing. `titleBar.zoom()` does the first of these from the app's own control. Leave the top `titleBarHeight` points of the content clear, except in full screen, where there is no bar. `TitleBarAction`, `titleBarAction`, `WindowFrame` and `zoomed` are the same choices in common code, for a window this call does not cover.
+
 ## Mistakes that compile
 
 - **Leaving `strings` at its default where the label matters.** The defaults say only "Copy" and "Copied", in English. A screen reader user hears nothing else, so pass `CopyStrings` that say what is copied, in the app's language.
@@ -138,12 +150,20 @@ VoiceIndicator(level = null, color = MaterialTheme.colorScheme.primary, pattern 
 - **Passing `colors = emptyList()` to stop the shimmer.** It does stop the band, but `active = false` says so and also drops the progress semantics.
 - **A `GlassSurface` inside what carries `glassBackdrop`.** The glass would then be part of the drawing it shows; put the two side by side, the glass over the content in a `Box`.
 - **Blurring where the platform cannot.** Android draws no blur before version 12. Provide `LocalBackdropBlur provides false` there, and the glass is drawn solid in its tint rather than letting the content show through sharp.
+- **Calling `drawUnderTitleBar` outside `remember`.** Each call adds another watch for the double-click, so a window that recomposes ends up zooming several times for one double-click. Call it once for each window, and `close()` the `TitleBar` when done.
+- **Looking for `drawUnderTitleBar` in common or JVM code.** It is an extension on AppKit's `NSWindow` and exists in the native macOS target only; a desktop JVM window has no equivalent here.
 
 ## What changed between versions
 
 The module was first released in 0.0.7 as `sundries-compose`, and its API has only grown since.
 
 - **Since 0.0.10, the module is `composables`.** The artifact `com.oddlyclever:sundries-compose` became `com.oddlyclever.composables:composables`, and the package `com.oddlyclever.sundries` became `com.oddlyclever.composables`, `.text` included. Code written for 0.0.9 or earlier changes its dependency and its imports; no declaration changed.
+
+- **Since 0.0.10, `NSWindow.drawUnderTitleBar` and `TitleBar` exist on native macOS,** with `TitleBarAction`, `titleBarAction`, `WindowFrame` and `zoomed` in common code. Code written for 0.0.9 or earlier that set `titlebarAppearsTransparent` and the full-size content style itself lost the title-bar double-click, and can use this instead.
+
+- **Since 0.0.10, `VoiceIndicator`, `VoicePattern` and `PulseRing` exist.** Code written for 0.0.9 or earlier that drew its own microphone animation can use them instead.
+
+- **Since 0.0.10, `Modifier.horizontalResizeCursor()` and `Modifier.verticalResizeCursor()` exist,** for the dividers of columns and split panes. They show the platform's resize pointer on hover and change nothing where there is none.
 
 - **Since 0.0.10, `GlassSurface`, `Modifier.glassBackdrop`, `rememberGlassBackdrop`, `GlassDefaults` and `LocalBackdropBlur` exist.** Code written for 0.0.9 or earlier that drew a translucent overlay over scrolling content can use them instead.
 

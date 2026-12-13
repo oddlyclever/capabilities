@@ -104,6 +104,8 @@ It is harmless to call when the provider did run.
 
 ## What moved, and what it used to be called
 
+**The Maven group changed after 0.0.9.** `com.oddlyclever:platform` is now `com.oddlyclever.platform:platform`; the old coordinate has no newer versions. The artifact name, the package and the imports are the same.
+
 `platform` was first released in 0.0.3, and its API has not changed since.
 
 The shapes an agent will guess instead: the context is a call, `AppContext.get()`, not a property such as `AppContext.context` or `appContext`; the activity is `ActivityProvider.get().current.value`, not `currentActivity` or a `getActivity()` that returns `Activity`, and it is typed `ComponentActivity`. There is no `Platform` interface or `getPlatform()` function, as a new multiplatform project template generates, and no `init(context)` call to make from the application in the ordinary case.

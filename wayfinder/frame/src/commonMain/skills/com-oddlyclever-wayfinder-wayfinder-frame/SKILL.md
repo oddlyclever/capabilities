@@ -92,6 +92,8 @@ The layers come from the module that decodes the tiles: `vectorFrameLayer` in `c
 
 ## What moved, and what it used to be called
 
+**The Maven group changed after 0.0.9.** `com.oddlyclever:wayfinder-frame` is now `com.oddlyclever.wayfinder:wayfinder-frame`; the old coordinate has no newer versions. The artifact name, the package and the imports are the same.
+
 `wayfinder-frame` was first released in 0.0.3 and its API has not changed since, so no published version had another shape.
 
 - **A frame is not a capture of the live map.** There is no snapshot or `captureToImage` of a `WayfinderMap` and no frame built from a `WayfinderMapState`: a frame is rendered on its own from a `CameraPosition`, which `fit` returns and a live map can also move to.

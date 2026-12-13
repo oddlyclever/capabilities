@@ -88,7 +88,9 @@ For a WebP from somewhere else, `webp.withWebpMetadata(metadata)` rewrites only 
 
 ## What moved, and what it used to be called
 
-`media-webp` was first released in 0.0.3, and nothing in its API has changed since, so no earlier published versions exist. Before that it was built only from source, as the `:webp` module with package `com.oddlyclever.webp`, and never published under that name; imports of `com.oddlyclever.webp` are now `com.oddlyclever.media.webp`.
+**The Maven group changed after 0.0.9.** `com.oddlyclever:media-webp` is now `com.oddlyclever.media:media-webp`; the old coordinate has no newer versions. The artifact name, the package and the imports are the same.
+
+`media-webp` was first released in 0.0.3, and its API has only grown since, so code written for an earlier version still compiles. `ByteArray.decodeWebp()` came after 0.0.9: in 0.0.9 and earlier the module only encodes, and the call is an unresolved reference. Before 0.0.3 it was built only from source, as the `:webp` module with package `com.oddlyclever.webp`, and never published under that name; imports of `com.oddlyclever.webp` are now `com.oddlyclever.media.webp`.
 
 The shapes an agent is likely to guess instead do not exist here:
 

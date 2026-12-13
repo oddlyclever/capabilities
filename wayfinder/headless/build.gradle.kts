@@ -33,8 +33,9 @@ dependencies {
     testImplementation(libs.kotlinx.coroutines.test)
 }
 
-// Ships this library's agent skill in the sources jar, where a consumer's tooling reads it.
-tasks.withType<Jar>()
+// Ships this library's agent skill in the sources jar, where a consumer's tooling reads it. The full type name matters:
+// the Kotlin plugin's kotlinSourcesJar writes the same file as sourcesJar, and it is not the plain `Jar` of a build script.
+tasks.withType<org.gradle.jvm.tasks.Jar>()
     .matching { it.name == "sourcesJar" || it.name.endsWith("SourcesJar") }
     .configureEach {
         from("src/main/skills") {

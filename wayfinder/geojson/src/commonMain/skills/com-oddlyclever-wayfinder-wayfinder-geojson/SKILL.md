@@ -90,6 +90,8 @@ WayfinderMap(state, layers = listOf(basemap)) {
 
 ## What moved, and what it used to be called
 
+**The Maven group changed after 0.0.9.** `com.oddlyclever:wayfinder-geojson` is now `com.oddlyclever.wayfinder:wayfinder-geojson`; the old coordinate has no newer versions. The artifact name, the package and the imports are the same.
+
 `wayfinder-geojson` was first released in 0.0.3, so no earlier versions exist.
 
 - **Since 0.0.8, the model is aughtone-types', not map-view's.** `FeatureCollection` is `GeoFeatureCollection`, `Feature` is `GeoFeature`, `Geometry.Polygon` is `GeoPolygon` and so on, in `io.github.aughtone.types.geo`; positions are `[longitude, latitude]` lists rather than `LatLon`. `GeoJsonStyle` moved from `com.coderwise.libs.mapview.geojson` to `com.oddlyclever.wayfinder.geojson`, and map-view's `GeoJson(data)` composable is `GeoJsonLayer(data)`. `onFeatureClick` gets a `GeoFeature`, whose properties are read with `stringProperty` and its siblings. `parseGeoJson` is this module's and throws the reason without the "Not GeoJSON:" prefix map-view's had. A ring left open, or a line of one position, no longer parses.

@@ -54,7 +54,22 @@ The family is the unit, not the module, and that is why the layout is what it is
 2. **Name it from the family.** Path `:<family>:<part>`, artifactId `<family>-<part>`, package `com.oddlyclever.<family>.<part>`; a family's base, or a family of one, is `:<family>`, `<family>` and `com.oddlyclever.<family>`.
 3. **Copy the nearest build file in the same family** and set `group = "com.oddlyclever.<family>"`, `base.archivesName = "<artifactId>"`, the part's name in `android { namespace }`, the `coordinates(...)` artifactId and the pom `name` and `description`. The namespace is derived from the group, `project.group.toString()` for a family's base or a family of one and `"${project.group}.<part>"` for a part, so the two cannot drift apart. Never put a module in another family's group, and never go back to a group shared across families.
 4. **Register it** in the four places listed above, and say in the changelog that it exists, under its full coordinates.
-5. **Tell composite-build consumers its substitution line,** `substitute(module("com.oddlyclever.<family>:<artifactId>")).using(project(":<family>:<part>"))`. Gradle never substitutes a part by itself, since it knows the part as `com.oddlyclever.<family>:<part>`.
+5. **Give it an agent skill,** named from its coordinate, and check that its sources jars carry it (see Agent skills, below).
+6. **Tell composite-build consumers its substitution line,** `substitute(module("com.oddlyclever.<family>:<artifactId>")).using(project(":<family>:<part>"))`. Gradle never substitutes a part by itself, since it knows the part as `com.oddlyclever.<family>:<part>`.
+
+## Agent skills
+
+Every module ships an agent skill: a `SKILL.md` for the coding agents of projects that depend on it, published in its sources jars. The skills under `.agents/skills/` are a different thing, for people working on this repository, and are never published.
+
+- **Where it goes:** `src/commonMain/skills/<name>/SKILL.md`, or `src/main/skills/<name>/SKILL.md` in a JVM-only module such as `:wayfinder:headless`. `<name>` is the published coordinate, `group:artifact`, in lower case with every run of other characters turned into one hyphen: `com.oddlyclever.media:media-webp` is `com-oddlyclever-media-media-webp`.
+- **What must match:** the directory and the `name` in the frontmatter are both `<name>`, and `metadata.version` is `versionName` in `gradle/libs.versions.toml`. Change it in every skill when the version changes.
+- **What ships it:** the `tasks.withType<…>()` block that copies `src/commonMain/skills` into every task named `sourcesJar` or ending in `SourcesJar`, just above `mavenPublishing` in the module's `build.gradle.kts`. It lands at `commonMain/skills/<name>/`, or at `skills/<name>/` for a JVM-only module. Without the block the skill is left out and nothing warns. Match on `Zip` or the full `org.gradle.jvm.tasks.Jar`, never on plain `Jar`, which in a build script is a subclass and misses the Kotlin plugin's jars.
+- **How to check:** build the module's sources jars and look inside them; a passing build proves nothing. Each must list exactly one `SKILL.md`, at the path above, and no `scripts/`:
+
+```bash
+./gradlew $(./gradlew :media:webp:tasks --all -q | grep -oiE '^[a-z0-9]*sourcesJar' | sed 's/^/:media:webp:/')
+for jar in media/webp/build/libs/*-<version>*sources.jar; do echo "$jar"; unzip -l "$jar" | grep skills/; done
+```
 
 ## Code conventions
 
