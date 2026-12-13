@@ -59,6 +59,8 @@ include(":platform")
 // Uber H3 hexagonal grid indexing behind one String-cell API, on every standard target.
 include(":h3spatial")
 include(":jsonlogic")
+// EWAH compressed bitmaps, with the bytes JavaEWAH and git write. Standard library only.
+include(":kewah")
 
 // The Compose parts apps keep writing for themselves, TextCopy among them.
 include(":composables")

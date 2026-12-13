@@ -8,6 +8,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Ver
 
 ### Added
 
+- **`kewah`**, `com.oddlyclever.kewah:kewah`: EWAH compressed bitmaps in common Kotlin, a port of [JavaEWAH](https://github.com/lemire/javaewah) that reads and writes the same bytes, which are also those of git's `.bitmap` pack index. `EwahBitmap` combines compressed sets with `and`, `or`, `xor` and `andNot`, many at once or lazily over cursors, and counts without building the result; `MutableBitSet` is an uncompressed, growable bitset; and `com.oddlyclever.kewah.javaewah` has JavaEWAH's own names, for code ported from Java. It depends on the standard library alone, and builds for every standard target and for macOS, Linux and Windows. A composite build substitutes it with `substitute(module("com.oddlyclever.kewah:kewah")).using(project(":kewah"))`.
+
 - **`composables`**: on native macOS, `NSWindow.drawUnderTitleBar(titleBarHeight)` draws the window's content under a transparent title bar, with no title and the window buttons kept, and gives back the title-bar double-click the content would otherwise take: it fills the screen the window is on and puts it back, minimizes, or does nothing, as the person chose in Desktop & Dock. `TitleBarAction`, `titleBarAction` and `zoomed` are the same choices for any other window.
 
 - **`media-webp`**: `ByteArray.decodeWebp()` decodes a still WebP (lossy, lossless, alpha, or metadata-carrying) to straight-alpha `RgbaPixels` on all Kotlin/Native targets (`iosArm64`, `iosSimulatorArm64`, `macosArm64`, `linuxX64`, `linuxArm64`, `mingwX64`) using the vendored `libwebp` already compiled into the static library, throwing `WebpException` on invalid, truncated, or animated bytes.
