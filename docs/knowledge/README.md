@@ -6,6 +6,8 @@ The documentation of the capabilities libraries, and the reasoning behind them. 
 
 Each module has a section of its own: its full documentation, and the decisions and research that concern it alone.
 
+- [addressinput](addressinput/README.md)
+- [addressinput-compose](addressinput-compose/README.md)
 - [h3spatial](h3spatial/README.md)
 - [jsonlogic](jsonlogic/README.md)
 - [kewah](kewah/README.md)

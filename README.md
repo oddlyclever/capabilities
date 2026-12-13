@@ -1,6 +1,6 @@
 # Capabilities
 
-Independent, composable Kotlin Multiplatform libraries, one capability each: maps, spatial indexing, image and WebP encoding, compressed bitmaps, and the platform plumbing they share. Each is a small library you depend on, not code you copy, and none knows anything about the app that uses it.
+Independent, composable Kotlin Multiplatform libraries, one capability each: maps, spatial indexing, image and WebP encoding, postal addresses, compressed bitmaps, and the platform plumbing they share. Each is a small library you depend on, not code you copy, and none knows anything about the app that uses it.
 
 Every module's coordinates are `com.oddlyclever.<family>:<artifactId>`: a family's group, and an artifactId that names the family first, such as `com.oddlyclever.media:media-webp` or `com.oddlyclever.wayfinder:wayfinder-raster`. A module in no family is a family of one, `com.oddlyclever.platform:platform`. Every module builds for the same targets:
 
@@ -12,9 +12,9 @@ Some modules also build for native desktop, for command-line tools and desktop a
 
 | Module | macOS | Linux | Windows |
 |---|---|---|---|
-| `h3spatial`, `jsonlogic`, `kewah`, `media-webp`, `platform` | yes | yes | yes |
+| `addressinput`, `h3spatial`, `jsonlogic`, `kewah`, `media-webp`, `platform` | yes | yes | yes |
 | `media-image` | yes | yes | yes |
-| `composables` | yes | no: Compose UI does not build for it | no: same |
+| `addressinput-compose`, `composables` | yes | no: Compose UI does not build for it | no: same |
 | `wayfinder-cache` | yes | yes | yes |
 | `wayfinder` and every other `wayfinder-*` module | no: aughtone's format-readable does not build for it yet | no: Compose UI does not build for it | no: same |
 
@@ -32,6 +32,8 @@ Some modules also build for native desktop, for command-line tools and desktop a
 | [`wayfinder-headless`](wayfinder/headless) | Map images on a server in one call, WebP or PNG. **JVM only**: it bundles Skia's native libraries for servers. |
 | [`jsonlogic`](jsonlogic) | A clean-room [JSONLogic](https://jsonlogic.com) rule evaluator in pure common Kotlin: one rule, the same result on every target. |
 | [`kewah`](kewah) | EWAH compressed bitmaps in common Kotlin: large sets of small integers, combined without unpacking them, with the bytes JavaEWAH and git write. A port of [JavaEWAH](https://github.com/lemire/javaewah). |
+| [`addressinput`](addressinput) | Each country's address fields, order and labels, its postal-code rules, and the verification and formatting of an address against them. A port of Google's [libaddressinput](https://github.com/google/libaddressinput), with no UI, so a server can use it. |
+| [`addressinput-compose`](addressinput/compose) | A Material 3 address form over `addressinput`: the fields the chosen country uses, checked as they change, with its labels and messages as parameters. |
 | [`platform`](platform) | What must exist once in a process: on Android, the application context and the activity in front, captured at start-up so no library has to ask for them; and `OsFamily`. |
 | [`media-image`](media/image) | Images downsized and encoded for an upload or a file, as WebP, JPEG or PNG, with the same call on every target. |
 | [`media-webp`](media/webp) | WebP encoding, lossy or lossless, with GPS position and capture time in the file; the same call on every target, with libwebp built in on Android and iOS. |
@@ -98,6 +100,6 @@ The toolchain is Kotlin 2.5.0, Compose Multiplatform 1.13.0, Android Gradle Plug
 
 ## License
 
-Apache License 2.0; see [LICENSE](LICENSE) and [NOTICE](NOTICE). A module derived from third-party work names its origin in its own README; `media-webp` carries libwebp, under its own BSD licence, and `kewah` is a port of an Apache-2.0 library, with its own `LICENSE` and `NOTICE`.
+Apache License 2.0; see [LICENSE](LICENSE) and [NOTICE](NOTICE). A module derived from third-party work names its origin in its own README; `media-webp` carries libwebp, under its own BSD licence, and `addressinput` and `kewah` are ports of Apache-2.0 libraries, each with its own `LICENSE` and `NOTICE`.
 
 Maintained by [@bpappin](https://github.com/bpappin).

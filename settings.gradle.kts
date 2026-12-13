@@ -62,6 +62,11 @@ include(":jsonlogic")
 // EWAH compressed bitmaps, with the bytes JavaEWAH and git write. Standard library only.
 include(":kewah")
 
+// Each country's address fields, postal-code rules, verification and formatting, from Google's libaddressinput. The base
+// has no UI, so a server can use it; the Material 3 form is its part.
+include(":addressinput")
+include(":addressinput:compose")
+
 // The Compose parts apps keep writing for themselves, TextCopy among them.
 include(":composables")
 

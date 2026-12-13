@@ -35,8 +35,8 @@ aughtone-format = "4.4.0"
 # :wayfinder finds the reader's locale with it, and :wayfinder-geojson's model is its GeoJSON. Newer than the 4.2.0
 # format-readable is built against, so the build resolves this one for both.
 aughtone-types = "4.3.0"
-# :wayfinder-geojson decodes GeoJSON text into aughtone-types' model with it. At least the version aughtone-types
-# brings (1.11.0 for 4.3.0), so the build resolves this one.
+# :wayfinder-geojson decodes GeoJSON text into aughtone-types' model with it, and :addressinput reads its region data,
+# which is JSON. At least the version aughtone-types brings (1.11.0 for 4.3.0), so the build resolves this one.
 kotlinxSerialization = "1.13.0"
 kotlinxCoroutines = "1.11.0"
 # :media-image's web target: the DOM, for <img> and <canvas>.
@@ -63,7 +63,8 @@ androidx-test-core = "1.7.0"
 androidx-exifinterface = "1.4.2"
 # :wallet asks Credential Manager for a digital credential on Android; 1.6.0 has GetDigitalCredentialOption.
 androidx-credentials = "1.6.0"
-# :composables: Material 3 and its window-size classes, which are versioned apart from Compose Multiplatform.
+# :composables and :addressinput:compose: Material 3, and for :composables its window-size classes. Both are versioned
+# apart from Compose Multiplatform.
 # material3 is the release built against the Compose Multiplatform version above, an alpha when no stable one is yet;
 # a release built against an older Compose would hold Compose back. Move it with every Compose bump.
 compose-material3 = "1.13.0"
@@ -91,12 +92,14 @@ mapview-tiles-vector = { module = "com.coderwise.libs:map-view-tiles-vector", ve
 # :wayfinder-raster exposes the raster slot its fading slot wraps; :wayfinder-vector, as above.
 mapview-tiles-raster = { module = "com.coderwise.libs:map-view-tiles-raster", version.ref = "mapView" }
 # :wayfinder-geojson decodes GeoJSON text into aughtone-types' model. implementation: its own API takes text or the model.
+# :addressinput parses its region data with it, implementation for the same reason: no JSON type is in its API.
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinxSerialization" }
 
 # :wayfinder's map state, and :wayfinder-raster and :wayfinder-vector, which decode and rasterize tiles on Dispatchers.Default.
+# :addressinput fetches region data in suspending calls, one request for each key.
 # The version map-view 0.5.0 is built with.
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinxCoroutines" }
-# runTest, for the suspending functions the wayfinder modules test.
+# runTest, for the suspending functions the wayfinder and addressinput modules test.
 kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "kotlinxCoroutines" }
 
 # :media-webp's and :h3spatial's Android device tests: their native code loads only on a device.
@@ -124,6 +127,7 @@ uber-h3-android = { module = "com.uber:h3-android", version.ref = "uberH3" }
 # :wayfinder's Compose UI tests of its map ornaments, at the Compose Multiplatform version.
 compose-ui-test = { module = "org.jetbrains.compose.ui:ui-test", version.ref = "compose-multiplatform" }
 # :composables exposes these as api: its helpers extend Compose's own types, and TextCopy is a Material component.
+# :addressinput:compose draws its form with the runtime, foundation and material3.
 compose-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "compose-multiplatform" }
 compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "compose-multiplatform" }
 compose-ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "compose-multiplatform" }
