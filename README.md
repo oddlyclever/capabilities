@@ -16,7 +16,8 @@ Some modules also build for native desktop, for command-line tools and desktop a
 | `media-image` | yes | yes | yes |
 | `addressinput-compose`, `composables` | yes | no: Compose UI does not build for it | no: same |
 | `wayfinder-cache` | yes | yes | yes |
-| `wayfinder` and every other `wayfinder-*` module | no: aughtone's format-readable does not build for it yet | no: Compose UI does not build for it | no: same |
+| `wayfinder` and every other `wayfinder-*` module | not yet | no: Compose UI does not build for it | no: same |
+| `wallet` | no: no wallet there it can ask | no: same | no: same |
 
 ## Modules
 
@@ -36,8 +37,8 @@ Some modules also build for native desktop, for command-line tools and desktop a
 | [`addressinput-compose`](addressinput/compose) | A Material 3 address form over `addressinput`: the fields the chosen country uses, checked as they change, with its labels and messages as parameters. |
 | [`platform`](platform) | What must exist once in a process: on Android, the application context and the activity in front, captured at start-up so no library has to ask for them; and `OsFamily`. |
 | [`media-image`](media/image) | Images downsized and encoded for an upload or a file, as WebP, JPEG or PNG, with the same call on every target. |
-| [`media-webp`](media/webp) | WebP encoding, lossy or lossless, with GPS position and capture time in the file; the same call on every target, with libwebp built in on Android and iOS. |
-| [`composables`](composables) | The Compose parts every app ends up writing for itself: `TextCopy`, text that copies itself, with the web fallback for plain http; modifier and test-tag helpers, colour and size conversions, window-size checks, glowing and shimmering text. |
+| [`media-webp`](media/webp) | WebP encoding, lossy or lossless, with GPS position and capture time in the file; the same call on every target, with libwebp built in on Android, iOS and native desktop. On iOS and native desktop it also decodes a still WebP. |
+| [`composables`](composables) | The Compose parts every app ends up writing for itself: `TextCopy`, text that copies itself, with the web fallback for plain http; glowing and shimmering text, frosted glass, a live-microphone indicator, resize cursors and a Mac title bar the content is drawn under; modifier and test-tag helpers, colour and size conversions, and window-size checks. |
 | [`wallet`](wallet) | Asks the platform's wallet for a digital credential in the W3C Digital Credentials request format, and hands back its response untouched: Credential Manager on Android, the Digital Credentials API in a browser. Dependency-free but for Credential Manager. |
 
 ## How the modules are shaped
@@ -100,6 +101,6 @@ The toolchain is Kotlin 2.5.0, Compose Multiplatform 1.13.0, Android Gradle Plug
 
 ## License
 
-Apache License 2.0; see [LICENSE](LICENSE) and [NOTICE](NOTICE). A module derived from third-party work names its origin in its own README; `media-webp` carries libwebp, under its own BSD licence, and `addressinput` and `kewah` are ports of Apache-2.0 libraries, each with its own `LICENSE` and `NOTICE`.
+Apache License 2.0; see [LICENSE](LICENSE) and [NOTICE](NOTICE). A module derived from third-party work names its origin in its own README; `media-webp` carries libwebp, under its own BSD licence, `media-image` carries stb, public domain or MIT, and `addressinput` and `kewah` are ports of Apache-2.0 libraries, each with its own `LICENSE` and `NOTICE`.
 
 Maintained by [@bpappin](https://github.com/bpappin).

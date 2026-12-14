@@ -16,7 +16,7 @@ Drawing goes through Skia, which on the JVM is a native library that Skiko loads
 
 For map images on a server, [wayfinder-headless](../wayfinder-headless/README.md) wraps `renderMap` in one call and bundles Skia for Linux and macOS, so the process needs only Java 21, the system libraries and a font. Its section covers a container image and every failure in detail.
 
-On the JVM, a `TextMeasurer` for names can be built outside a composition, from `createFontFamilyResolver()`. Names are drawn in the machine's fonts, so a machine with none installed draws none.
+On the JVM, a `TextMeasurer` for names can be built outside a composition, from `createFontFamilyResolver()`. It is made before `renderMap` is called, so in a process with no window, install Compose's text for it first, with `registerSkikoComposeImplementation()` from `androidx.compose.ui.platform`. Without it, `createFontFamilyResolver()` throws "No Compose UI text implementation is registered". Compose marks the call internal, so it needs `@OptIn(InternalComposeUiApi::class)`, and calling it twice is harmless. Names are drawn in the machine's fonts, so a machine with none installed draws none.
 
 ## Android
 

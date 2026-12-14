@@ -114,7 +114,7 @@ What `uri` may be differs by target. Android: a `content://` URI, a `file://` UR
 
 ## What moved, and what it used to be called
 
-**The Maven group changed after 0.0.9.** `com.oddlyclever:media-image` is now `com.oddlyclever.media:media-image`; the old coordinate has no newer versions. The artifact name, the package and the imports are the same.
+**The Maven group changed in 0.0.10.** `com.oddlyclever:media-image` is now `com.oddlyclever.media:media-image`; the old coordinate has no newer versions. The artifact name, the package and the imports are the same.
 
 `media-image` was first released in 0.0.3, and its API has only grown since, so code written for an earlier version still compiles.
 

@@ -4,9 +4,9 @@ The full documentation of [`kewah`](../../../kewah/README.md): EWAH compressed b
 
 ## Using it
 
-- [Building and Combining Bitmaps](DOC-0041-building-and-combining-bitmaps.md): the fast path, whole words, many bitmaps at once, lazy cursors, and the uncompressed bitset.
-- [The Serialised Format](DOC-0042-the-serialised-format.md): the bytes, reading a bitmap out of a larger file, and what malformed input does.
-- [Porting from JavaEWAH](DOC-0043-porting-from-javaewah.md): the compatibility package, and the calls that differ.
+- [Building and Combining Bitmaps](DOC-0045-building-and-combining-bitmaps.md): the fast path, whole words, many bitmaps at once, lazy cursors, and the uncompressed bitset.
+- [The Serialised Format](DOC-0046-the-serialised-format.md): the bytes, reading a bitmap out of a larger file, and what malformed input does.
+- [Porting from JavaEWAH](DOC-0047-porting-from-javaewah.md): the compatibility package, and the calls that differ.
 
 ## Why it is built this way
 

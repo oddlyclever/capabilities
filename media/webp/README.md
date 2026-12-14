@@ -10,7 +10,7 @@ WebP encoding and native decoding for Kotlin Multiplatform: lossy or lossless en
 implementation("com.oddlyclever.media:media-webp:0.0.10")
 ```
 
-There is no dependency-injection container and nothing to initialise. Android and iOS encode with a libwebp built into this library. On the JVM and the web it uses Skia, which a Compose app already has; anything else adds Skia's native library itself, as [Platform Notes](../../docs/knowledge/media-webp/DOC-0018-platform-notes.md) describes.
+There is no dependency-injection container and nothing to initialise. Android, iOS and the native desktop targets encode with a libwebp built into this library. On the JVM and the web it uses Skia, which a Compose app already has; anything else adds Skia's native library itself, as [Platform Notes](../../docs/knowledge/media-webp/DOC-0018-platform-notes.md) describes.
 
 ## Encode
 
@@ -53,6 +53,6 @@ The module ships an [Agent Skill](https://agentskills.io/specification), `com-od
 
 ## Licences
 
-libwebp's encoder source is vendored under [`native/libwebp`](native/libwebp), unmodified, from the release recorded in [`native/PROVENANCE`](native/PROVENANCE), and the Android and native libraries built from it are committed.
+libwebp's encoder and decoder source is vendored under [`native/libwebp`](native/libwebp), unmodified, from the release recorded in [`native/PROVENANCE`](native/PROVENANCE), and the Android and native libraries built from it are committed.
 
 libwebp is Copyright Google Inc., under a BSD 3-Clause licence with an additional patent grant; both are in [`native/libwebp`](native/libwebp) and travel in `META-INF` of every published jar as `LICENSE.libwebp` and `PATENTS.libwebp`. This library's own code is under the Apache License 2.0.

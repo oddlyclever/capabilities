@@ -84,7 +84,7 @@ An `operator` receives its arguments already evaluated. A `lazyOperator` receive
 
 ## What moved, and what it used to be called
 
-**The Maven group changed after 0.0.9.** `com.oddlyclever:jsonlogic` is now `com.oddlyclever.jsonlogic:jsonlogic`; the old coordinate has no newer versions. The artifact name, the package and the imports are the same.
+**The Maven group changed in 0.0.10.** `com.oddlyclever:jsonlogic` is now `com.oddlyclever.jsonlogic:jsonlogic`; the old coordinate has no newer versions. The artifact name, the package and the imports are the same.
 
 `jsonlogic` was first released in 0.0.6, so no earlier versions exist.
 

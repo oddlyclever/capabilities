@@ -85,7 +85,7 @@ val layer = vectorFrameLayer(streets.zoomRange, style = MapStyles.Dark, names = 
 
 ## What moved, and what it used to be called
 
-**The Maven group changed after 0.0.9.** `com.oddlyclever:wayfinder-vector` is now `com.oddlyclever.wayfinder:wayfinder-vector`; the old coordinate has no newer versions. The artifact name, the package and the imports are the same.
+**The Maven group changed in 0.0.10.** `com.oddlyclever:wayfinder-vector` is now `com.oddlyclever.wayfinder:wayfinder-vector`; the old coordinate has no newer versions. The artifact name, the package and the imports are the same.
 
 `wayfinder-vector` was first released in 0.0.3, so no earlier versions exist, and its API has not changed since.
 

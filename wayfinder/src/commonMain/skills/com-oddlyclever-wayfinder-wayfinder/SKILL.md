@@ -122,7 +122,7 @@ For course-up, set `state.orientation = Orientation.CourseUp` and keep `state.he
 
 ## What moved, and what it used to be called
 
-**The Maven group changed after 0.0.9.** `com.oddlyclever:wayfinder` is now `com.oddlyclever.wayfinder:wayfinder`; the old coordinate has no newer versions. The artifact name, the package and the imports are the same.
+**The Maven group changed in 0.0.10.** `com.oddlyclever:wayfinder` is now `com.oddlyclever.wayfinder:wayfinder`; the old coordinate has no newer versions. The artifact name, the package and the imports are the same.
 
 `wayfinder` was first released in 0.0.3, so no earlier versions exist. 0.0.4 made `MapCompassTape`, `OrientationToggle` and `OrientationIcon` public.
 

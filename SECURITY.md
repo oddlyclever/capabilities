@@ -18,9 +18,10 @@ Every module is released together, at one version. Until 1.0, fixes go into the 
 
 ## Vendored code
 
-Two modules build third-party C code from source:
+Three modules build third-party C code from source:
 
 - `media-webp` vendors [libwebp](https://github.com/webmproject/libwebp).
 - `h3spatial` vendors [H3](https://github.com/uber/h3).
+- `media-image` vendors [stb](https://github.com/nothings/stb), for native Linux and Windows.
 
 If the vulnerability is in that code itself, report it to the upstream project as well, under its own security policy. Tell us too, so the vendored copy is updated in the next release. The version each module vendors is in its `native/PROVENANCE` file.

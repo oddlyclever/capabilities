@@ -78,7 +78,7 @@ The camera frames every coordinate inside the padding, no closer than `maxZoom`,
 
 ## What moved, and what it used to be called
 
-**The Maven group changed after 0.0.9.** `com.oddlyclever:wayfinder-headless` is now `com.oddlyclever.wayfinder:wayfinder-headless`; the old coordinate has no newer versions. The artifact name, the package and the imports are the same.
+**The Maven group changed in 0.0.10.** `com.oddlyclever:wayfinder-headless` is now `com.oddlyclever.wayfinder:wayfinder-headless`; the old coordinate has no newer versions. The artifact name, the package and the imports are the same.
 
 `wayfinder-headless` was first released in 0.0.3 and its API has only grown since, so code written for an earlier version still compiles.
 

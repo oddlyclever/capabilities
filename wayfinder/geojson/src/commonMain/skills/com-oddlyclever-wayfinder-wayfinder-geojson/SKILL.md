@@ -90,7 +90,7 @@ WayfinderMap(state, layers = listOf(basemap)) {
 
 ## What moved, and what it used to be called
 
-**The Maven group changed after 0.0.9.** `com.oddlyclever:wayfinder-geojson` is now `com.oddlyclever.wayfinder:wayfinder-geojson`; the old coordinate has no newer versions. The artifact name, the package and the imports are the same.
+**The Maven group changed in 0.0.10.** `com.oddlyclever:wayfinder-geojson` is now `com.oddlyclever.wayfinder:wayfinder-geojson`; the old coordinate has no newer versions. The artifact name, the package and the imports are the same.
 
 `wayfinder-geojson` was first released in 0.0.3, so no earlier versions exist.
 

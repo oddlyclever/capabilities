@@ -1,6 +1,6 @@
 # Building and Combining Bitmaps
 
-DOC-0041 · 2026-12-13
+DOC-0045 · 2026-12-13
 Keywords: compressed bitmap, EWAH, bitset, set bits in order, slow set, addWord, addEmptyWords, union of many bitmaps, intersection, threshold, at least k of n, bufferedOr, lazy iterator, IteratingRlw, cursor consumed, MutableBitSet, andAssign
 
 How to build a bitmap quickly, combine many at once, and combine them lazily. Every operation that combines bitmaps returns a new one and leaves its operands as they were.

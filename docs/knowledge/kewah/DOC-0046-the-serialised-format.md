@@ -1,6 +1,6 @@
 # The Serialised Format
 
-DOC-0042 · 2026-12-13
+DOC-0046 · 2026-12-13
 Keywords: EWAH format, serialize, deserialize, read git bitmap, .bitmap pack index, big-endian, word count, last run-length word, bytesRead, offset, KewahException, truncated input, JavaEWAH compatible bytes
 
 kewah serialises exactly as JavaEWAH does, big-endian:

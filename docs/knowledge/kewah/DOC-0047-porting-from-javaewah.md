@@ -1,6 +1,6 @@
 # Porting from JavaEWAH
 
-DOC-0043 · 2026-12-13
+DOC-0047 · 2026-12-13
 Keywords: JavaEWAH, EWAHCompressedBitmap, com.googlecode.javaewah, jgit bitmap index, Java to Kotlin, IntIterator, IteratingRLW, FastAggregation, DataOutput, DataInput, not changes the bitmap, 32-bit variant
 
 `com.oddlyclever.kewah.javaewah` has JavaEWAH's names, so code converted from Java compiles with only its imports changed. The code that comes first to mind is jgit's bitmap index, and every call it makes is in a test that compiles against the layer. Import `com.oddlyclever.kewah.javaewah.*` and nothing from `com.oddlyclever.kewah`:
