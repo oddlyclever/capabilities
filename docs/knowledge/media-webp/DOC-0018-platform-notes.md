@@ -20,7 +20,7 @@ What each target brings, what an app has to provide, and the clashes to know abo
 
 ## JVM
 
-- **Skia's native library must be present at run time.** The module depends on Skiko's classes only. A Compose Multiplatform desktop app has the native library already. A server or any other JVM app adds `org.jetbrains.skiko:skiko-awt-runtime-<os>-<arch>` at the Skiko version its Compose brings; this module is built against Skiko 0.150.2, the version Compose Multiplatform 1.12.2 brings.
+- **Skia's native library must be present at run time.** The module depends on Skiko's classes only. A Compose Multiplatform desktop app has the native library already. A server or any other JVM app adds `org.jetbrains.skiko:skiko-awt-runtime-<os>-<arch>` at the Skiko version its Compose brings; this module is built against Skiko 0.156.1, the version Compose Multiplatform 1.13.0 brings.
 - **On Linux, Skia links against `libGL.so.1`, `libX11.so.6` and `libEGL.so.1`,** even with no display: the `libgl1`, `libx11-6` and `libegl1` packages on Debian or Ubuntu.
 - **Only lossy needs Skia.** Lossless is the Kotlin encoder, which runs without it.
 

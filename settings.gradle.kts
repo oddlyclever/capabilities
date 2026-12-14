@@ -31,34 +31,45 @@ dependencyResolutionManagement {
     }
 }
 
-// One `include(":<module>")` per module, each a standalone Kotlin Multiplatform library published as
-// `com.oddlyclever:<module>`. A module that drops a standard target says which, and why, beside its line.
+// One `include(...)` per module, each a standalone Kotlin Multiplatform library. A family is one folder, one Maven group,
+// one subtree and one package root: `:media:webp`, in `media/webp/`, is `com.oddlyclever.media:media-webp`, its artifactId
+// the path with its colons as dashes. A module in no family is a family of one, `com.oddlyclever.platform:platform`. A
+// module that drops a standard target says which, and why, beside its line.
 
-// wayfinder: maps on map-view, with tracks and the user's position. The base every wayfinder-<part> extension builds on.
+// wayfinder: maps on map-view, with tracks and the user's position. The base every :wayfinder:<part> builds on, so it
+// keeps its own code beside the folders of its parts.
 include(":wayfinder")
-
-include(":wayfinder-raster")
-include(":wayfinder-vector")
-include(":wayfinder-frame")
-include(":wayfinder-geojson")
+include(":wayfinder:raster")
+include(":wayfinder:vector")
+include(":wayfinder:frame")
+include(":wayfinder:geojson")
 // A tile cache for the app's TileClient, in memory or on disk. Compose-free, so a server can use it too.
-include(":wayfinder-cache")
+include(":wayfinder:cache")
 // JVM only: wayfinder-headless bundles Skia native libraries for servers. Devices use wayfinder-frame.
-include(":wayfinder-headless")
+include(":wayfinder:headless")
 
 // WebP encoding with metadata, on every target.
-include(":media-webp")
+include(":media:webp")
+// Images downsized and encoded for an upload or a file.
+include(":media:image")
 
 // The application context and the activity in front, captured once at process start; and OsFamily.
 include(":platform")
 
-// Images downsized and encoded for an upload or a file.
-include(":media-image")
-
 // Uber H3 hexagonal grid indexing behind one String-cell API, on every standard target.
 include(":h3spatial")
 include(":jsonlogic")
+// EWAH compressed bitmaps, with the bytes JavaEWAH and git write. Standard library only.
+include(":kewah")
 
-// The Compose parts apps keep writing for themselves, TextCopy among them. Its package is com.oddlyclever.sundries,
-// not the com.oddlyclever.sundries.compose its name would give, by the maintainer's choice: see its README.
-include(":sundries-compose")
+// Each country's address fields, postal-code rules, verification and formatting, from Google's libaddressinput. The base
+// has no UI, so a server can use it; the Material 3 form is its part.
+include(":addressinput")
+include(":addressinput:compose")
+
+// The Compose parts apps keep writing for themselves, TextCopy among them.
+include(":composables")
+
+// Asks the platform's wallet for a digital credential: Credential Manager on Android, the Digital Credentials API in a
+// browser. Dependency-free but for Credential Manager, so anything can take it.
+include(":wallet")

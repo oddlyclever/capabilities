@@ -1,6 +1,5 @@
 import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-import org.jetbrains.kotlin.gradle.tasks.KotlinCompileCommon
 
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
@@ -8,8 +7,10 @@ plugins {
     alias(libs.plugins.vanniktech.mavenPublish)
 }
 
-group = libs.versions.group.get()
+// The family's group, so same-named parts of different families stay distinct projects.
+group = "com.oddlyclever.jsonlogic"
 version = libs.versions.versionName.get()
+base.archivesName = "jsonlogic"
 
 // A clean-room JSONLogic (https://jsonlogic.com) rule evaluator. Pure common Kotlin, stdlib only, so one rule evaluates
 // to the same result on every target by construction.
@@ -19,8 +20,12 @@ kotlin {
     jvm()
 
     android {
-        namespace = "${libs.versions.namespace.get()}.jsonlogic"
-        compileSdk = libs.versions.android.compileSdk.get().toInt()
+        namespace = project.group.toString()
+        compileSdk {
+            version = release(libs.versions.android.compileSdk.get().toInt()) {
+                minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
+            }
+        }
         minSdk = libs.versions.android.minSdk.get().toInt()
 
         compilerOptions {
@@ -42,23 +47,17 @@ kotlin {
     iosArm64()
     iosSimulatorArm64()
 
+    // Native desktop, for command-line tools and desktop apps built without a JVM. The module is all common code, so they
+    // need nothing of their own. No macosX64: Kotlin is retiring it.
+    macosArm64()
+    linuxX64()
+    linuxArm64()
+    mingwX64()
+
     sourceSets {
         commonTest {
             dependencies {
                 implementation(libs.kotlin.test)
-            }
-        }
-    }
-
-    // Workaround for KLIB uniqueName clashes across modules in the same repo.
-    // https://youtrack.jetbrains.com/issue/KT-66568
-    metadata {
-        compilations.all {
-            val compilationName = rootProject.name
-            compileTaskProvider.configure {
-                if (this is KotlinCompileCommon) {
-                    moduleName = "${project.group}:${project.name}_$compilationName"
-                }
             }
         }
     }

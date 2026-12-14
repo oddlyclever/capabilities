@@ -15,6 +15,7 @@ Every encode is an extension function that returns the file's bytes. This page c
 | `BufferedImage.toRgbaPixels()` | JVM | an AWT image of any type |
 | `webp.withWebpMetadata(metadata)` | every target | no pixels: it rewrites the metadata of an existing WebP, see [Writing Metadata](DOC-0017-writing-metadata.md) |
 | `bytes.isWebp()` | every target | nothing: it checks the `RIFF`/`WEBP` header |
+| `bytes.decodeWebp()` | Kotlin/Native targets | decodes a still WebP to straight-alpha `RgbaPixels` |
 
 There is no `encodeToWebp` on `BufferedImage` itself: on the JVM the call is `image.toRgbaPixels().encodeToWebp()`. There is no encoder object or builder either.
 
@@ -71,6 +72,12 @@ A failure throws. The call never returns an empty or cut-short file, which is ho
 
 Encoding is blocking and CPU-bound, tens of milliseconds for a photo, so call it off the main thread, for instance inside `withContext(Dispatchers.Default)`. In the browser there is no other thread, so a large image holds up the page while it encodes.
 
+## Decoding
+
+`ByteArray.decodeWebp()` returns straight (unpremultiplied) RGBA pixels in R, G, B, A byte order on Kotlin/Native targets (`iosArm64`, `iosSimulatorArm64`, `macosArm64`, `linuxX64`, `linuxArm64` and `mingwX64`), using the vendored `libwebp` decoder already compiled into the static library. It is not provided on the JVM, Android, JS or wasmJs.
+
+It decodes still WebP images — lossy, lossless, with or without alpha, and extended containers carrying metadata — and throws `WebpException` on empty, non-WebP, corrupt, truncated or animated WebP bytes, because `libwebp`'s `demux` library is not vendored. Like encoding, decoding is CPU-bound, so call it off the main thread.
+
 ## What it does not do
 
-It encodes; it does not decode a WebP, read a file's EXIF back, resize, crop, or write animated WebP or XMP. Pixels are encoded as given: a `Bitmap` decoded from a camera JPEG holds the sensor's orientation, so it encodes sideways unless it is turned first. Opening a photo from a file, a URI or its encoded bytes, downsizing it and standing it upright is [media-image](../media-image/README.md).
+It encodes everywhere and decodes still WebP on Kotlin/Native targets; it does not decode a WebP on the JVM, Android or the web yet, read a file's EXIF back, resize, crop, or write or decode animated WebP or XMP. Pixels are encoded as given: a `Bitmap` decoded from a camera JPEG holds the sensor's orientation, so it encodes sideways unless it is turned first. Opening a photo from a file, a URI or its encoded bytes, downsizing it and standing it upright is [media-image](../media-image/README.md).

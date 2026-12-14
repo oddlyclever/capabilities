@@ -1,6 +1,5 @@
 import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-import org.jetbrains.kotlin.gradle.tasks.KotlinCompileCommon
 
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
@@ -10,8 +9,10 @@ plugins {
     alias(libs.plugins.vanniktech.mavenPublish)
 }
 
-group = libs.versions.group.get()
+// The family's group, so same-named parts of different families stay distinct projects.
+group = "com.oddlyclever.wayfinder"
 version = libs.versions.versionName.get()
+base.archivesName = "wayfinder"
 
 // The base of the wayfinder family: what every wayfinder extension shares, on top of map-view. An app that only
 // wants map-view with wayfinder's helpers takes this alone; each extension adds its own dependency and nothing else.
@@ -21,8 +22,12 @@ kotlin {
     jvm()
 
     android {
-        namespace = "${libs.versions.namespace.get()}.wayfinder"
-        compileSdk = libs.versions.android.compileSdk.get().toInt()
+        namespace = project.group.toString()
+        compileSdk {
+            version = release(libs.versions.android.compileSdk.get().toInt()) {
+                minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
+            }
+        }
         minSdk = libs.versions.android.minSdk.get().toInt()
 
         compilerOptions {
@@ -50,10 +55,15 @@ kotlin {
     sourceSets {
         commonMain {
             dependencies {
-                // api: map-view's types are wayfinder's vocabulary, so an app depending on wayfinder sees them. map-view
-                // exposes Compose as api in turn, which is where this module's Compose comes from.
+                // api: map-view's types are wayfinder's vocabulary, so an app depending on wayfinder sees them.
                 api(libs.mapview.base)
                 api(libs.mapview.tiles.core)
+                // Compose at this repository's version, named here rather than taken through map-view, which is built
+                // on an older one: wayfinder's API is composables and drawing, and the version it is tested against
+                // is the one it should hand an app.
+                api(libs.compose.runtime)
+                api(libs.compose.foundation)
+                api(libs.compose.ui)
                 // The scale bar's label, and the ornaments' words, in the reader's locale.
                 implementation(libs.aughtone.format.readable)
                 implementation(libs.aughtone.types)
@@ -72,19 +82,6 @@ kotlin {
             dependencies {
                 implementation(compose.desktop.currentOs)
                 implementation(libs.compose.ui.test)
-            }
-        }
-    }
-
-    // Workaround for KLIB uniqueName clashes across modules in the same repo.
-    // https://youtrack.jetbrains.com/issue/KT-66568
-    metadata {
-        compilations.all {
-            val compilationName = rootProject.name
-            compileTaskProvider.configure {
-                if (this is KotlinCompileCommon) {
-                    moduleName = "${project.group}:${project.name}_$compilationName"
-                }
             }
         }
     }

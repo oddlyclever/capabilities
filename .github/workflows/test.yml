@@ -11,8 +11,10 @@ on:
 env:
   # GitHub's hosted Mac has about 7 GB of memory and 3 cores. The Kotlin daemon keeps the 6 GB gradle.properties gives
   # it, which linking the wayfinder modules' JS and Wasm test bundles needs, so the Gradle daemon gets less here than on
-  # a workstation, and two workers keep two Kotlin/Native links or browser test runs from landing at once.
-  GRADLE_OPTS: -Dorg.gradle.jvmargs="-Xmx2g -XX:MaxMetaspaceSize=512m -XX:+UseParallelGC" -Dorg.gradle.workers.max=2
+  # a workstation, and two workers keep two Kotlin/Native links or browser test runs from landing at once. Metaspace is
+  # 1 GB: every module's plugins and tasks load their classes into the one daemon, and a full build with no cache to
+  # restore passed 512 MB, which stops the build mid-task with nothing but "Metaspace" as the reason.
+  GRADLE_OPTS: -Dorg.gradle.jvmargs="-Xmx2g -XX:MaxMetaspaceSize=1g -XX:+UseParallelGC" -Dorg.gradle.workers.max=2
 
 jobs:
   test:

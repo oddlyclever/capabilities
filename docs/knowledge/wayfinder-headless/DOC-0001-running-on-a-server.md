@@ -52,7 +52,7 @@ Skia's Linux library is built against glibc. An Alpine image uses musl instead, 
 
 ## Other Compose code in the same process
 
-The module's Skia libraries are the version Compose Multiplatform 1.12.2 brings, Skiko 0.150.2. A server that also uses Compose for desktop, or adds its own `skiko-awt-runtime` artifact, has to bring the same Skiko version: two versions of Skia's library on one classpath leave Gradle to pick one, and the classes and the native library it loads can then disagree.
+The module's Skia libraries are the version Compose Multiplatform 1.13.0 brings, Skiko 0.156.1. A server that also uses Compose for desktop, or adds its own `skiko-awt-runtime` artifact, has to bring the same Skiko version: two versions of Skia's library on one classpath leave Gradle to pick one, and the classes and the native library it loads can then disagree.
 
 ## Why it is built this way
 

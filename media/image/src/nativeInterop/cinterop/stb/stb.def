@@ -1,0 +1,6 @@
+# media-image's bridge over stb's decoder and encoder, from the static library native/build-natives.sh builds and
+# commits per Linux and Windows target.
+headers = stb_bridge.h
+headerFilter = stb_bridge.h
+staticLibraries = libstb.a
+package = com.oddlyclever.media.image.stb

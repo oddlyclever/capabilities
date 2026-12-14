@@ -1,6 +1,6 @@
 # wayfinder-vector
 
-The full documentation of [`wayfinder-vector`](../../../wayfinder-vector/README.md): vector basemaps for wayfinder, light and dark styles for map-view's vector renderer, and vector tiles drawn to images on devices whose GPU driver cannot be trusted with their paths. Its README covers installing it and a first use, and its KDoc is the API reference; this section covers the rest.
+The full documentation of [`wayfinder-vector`](../../../wayfinder/vector/README.md): vector basemaps for wayfinder, light and dark styles for map-view's vector renderer, and vector tiles drawn to images on devices whose GPU driver cannot be trusted with their paths. Its README covers installing it and a first use, and its KDoc is the API reference; this section covers the rest.
 
 ## Using it
 

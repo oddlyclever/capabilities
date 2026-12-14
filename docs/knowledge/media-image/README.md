@@ -1,12 +1,12 @@
 # media-image
 
-The full documentation of [`media-image`](../../../media-image/README.md): images downsized and encoded for an upload or a file, as WebP, JPEG or PNG, stood upright, with the same call on every target. Its README covers installing it and a first use, and its KDoc is the API reference; this section covers the rest.
+The full documentation of [`media-image`](../../../media/image/README.md): images downsized and encoded for an upload or a file, as WebP, JPEG or PNG, stood upright, with the same call on every target. Its README covers installing it and a first use, and its KDoc is the API reference; this section covers the rest.
 
 ## Using it
 
 - [Compressing an Image](DOC-0013-compressing-an-image.md): every parameter, what `uri` may be on each target, compressing from bytes, what the result promises, the typed failures, the fallback, and telling an SVG or an animated GIF to keep as it is.
 - [Keeping Location and Capture Time](DOC-0014-keeping-location-and-capture-time.md): why nothing is kept by default, what `keepMetadata` keeps, where it is written in each format, and how the source's EXIF is read.
-- [How Each Target Works](DOC-0015-how-each-target-works.md): the decoder and encoders on Android, iOS, the JVM and the web, what each needs from the app, and where they differ.
+- [How Each Target Works](DOC-0015-how-each-target-works.md): the decoder and encoders on Android, iOS, macOS, the JVM, the web, Linux and Windows, what each needs from the app, and where they differ.
 
 ## Why it is built this way
 

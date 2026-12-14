@@ -1,6 +1,5 @@
 import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-import org.jetbrains.kotlin.gradle.tasks.KotlinCompileCommon
 
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
@@ -8,8 +7,10 @@ plugins {
     alias(libs.plugins.vanniktech.mavenPublish)
 }
 
-group = libs.versions.group.get()
+// The family's group, so same-named parts of different families stay distinct projects.
+group = "com.oddlyclever.platform"
 version = libs.versions.versionName.get()
+base.archivesName = "platform"
 
 // What must exist exactly once in a process: on Android, the application context and the activity in front, captured
 // at process start by an App Startup initializer this module's manifest merges into the app. And OsFamily.
@@ -19,8 +20,12 @@ kotlin {
     jvm()
 
     android {
-        namespace = "${libs.versions.namespace.get()}.platform"
-        compileSdk = libs.versions.android.compileSdk.get().toInt()
+        namespace = project.group.toString()
+        compileSdk {
+            version = release(libs.versions.android.compileSdk.get().toInt()) {
+                minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
+            }
+        }
         minSdk = libs.versions.android.minSdk.get().toInt()
 
         compilerOptions {
@@ -47,6 +52,13 @@ kotlin {
     iosArm64()
     iosSimulatorArm64()
 
+    // Native desktop, for command-line tools and desktop apps built without a JVM. The module is OsFamily is common code, so they
+    // need nothing of their own. No macosX64: Kotlin is retiring it.
+    macosArm64()
+    linuxX64()
+    linuxArm64()
+    mingwX64()
+
     sourceSets {
         commonTest {
             dependencies {
@@ -67,19 +79,6 @@ kotlin {
                 implementation(libs.androidx.test.core)
                 implementation(libs.androidx.test.ext.junit)
                 implementation(libs.androidx.test.runner)
-            }
-        }
-    }
-
-    // Workaround for KLIB uniqueName clashes across modules in the same repo.
-    // https://youtrack.jetbrains.com/issue/KT-66568
-    metadata {
-        compilations.all {
-            val compilationName = rootProject.name
-            compileTaskProvider.configure {
-                if (this is KotlinCompileCommon) {
-                    moduleName = "${project.group}:${project.name}_$compilationName"
-                }
             }
         }
     }

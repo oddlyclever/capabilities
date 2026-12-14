@@ -6,12 +6,16 @@ The documentation of the capabilities libraries, and the reasoning behind them. 
 
 Each module has a section of its own: its full documentation, and the decisions and research that concern it alone.
 
+- [addressinput](addressinput/README.md)
+- [addressinput-compose](addressinput-compose/README.md)
 - [h3spatial](h3spatial/README.md)
 - [jsonlogic](jsonlogic/README.md)
+- [kewah](kewah/README.md)
 - [media-image](media-image/README.md)
 - [media-webp](media-webp/README.md)
 - [platform](platform/README.md)
-- [sundries-compose](sundries-compose/README.md)
+- [composables](composables/README.md)
+- [wallet](wallet/README.md)
 - [wayfinder](wayfinder/README.md)
 - [wayfinder-cache](wayfinder-cache/README.md)
 - [wayfinder-frame](wayfinder-frame/README.md)

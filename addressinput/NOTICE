@@ -1,0 +1,15 @@
+addressinput
+Address input, verification and formatting for Kotlin Multiplatform.
+
+This module family is derived from libaddressinput
+(https://github.com/google/libaddressinput), Copyright (C) 2010 Google Inc.,
+licensed under the Apache License, Version 2.0, which is included in this
+module family as LICENSE.
+
+It is a Kotlin Multiplatform port of the original Java implementation. The
+verification rules, data-key and lookup-key construction, format interpretation
+and region data are derived from it. Source files derived from it keep Google's
+copyright notice and carry a notice describing the modification.
+
+No Google endorsement of this project is implied by this attribution. Google's
+name is used only to identify the origin of derived work.

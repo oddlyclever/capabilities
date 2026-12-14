@@ -59,7 +59,7 @@ val client = TileClient { source, key -> http.get(source.url(key)).body<ByteArra
 
 ## Caching
 
-Caching is the app's choice. [wayfinder-cache](../wayfinder-cache/README.md) (`com.oddlyclever:wayfinder-cache`) fits in front of a client without translation, since its stores are keyed by source and tile too:
+Caching is the app's choice. [wayfinder-cache](../wayfinder-cache/README.md) (`com.oddlyclever.wayfinder:wayfinder-cache`) fits in front of a client without translation, since its stores are keyed by source and tile too:
 
 ```kotlin
 val store = FileTileStore(FileSystem.SYSTEM, cacheDir / "tiles", maxBytes = 200L * 1024 * 1024)

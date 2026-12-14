@@ -1,0 +1,14 @@
+kewah
+EWAH compressed bitmaps for Kotlin Multiplatform.
+
+This product is a Kotlin port of JavaEWAH (https://github.com/lemire/javaewah),
+licensed under the Apache License, Version 2.0, which is included in this
+module as LICENSE.
+
+JavaEWAH is Copyright 2009-2016 Daniel Lemire, Cliff Moon, David McIntosh,
+Robert Becho, Google Inc., Veronika Zenz, Owen Kaser, Gregory Ssi-Yan-Kai and
+Rory Graves.
+
+The EWAH format and algorithms are described in:
+Daniel Lemire, Owen Kaser, Kamel Aouiche, "Sorting improves word-aligned bitmap
+indexes", Data & Knowledge Engineering 69 (1), pages 3-28, 2010.

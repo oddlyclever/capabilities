@@ -6,6 +6,52 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Ver
 
 ## [Unreleased]
 
+## [0.0.10] - 2026-12-13
+
+### Added
+
+- **`kewah`**, `com.oddlyclever.kewah:kewah`: EWAH compressed bitmaps in common Kotlin, a port of [JavaEWAH](https://github.com/lemire/javaewah) that reads and writes the same bytes, which are also those of git's `.bitmap` pack index. `EwahBitmap` combines compressed sets with `and`, `or`, `xor` and `andNot`, many at once or lazily over cursors, and counts without building the result; `MutableBitSet` is an uncompressed, growable bitset; and `com.oddlyclever.kewah.javaewah` has JavaEWAH's own names, for code ported from Java. It depends on the standard library alone, and builds for every standard target and for macOS, Linux and Windows. A composite build substitutes it with `substitute(module("com.oddlyclever.kewah:kewah")).using(project(":kewah"))`.
+
+- **`addressinput`**, `com.oddlyclever.addressinput:addressinput`: a port of Google's [libaddressinput](https://github.com/google/libaddressinput). `FormatInterpreter` gives each country's address fields in its order and lays out an address for an envelope, and `StandardAddressVerifier` checks one, its postal code included. The formats are bundled; provinces and postal-code rules are fetched from Google's public address data service through the app's own HTTP client, an `AddressHttpClient`. It has no UI, and builds for every standard target and for macOS, Linux and Windows. A composite build substitutes it with `substitute(module("com.oddlyclever.addressinput:addressinput")).using(project(":addressinput"))`.
+
+- **`addressinput-compose`**, `com.oddlyclever.addressinput:addressinput-compose`: `AddressInputForm`, a Material 3 address form over `addressinput` that shows the chosen country's fields and checks them as they change, with its labels, messages, hidden fields and shown problems as parameters. It builds for every standard target and for macOS. A composite build substitutes it with `substitute(module("com.oddlyclever.addressinput:addressinput-compose")).using(project(":addressinput:compose"))`.
+
+- **`composables`**: on native macOS, `NSWindow.drawUnderTitleBar(titleBarHeight)` draws the window's content under a transparent title bar, with no title and the window buttons kept, and gives back the title-bar double-click the content would otherwise take: it fills the screen the window is on and puts it back, minimizes, or does nothing, as the person chose in Desktop & Dock. `TitleBarAction`, `titleBarAction` and `zoomed` are the same choices for any other window.
+
+- **`media-webp`**: `ByteArray.decodeWebp()` decodes a still WebP (lossy, lossless, alpha, or metadata-carrying) to straight-alpha `RgbaPixels` on all Kotlin/Native targets (`iosArm64`, `iosSimulatorArm64`, `macosArm64`, `linuxX64`, `linuxArm64`, `mingwX64`) using the vendored `libwebp` already compiled into the static library, throwing `WebpException` on invalid, truncated, or animated bytes.
+
+- **`wallet`**, `com.oddlyclever.wallet:wallet`: asks the platform's wallet for a digital credential in the W3C Digital Credentials request format, and hands back its response untouched. `CredentialManagerWallet` asks Credential Manager on Android, `BrowserWallet` the Digital Credentials API on JS and wasmJs, and `UnsupportedWallet` answers everywhere else. Every outcome is a `WalletResult`: `Shared` with the response, `Declined`, `NoCredential`, `NotSupported` with an `UnsupportedReason`, or `Failed`. It depends on nothing but the standard library and, on Android, `androidx.credentials:credentials` 1.6.0. It has not been tried against a real wallet yet, on a device or in a browser. A composite build substitutes it with `substitute(module("com.oddlyclever.wallet:wallet")).using(project(":wallet"))`.
+
+- **`composables`**: `Modifier.horizontalResizeCursor()` and `Modifier.verticalResizeCursor()` show the resize pointer while the mouse is over an element, for the divider between columns or split panes. They work on the JVM and native macOS, and change nothing on Android, iOS or the web.
+
+- **`composables`**: `TextShimmer` and `Modifier.shimmer` sweep a soft band of colour across text, or anything else drawn, the way an agent's "Thinking…" line shows work under way. With nothing set, `TextShimmer` is the muted look, its text at half colour brought back to full as the band crosses; a list of colours gives a colour shimmer whose passes take each colour in turn. `ShimmerMotion` chooses a one-way `Sweep` or a back-and-forth `Bounce`, and the band follows the layout direction. Only drawing changes as it moves, so it recomposes nothing. While it runs, `TextShimmer` is an indeterminate progress bar to accessibility services.
+
+- **`composables`**: `GlassSurface` is frosted glass for a surface floating over content that scrolls beneath it: the content behind is marked with `Modifier.glassBackdrop`, and the glass shows the part under it blurred and tinted, with its own content on top. `rememberGlassBackdrop` makes the handle both share, `GlassDefaults` holds the blur and tint strength used otherwise, and `LocalBackdropBlur` set to false draws it solid, for Android before version 12, which cannot blur.
+
+- **`composables`**: `VoiceIndicator` is a small drawn sign that a microphone is live, for the inside of a button or beside one. Given a loudness level from 0 to 1 it rests almost still in silence and moves with the voice, rising quickly and falling slowly; given `null` it moves by itself, for when an app has no measure of the sound. `VoicePattern` chooses what it draws: a `Wave` line pinned at both ends, `Bars`, `Dots`, `Rings` or a `Breathing` circle. It draws in one colour and nothing else, carries no semantics, and takes `animated = false` for an app that honours reduced motion. In a quiet room the `Wave` rolls slowly, one period across, unless `rollsWhenQuiet = false`; `PulseRing`, a separate piece, draws a ring that spreads from a round button's edge and fades, the other sign of a live microphone in silence.
+
+- **Native desktop targets,** for command-line tools and desktop apps built without a JVM. `h3spatial`, `jsonlogic`, `media-webp`, `media-image` and `platform` build for `macosArm64`, `linuxX64`, `linuxArm64` and `mingwX64`; `composables` for `macosArm64` only. `h3spatial` and `media-webp` link the same vendored H3 and libwebp there as on iOS. `media-image` on macOS shares iOS's ImageIO code, which now writes JPEG and PNG with ImageIO rather than UIKit, on iOS too. On Linux and Windows, which have no image codec of their own, it bundles [stb](https://github.com/nothings/stb) to decode JPEG, PNG and a GIF's first frame and to encode JPEG and PNG, decodes WebP with media-webp's `decodeWebp`, and downsizes and stands photos upright in its own common code; nothing is needed on the machine. HEIC and animated WebP fail there as `DecodeFailed`. `wayfinder-cache` builds for all four. The other wayfinder modules gain none yet: macOS has not been added to them, and Compose UI does not build for Linux or Windows. There is no `macosX64`, which Kotlin is retiring.
+
+### Changed
+
+- **Every module's Maven group is its family's,** `com.oddlyclever.<family>`, in place of the shared `com.oddlyclever`; no artifactId changed. `com.oddlyclever:media-webp` becomes `com.oddlyclever.media:media-webp`, `com.oddlyclever:wayfinder-raster` becomes `com.oddlyclever.wayfinder:wayfinder-raster`, and a module in no family is a family of one: `com.oddlyclever.platform:platform`, `com.oddlyclever.h3spatial:h3spatial`, `com.oddlyclever.jsonlogic:jsonlogic`, `com.oddlyclever.composables:composables`. Inside a build Gradle tells projects apart by group and name, and a nested project's name is only its leaf, so two families' parts of one name under one group would be taken for one project. **Source-incompatible:** every dependency names the new group, and so does every `dependencySubstitution` line of a composite build, `substitute(module("com.oddlyclever.media:media-webp")).using(project(":media:webp"))`. Each module's agent skill is renamed after its full coordinate, `com-oddlyclever-media-media-webp` where it was `com-oddlyclever-media-webp`.
+
+- **The media and wayfinder modules are grouped by family,** each family in a folder of its own: `media/webp` and `media/image`, and `wayfinder/` holding `wayfinder`'s own code beside `raster`, `vector`, `frame`, `geojson`, `cache` and `headless`. Their Gradle project paths follow the folders, `:media:webp` and `:wayfinder:raster`, while their artifactIds and packages stay as they were: `media-webp`, `com.oddlyclever.media.webp`. **Source-incompatible for a composite build:** a `dependencySubstitution` line names the new path, `using(project(":media:webp"))` where it was `using(project(":media-webp"))`.
+
+- **`sundries-compose` is renamed `composables`,** after what it holds. **Source-incompatible:** the dependency `com.oddlyclever:sundries-compose` becomes `com.oddlyclever.composables:composables`, and imports from `com.oddlyclever.sundries` and `com.oddlyclever.sundries.text` become `com.oddlyclever.composables` and `com.oddlyclever.composables.text`. No declaration changed. Its package now follows the module's name, as every other module's does.
+
+- **`wayfinder`, `wayfinder-geojson`**: built on aughtone-types 4.3.0, up from 4.2.0, and format-readable 4.4.0, up from 4.3.0; `wayfinder-geojson` reads GeoJSON with kotlinx.serialization 1.13.0, up from 1.12.0.
+
+- **Kotlin 2.5.0, Compose Multiplatform 1.13.0, Android Gradle Plugin 9.5.3 and Gradle 9.9.3,** up from Kotlin 2.4.21, Compose 1.12.2, AGP 9.5.0 and Gradle 9.8.0, and every module compiles against Android 37.2. An app that uses `composables` or a wayfinder module moves to Compose 1.13, which compiles against Android 37.1 or later; minSdk stays 24.
+
+- **`wayfinder`** names Compose itself, at 1.13.0, where it took it through map-view, which brings 1.12.2.
+
+- **`wayfinder-frame`, `wayfinder-headless`**: drawing a map frame installs Compose's Skia graphics and text first. Since Compose 1.13 only a window installs them, so without this a frame drawn on a server, in a background job or before any window opens fails with "No Compose UI graphics implementation is registered". Android needs nothing.
+
+- **Skiko 0.156.1,** up from 0.150.2, the version Compose Multiplatform 1.13.0 brings. A server using `wayfinder-headless`, `wayfinder-frame` or `media-webp` that adds its own `skiko-awt-runtime` artifact moves it to 0.156.1 too.
+
+- **map-view 0.5.0,** up from 0.3.0, from [mapview-mobile](https://github.com/coderwise/mapview-mobile), the repository it has moved to, which publishes it to Maven Central under the same coordinates, `com.coderwise.libs:map-view` and its siblings. Nothing beside this checkout is needed to build it, or to include it in an app as a composite build. map-view's own API only grows, with `MapCameraState.zoomRange`, but a double-tap now zooms in by one level from where the map is, where it went to the next whole level.
+
 ## [0.0.9] - 2026-11-15
 
 ### Added
@@ -96,7 +142,8 @@ The first release, as `com.oddlyclever:<module>:0.0.3`. It is tagged here but no
 - **Android:** API level 24 or later. An app that calls one of these modules' inline functions compiles with `jvmTarget` 21.
 - **Built with:** Kotlin 2.4.21, Compose Multiplatform 1.12.2 (Skiko 0.150.2) and map-view 0.3.0.
 
-[Unreleased]: https://github.com/oddlyclever/capabilities/compare/v0.0.9...develop
+[Unreleased]: https://github.com/oddlyclever/capabilities/compare/v0.0.10...develop
+[0.0.10]: https://github.com/oddlyclever/capabilities/releases/tag/v0.0.10
 [0.0.9]: https://github.com/oddlyclever/capabilities/releases/tag/v0.0.9
 [0.0.8]: https://github.com/oddlyclever/capabilities/releases/tag/v0.0.8
 [0.0.7]: https://github.com/oddlyclever/capabilities/releases/tag/v0.0.7

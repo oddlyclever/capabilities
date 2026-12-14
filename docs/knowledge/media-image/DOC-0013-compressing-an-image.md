@@ -16,7 +16,7 @@ val image: ProcessedImage = processor.compressImage(uri, format = ImageFormat.We
 upload(image.bytes, contentType = image.contentType)            // image.width and image.height are the size it came out at
 ```
 
-It is a `suspend` function. On Android and the JVM it moves its work to `Dispatchers.IO`, and on iOS to `Dispatchers.Default`, so it can be called from the main thread there. In the browser there is no other thread, and it runs where it is called.
+It is a `suspend` function. On Android and the JVM it moves its work to `Dispatchers.IO`, on iOS and macOS to `Dispatchers.Default`, and on Linux and Windows reads the file on `Dispatchers.IO` and does the rest on `Dispatchers.Default`, so it can be called from the main thread there. In the browser there is no other thread, and it runs where it is called.
 
 ## Parameters
 
@@ -33,10 +33,10 @@ What `uri` may be depends on the target:
 | Target | `uri` |
 |---|---|
 | Android | a `content://` URI, a `file://` URI, or an absolute path starting with `/` |
-| iOS, JVM | a `file://` URI or a path |
+| iOS, macOS, JVM, Linux, Windows | a `file://` URI or a path |
 | JS, wasmJs | anything an `<img>` loads from this origin: a `blob:` URL from a file input, a `data:` URL, or a same-origin URL |
 
-A location is a `String`. There is no overload taking a `Bitmap`, a `UIImage` or an Android `Uri` object; pass `uri.toString()`. Only a local file, or a URI the platform opens itself, works: an `https://` URL on Android, iOS or the JVM is not downloaded, and fails as `SourceUnreadable`; download it with your own client and pass the bytes. On iOS, a photo-library asset or a picker's item provider is not a path; pass its data as bytes. Encoding pixels already decoded, a `Bitmap`, a `UIImage` or raw RGBA, is [media-webp](../media-webp/README.md).
+A location is a `String`. There is no overload taking a `Bitmap`, a `UIImage` or an Android `Uri` object; pass `uri.toString()`. Only a local file, or a URI the platform opens itself, works: an `https://` URL on Android, iOS, the JVM or a desktop target is not downloaded, and fails as `SourceUnreadable`; download it with your own client and pass the bytes. On iOS, a photo-library asset or a picker's item provider is not a path; pass its data as bytes. Encoding pixels already decoded, a `Bitmap`, a `UIImage` or raw RGBA, is [media-webp](../media-webp/README.md).
 
 **Neither `quality` nor `maxDimension` is checked up front.** A `quality` outside 0..100 makes WebP fail as `EncodeFailed` on every target, so the fallback silently moves on to JPEG or PNG. A `maxDimension` of zero or less gives a 1 × 1 image on the JVM and the web, and a failure on Android. Pass a quality in 0..100 and a positive size.
 

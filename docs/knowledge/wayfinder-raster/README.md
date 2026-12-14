@@ -1,6 +1,6 @@
 # wayfinder-raster
 
-The full documentation of [`wayfinder-raster`](../../../wayfinder-raster/README.md): raster basemaps for wayfinder, decoded off the main thread and faded in as they arrive. Its README covers installing it and a first use, and its KDoc is the API reference; this section covers the rest.
+The full documentation of [`wayfinder-raster`](../../../wayfinder/raster/README.md): raster basemaps for wayfinder, decoded off the main thread and faded in as they arrive. Its README covers installing it and a first use, and its KDoc is the API reference; this section covers the rest.
 
 ## Using it
 
