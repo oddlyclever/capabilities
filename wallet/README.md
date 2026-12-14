@@ -4,6 +4,8 @@ Asks the platform's wallet for a digital credential, such as a mobile driving li
 
 **Targets:** JVM · Android · iOS (arm64, simulator) · JS · wasmJs. A wallet answers on Android and in a browser; on iOS and the JVM there is `UnsupportedWallet`.
 
+**Not yet tried against a real wallet,** on a device or in a browser: how each refusal is read is pinned by tests and taken from the platforms' documentation. Try it with your verifier before relying on it.
+
 ## Install
 
 ```kotlin

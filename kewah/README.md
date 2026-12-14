@@ -55,9 +55,9 @@ The 32-bit variant, and on the JVM, views over a `ByteBuffer` without copying an
 
 The full documentation is in the module's section of the [knowledge base](../docs/knowledge/kewah/README.md), which is mirrored to the repository's wiki:
 
-- [Building and Combining Bitmaps](../docs/knowledge/kewah/DOC-0041-building-and-combining-bitmaps.md): the fast path, many bitmaps at once, lazy cursors, and the uncompressed bitset.
-- [The Serialised Format](../docs/knowledge/kewah/DOC-0042-the-serialised-format.md): the bytes, reading at an offset, and what malformed input does.
-- [Porting from JavaEWAH](../docs/knowledge/kewah/DOC-0043-porting-from-javaewah.md): the compatibility names, and the calls that differ.
+- [Building and Combining Bitmaps](../docs/knowledge/kewah/DOC-0045-building-and-combining-bitmaps.md): the fast path, many bitmaps at once, lazy cursors, and the uncompressed bitset.
+- [The Serialised Format](../docs/knowledge/kewah/DOC-0046-the-serialised-format.md): the bytes, reading at an offset, and what malformed input does.
+- [Porting from JavaEWAH](../docs/knowledge/kewah/DOC-0047-porting-from-javaewah.md): the compatibility names, and the calls that differ.
 
 ## For coding agents
 

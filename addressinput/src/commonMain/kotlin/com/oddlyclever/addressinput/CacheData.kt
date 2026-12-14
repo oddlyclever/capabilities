@@ -21,17 +21,31 @@
 package com.oddlyclever.addressinput
 
 import kotlinx.coroutines.*
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
+/**
+ * The region data an app has fetched, and the fetching of what it has not. Make one and keep it for the whole app: what
+ * it fetches stays in it, and one made for each screen or each request fetches the same data again.
+ *
+ * It may be used from any number of threads at once, as a server does. A region that several callers want at the same
+ * time is asked for once, and a key that failed is not asked for again. The app's [AddressHttpClient] and
+ * [ClientCacheManager] are called from background threads, for different regions at the same time, so they have to allow
+ * that too.
+ */
 class CacheData {
     private val clientCacheManager: ClientCacheManager
     private val httpClient: AddressHttpClient
     private val serviceUrl: String
 
-    private val cache: JsoMap
-    private val badKeys = mutableSetOf<String>()
+    // Read without a lock, by calls that do not suspend, while fetches on other threads add to them. So neither is ever
+    // changed in place: a write swaps in a new copy, and a reader sees the one before it or the one after.
+    private val cache: MutableStateFlow<JsoMap>
+    private val badKeys = MutableStateFlow(emptySet<String>())
 
+    // Guards activeRequests.
     private val mutex = Mutex()
     private val activeRequests = mutableMapOf<String, Deferred<JsoMap?>>()
 
@@ -41,7 +55,7 @@ class CacheData {
         this.clientCacheManager = clientCacheManager
         this.httpClient = httpClient
         this.serviceUrl = this.clientCacheManager.getAddressServerUrl()
-        this.cache = JsoMap.createEmptyJsoMap()
+        this.cache = MutableStateFlow(JsoMap.createEmptyJsoMap())
     }
 
     constructor(jsonString: String, httpClient: AddressHttpClient) {
@@ -53,16 +67,16 @@ class CacheData {
         } catch (e: Exception) {
             JsoMap.createEmptyJsoMap()
         }
-        this.cache = tempMap
+        this.cache = MutableStateFlow(tempMap)
     }
 
-    fun containsKey(key: String): Boolean = cache.containsKey(key)
+    fun containsKey(key: String): Boolean = cache.value.containsKey(key)
 
-    fun get(key: String): String? = cache.get(key)
+    fun get(key: String): String? = cache.value.get(key)
 
-    fun getObj(key: String): JsoMap? = cache.getObj(key)
+    fun getObj(key: String): JsoMap? = cache.value.getObj(key)
 
-    fun getJsonString(): String = cache.toString()
+    fun getJsonString(): String = cache.value.toString()
 
     fun getFromRegionDataConstants(key: LookupKey) {
         val region = key.getValueForUpperLevelField(AddressField.COUNTRY)
@@ -71,7 +85,7 @@ class CacheData {
             try {
                 // The bundled data has no id, which is how a verifier knows what country it is verifying for.
                 val keyStr = key.toString()
-                cache.putObj(keyStr, JsoMap.buildJsoMap(data).also { if (!it.containsKey(ID)) it.put(ID, keyStr) })
+                addToJsoMap(keyStr, JsoMap.buildJsoMap(data).also { if (!it.containsKey(ID)) it.put(ID, keyStr) })
             } catch (e: Exception) {
                 // Ignore
             }
@@ -82,19 +96,16 @@ class CacheData {
         val keyStr = key.toString()
         listener?.dataLoadingBegin()
 
-        if (cache.containsKey(keyStr)) {
-            val result = cache.getObj(keyStr)
+        if (isSettled(keyStr)) {
+            val result = getObj(keyStr)
             listener?.dataLoadingEnd()
             return result
         }
 
-        if (badKeys.contains(keyStr)) {
-            listener?.dataLoadingEnd()
-            return null
-        }
-
         val deferred = mutex.withLock {
-            activeRequests.getOrPut(keyStr) {
+            // Settled since the check above: the request that did it has left activeRequests, so asking now would be a
+            // second one.
+            if (isSettled(keyStr)) null else activeRequests.getOrPut(keyStr) {
                 CoroutineScope(Dispatchers.Default).async {
                     try {
                         val clientCached = clientCacheManager.get(keyStr)
@@ -116,7 +127,7 @@ class CacheData {
                         clientCacheManager.put(keyStr, parsed.toString())
                         parsed
                     } catch (e: Exception) {
-                        badKeys.add(keyStr)
+                        badKeys.update { it + keyStr }
                         null
                     } finally {
                         mutex.withLock {
@@ -127,10 +138,13 @@ class CacheData {
             }
         }
 
-        val result = deferred.await()
+        val result = if (deferred != null) deferred.await() else getObj(keyStr)
         listener?.dataLoadingEnd()
         return result
     }
+
+    /** Whether [key] needs no request: its region is here, or asking for it has failed. */
+    private fun isSettled(key: String): Boolean = containsKey(key) || key in badKeys.value
 
     /** The region in [json]. The service answers `{}` for a key it does not have, which is refused: every region has an id. */
     private fun parseRegion(json: String): JsoMap =
@@ -140,15 +154,15 @@ class CacheData {
         if (existingJso != null) {
             map.mergeData(existingJso)
         }
-        cache.putObj(keyStr, map)
+        addToJsoMap(keyStr, map)
     }
 
     fun addToJsoMap(id: String, map: JsoMap) {
-        cache.putObj(id, map)
+        cache.update { it.withObj(id, map) }
     }
 
     fun isEmpty(): Boolean {
-        return cache.length() == 0
+        return cache.value.length() == 0
     }
 
     companion object {

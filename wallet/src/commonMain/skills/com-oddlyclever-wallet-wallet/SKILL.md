@@ -36,8 +36,11 @@ val wallet: Wallet = CredentialManagerWallet { activityInFront() }
 // webMain, jsMain or wasmJsMain
 val wallet: Wallet = BrowserWallet()
 
-// iosMain, jvmMain
+// iosMain: Apple's wallet API needs an entitlement
 val wallet: Wallet = UnsupportedWallet(UnsupportedReason.Entitlement)
+
+// jvmMain: there is no desktop wallet to ask
+val wallet: Wallet = UnsupportedWallet(UnsupportedReason.NoWallet)
 ```
 
 Then ask, and act on the result:
@@ -59,3 +62,12 @@ when (val result = wallet.request(requestJson)) {
 - **Calling `BrowserWallet.request` outside a user gesture,** such as on page load. The browser refuses it, and the refusal reads as `Failed` or `Declined`.
 - **Treating `Declined` on the web as the user saying no.** Browsers answer the same way when the wallet had nothing to share, so a page cannot learn what a user holds.
 - **Catching exceptions around `request`.** Every outcome is a `WalletResult`; only coroutine cancellation throws, and that should propagate.
+- **Leaving out `androidx.credentials:credentials-play-services-auth`.** On a device whose Credential Manager comes from Google Play services, every request without it is `NotSupported`, which looks like a device with no wallet. The app brings it, not this library.
+
+## What moved, and what it used to be called
+
+This is the first release, in 0.0.10, so nothing has. The call is `Wallet.request(requestJson)`, and the platforms' own types, such as `GetDigitalCredentialOption` and the browser's `DigitalCredential`, do not appear in its API. There is no `expect` class or factory that picks the wallet for the platform.
+
+## What it is not for
+
+Building the request, or verifying or decrypting the response: both are the verifier's. Saving a credential into a wallet, passkeys, passwords, payments, and wallet passes such as tickets or loyalty cards. A wallet on iOS or a desktop, where it only answers that there is none.

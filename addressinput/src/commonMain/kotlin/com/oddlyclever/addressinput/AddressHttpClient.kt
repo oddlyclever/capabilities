@@ -6,7 +6,8 @@ package com.oddlyclever.addressinput
  * ([SimpleClientCacheManager.PUBLIC_ADDRESS_SERVER] unless a [ClientCacheManager] names another).
  *
  * It is an interface rather than a built-in client so the library pulls in no HTTP stack: the consuming app adapts
- * the one it already has. Without network data, only the bundled country formats ([RegionDataConstants]) are known.
+ * the one it already has. It is called from background threads, for several regions at once. Without network data,
+ * only the bundled country formats ([RegionDataConstants]) are known.
  */
 interface AddressHttpClient {
     /**

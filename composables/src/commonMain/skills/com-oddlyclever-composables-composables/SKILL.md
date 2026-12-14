@@ -163,7 +163,7 @@ The module was first released in 0.0.7 as `sundries-compose`, and its API has on
 
 - **Since 0.0.10, `VoiceIndicator`, `VoicePattern` and `PulseRing` exist.** Code written for 0.0.9 or earlier that drew its own microphone animation can use them instead.
 
-- **Since 0.0.10, `Modifier.horizontalResizeCursor()` and `Modifier.verticalResizeCursor()` exist,** for the dividers of columns and split panes. They show the platform's resize pointer on hover and change nothing where there is none.
+- **Since 0.0.10, `Modifier.horizontalResizeCursor()` and `Modifier.verticalResizeCursor()` exist,** for the dividers of columns and split panes. They show the resize pointer on hover on the JVM and native macOS, and change nothing on Android, iOS or the web, where a browser's own resize cursor is not set.
 
 - **Since 0.0.10, `GlassSurface`, `Modifier.glassBackdrop`, `rememberGlassBackdrop`, `GlassDefaults` and `LocalBackdropBlur` exist.** Code written for 0.0.9 or earlier that drew a translucent overlay over scrolling content can use them instead.
 

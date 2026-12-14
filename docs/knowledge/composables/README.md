@@ -27,6 +27,7 @@ Each platform's clipboard:
 - `exposeTestTagsAsResourceIds`, Android only, turns test tags into resource ids for tools that drive the app from outside. Apply it once near the root, enabled only in builds that are not for release.
 - `addIf`, `addIfNotNull` and `addIfNull` add one link of a modifier chain on a condition.
 - `noRippleClickable` is a click without the ripple, for an element that shows its own response; it is still announced and focusable.
+- `horizontalResizeCursor` and `verticalResizeCursor` show the resize pointer while the mouse is over an element, for the divider between columns or rows. They work on the JVM and native macOS; on Android, iOS and the web they return the modifier unchanged. They set the pointer only: dragging the divider is the app's.
 - `alternatingBackground` stripes rows, and `iconSizeByTextStyle` sizes an icon to a line of text.
 
 ## Colours, sizes and windows
@@ -43,8 +44,6 @@ Each platform's clipboard:
 `TextShimmer` is Material's `Text` with a soft band of colour sweeping across its letters, the way an agent's "Thinking…" line shows that work is under way. With nothing set it is the muted look: the text at half its usual colour, and the band bringing it back to full colour as it crosses. `colors` gives the band its colour, the app's highlight colour for a colour shimmer; with several, each pass takes the next and the colours rotate. `color` is the text outside the band, and must be dimmer than the band's colours for the band to show. It is an indeterminate progress indicator that is its own label, and says so: while active, its semantics are an indeterminate progress bar's, so a screen reader reads the text and that it is in progress.
 
 `Modifier.shimmer` is the same band on anything drawn: an icon, a placeholder, a whole row. The band recolours only the pixels the content drew, so it follows the letters or the icon's shape, never the box around them. A band never changes how opaque a pixel is, so content dimmed with its own alpha would stay faint inside the band; `base` is the way to dim it instead, recolouring everything the band does not reach, which is how `TextShimmer` gets its muted look. It is half the content's width by default (`band`), crosses in `sweepMillis` and then leaves the content plain for `pauseMillis`. `ShimmerMotion.Sweep` enters at the start edge and leaves at the end edge, right to left in a right-to-left layout; `ShimmerMotion.Bounce` goes and returns, slowing into each edge like a scanner. Only drawing changes as the band moves, so nothing recomposes or measures. Compose Multiplatform has no reduced-motion setting on every target, so an app that honours one passes `active = false` there, which also ends the shimmer when the work is done.
-
-A new page about this module alone goes here, numbered like every other document in the knowledge base. Knowledge that spans several modules goes in the shared sections instead.
 
 ## Frosted glass
 
@@ -78,3 +77,16 @@ Box(contentAlignment = Alignment.Center) {
 ```
 
 It knows nothing of where the level comes from, or of its scale: an app passes a number as often as it has one, a dozen times a second is plenty, and the indicator learns the quietest and loudest it has seen and moves between them, so a soft voice at a weak microphone shows as well as a loud one. A level under `gate` counts as silence, so a room's own noise does not move it. Whether the microphone is live should not rest on the indicator alone: the button around it says so in its own state and to a screen reader, and with `animated = false` the pattern is drawn once, at rest.
+
+## A Mac title bar the content is drawn under
+
+`NSWindow.drawUnderTitleBar(titleBarHeight)`, in the native macOS target only, makes a window's title bar transparent, hides its title, keeps the window buttons, and lays the content under the bar, so the bar takes the app's own background. Content drawn there takes the clicks, and the system's title-bar double-click is lost with them, so the call also gives that back. The [README](../../../composables/README.md) shows the call.
+
+- **What a double-click does** is the person's choice in Desktop & Dock, read each time: Fill or Zoom fills the usable part of the screen the window is on, and a second one puts it back where it was; Minimize puts it in the Dock; Do Nothing does nothing. A window moved or resized since it filled the screen fills it again. In full screen there is no bar, and a double-click there is the content's alone.
+- **Where it counts:** the top `titleBarHeight` points of the window, right of the first 80, where the window buttons are. Every click still reaches the content as well.
+- **The returned `TitleBar`** holds the watch for the double-click, so keep it while the window is open, with `remember`, and `close()` it afterwards. Calling `drawUnderTitleBar` again for the same window adds a second watch. `TitleBar.zoom()` fills the screen or puts the window back from a control of the app's own.
+- **For any other window,** the choices are plain functions in common code: `titleBarAction` reads macOS's setting into a `TitleBarAction`, and `zoomed` works out the next `WindowFrame`.
+
+A JVM window on a Mac has not been checked for the same fault, and nothing here covers it.
+
+A new page about this module alone goes here, numbered like every other document in the knowledge base. Knowledge that spans several modules goes in the shared sections instead.

@@ -104,7 +104,7 @@ It is harmless to call when the provider did run.
 
 ## What moved, and what it used to be called
 
-**The Maven group changed after 0.0.9.** `com.oddlyclever:platform` is now `com.oddlyclever.platform:platform`; the old coordinate has no newer versions. The artifact name, the package and the imports are the same.
+**The Maven group changed in 0.0.10.** `com.oddlyclever:platform` is now `com.oddlyclever.platform:platform`; the old coordinate has no newer versions. The artifact name, the package and the imports are the same.
 
 `platform` was first released in 0.0.3, and its API has not changed since.
 

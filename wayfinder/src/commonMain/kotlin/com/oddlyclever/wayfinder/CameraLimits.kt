@@ -13,11 +13,11 @@ import kotlin.math.abs
 /**
  * How far a [WayfinderMap]'s camera may go: a range of [zoom], and a box its [center] stays in, when there is one.
  *
- * map-view holds every camera to its own [ZOOM_LIMITS] and to nothing else, and its gestures move the camera
- * directly. So wayfinder holds a map to these by bringing the camera back inside them whenever it moves out, which can
- * show it past an edge for a frame before it is brought back. Holding the camera inside them in the first place has to
- * happen where map-view moves it, and is asked of map-view in coderwise/libs-mobile#5; until it lands, this is how
- * they are kept.
+ * map-view's gestures move the camera directly, and it has no box to hold a camera's centre in. So wayfinder holds a
+ * map to these by bringing the camera back inside them whenever it moves out, which can show it past an edge for a
+ * frame before it is brought back. Holding the camera inside them in the first place has to happen where map-view moves
+ * it, and is asked of map-view in coderwise/libs-mobile#5. Since 0.5.0 map-view can hold the zoom itself, with
+ * `MapCameraState.zoomRange`, which this does not use yet.
  *
  * The box limits where the middle of the map can go, as MapLibre's does, not what the map shows: zoomed out, the
  * edges of the screen can show ground outside it.

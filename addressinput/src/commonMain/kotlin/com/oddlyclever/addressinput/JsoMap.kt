@@ -102,6 +102,10 @@ class JsoMap private constructor(
         map[key] = JsonObject(value.map.toMap())
     }
 
+    /** A copy of this with [value] at [key], for a map that other threads may be reading, which [putObj] would change. */
+    internal fun withObj(key: String, value: JsoMap): JsoMap =
+        JsoMap(map.toMutableMap().also { it[key] = JsonObject(value.map.toMap()) })
+
     fun length(): Int {
         return map.size
     }

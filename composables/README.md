@@ -1,6 +1,6 @@
 # composables
 
-The Compose Multiplatform parts every app ends up writing for itself: text that copies itself when tapped, modifier and test-tag helpers, colour and size conversions, window-size checks, text effects, and raw text files read with the app's own resources.
+The Compose Multiplatform parts every app ends up writing for itself: text that copies itself when tapped, modifier and test-tag helpers, colour and size conversions, window-size checks, text effects, frosted glass, a live-microphone indicator, resize cursors, and raw text files read with the app's own resources.
 
 **Targets:** JVM · Android · iOS (arm64, simulator) · JS · wasmJs · macOS (arm64), where Compose's support is still experimental. Not Linux or Windows, which Compose UI does not build for. `exposeTestTagsAsResourceIds` is Android only.
 
@@ -52,6 +52,9 @@ Box {
         MessageBox()
     }
 }
+
+// The divider between two columns: the left-right resize pointer while the mouse is over it, on the JVM and native macOS.
+Box(Modifier.width(6.dp).fillMaxHeight().horizontalResizeCursor())
 
 // A raw text file of the app's, read with the app's own generated Res.
 val terms = rawStringResource("files/legal/terms.md", Res::readBytes)

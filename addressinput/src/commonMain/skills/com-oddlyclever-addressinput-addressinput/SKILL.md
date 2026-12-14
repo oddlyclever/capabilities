@@ -74,6 +74,8 @@ provinces.nameFor("ON")                                        // "Ontario"
 
 **A failed request is not tried again by that `CacheData`.** An app that started offline has an empty `subRegions` and no postal-code rules until it makes a new one. Meanwhile the bundled data still says which fields a country uses and requires. No exception is thrown.
 
+**One `ClientData` serves every thread; one `AddressProblems` serves one address.** `CacheData`, `ClientData`, `FieldVerifier` and `StandardAddressVerifier` may be shared by a whole server, and a region wanted by many requests at once is fetched once. The `AddressHttpClient` and any `ClientCacheManager` given to them are called from several threads at once, so they have to allow it.
+
 **The data comes from Google's public service**, `https://chromium-i18n.appspot.com/ssl-address`, and it is asked for the country, the province and any listed place an address is in. A `ClientCacheManager` passed to `CacheData` names another server in `getAddressServerUrl()`, and is where fetched data is kept between runs. The default keeps none.
 
 **A street is one field to the verifier and two to a form.** Its problem is under `STREET_ADDRESS`, while `getAddressFieldOrder` lists `ADDRESS_LINE_1` and `ADDRESS_LINE_2`.

@@ -73,7 +73,7 @@ Coordinates come back as `H3LatLng(lat, lng)` in degrees, rounded to eight decim
 
 ## What moved, and what it used to be called
 
-**The Maven group changed after 0.0.9.** `com.oddlyclever:h3spatial` is now `com.oddlyclever.h3spatial:h3spatial`; the old coordinate has no newer versions. The artifact name, the package and the imports are the same.
+**The Maven group changed in 0.0.10.** `com.oddlyclever:h3spatial` is now `com.oddlyclever.h3spatial:h3spatial`; the old coordinate has no newer versions. The artifact name, the package and the imports are the same.
 
 `h3spatial` was first released in 0.0.3, and its API has not changed since.
 

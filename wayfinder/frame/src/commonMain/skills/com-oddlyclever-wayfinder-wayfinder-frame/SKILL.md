@@ -82,7 +82,7 @@ The layers come from the module that decodes the tiles: `vectorFrameLayer` in `c
 
 **Drawing and encoding run on the calling thread.** `renderMap` and `prepareMap` fetch every tile at once, and the vector and raster layers decode on `Dispatchers.Default`, but the drawing runs on the caller's dispatcher. `toImageBitmap`, `encodeToPng` and `encodeToWebp` are blocking CPU work. On Android, call them from `Dispatchers.Default` rather than the main thread for anything bigger than a thumbnail.
 
-**No names unless a layer gets a `TextMeasurer`.** `vectorFrameLayer` without `names` draws roads and land with no labels, silently. In a composable use `rememberTextMeasurer()`; on the JVM outside one, `TextMeasurer(createFontFamilyResolver(), density, LayoutDirection.Ltr)`.
+**No names unless a layer gets a `TextMeasurer`.** `vectorFrameLayer` without `names` draws roads and land with no labels, silently. In a composable use `rememberTextMeasurer()`; on the JVM outside one, `TextMeasurer(createFontFamilyResolver(), density, LayoutDirection.Ltr)`. Where no Compose window has opened, call Compose's `registerSkikoComposeImplementation()` (`androidx.compose.ui.platform`, opt-in `InternalComposeUiApi`) before making it: since Compose 1.13 only a window installs Compose's text, and without it `createFontFamilyResolver()` throws "No Compose UI text implementation is registered". `renderMap` and `prepareMap` install it themselves, but only once they are called.
 
 **WebP here is lossy only.** `encodeToWebp(quality = MAP_WEBP_QUALITY, metadata = null)` takes `quality` 0 to 100, 90 by default, and throws `IllegalArgumentException` outside it or for an image more than 16,383 pixels a side; an encoder failure is `WebpException`, never an empty array. WebP is encoded by libwebp built into `com.oddlyclever.media:media-webp` on Android and iOS and by Skia on the JVM and the web. `encodeToPng()` uses `Bitmap.compress` on Android and Skia elsewhere, carries no metadata, and throws `IllegalStateException` when the platform refuses the image. There is no JPEG.
 
@@ -92,9 +92,11 @@ The layers come from the module that decodes the tiles: `vectorFrameLayer` in `c
 
 ## What moved, and what it used to be called
 
-**The Maven group changed after 0.0.9.** `com.oddlyclever:wayfinder-frame` is now `com.oddlyclever.wayfinder:wayfinder-frame`; the old coordinate has no newer versions. The artifact name, the package and the imports are the same.
+**The Maven group changed in 0.0.10.** `com.oddlyclever:wayfinder-frame` is now `com.oddlyclever.wayfinder:wayfinder-frame`; the old coordinate has no newer versions. The artifact name, the package and the imports are the same.
 
 `wayfinder-frame` was first released in 0.0.3 and its API has not changed since, so no published version had another shape.
+
+- **Since 0.0.10, it is built on Compose 1.13,** where only a window installs Compose's Skia graphics. `renderMap` and `prepareMap` install them before they draw, so a frame still needs no window; code of the app's own that makes an `ImageBitmap` or a `TextMeasurer` before any window opens has to do it itself.
 
 - **A frame is not a capture of the live map.** There is no snapshot or `captureToImage` of a `WayfinderMap` and no frame built from a `WayfinderMapState`: a frame is rendered on its own from a `CameraPosition`, which `fit` returns and a live map can also move to.
 - **Live-map layers do not fit.** `vectorBasemap(…)` and `rasterBasemap(…)` return `MapLayer`, for `WayfinderMap`; a frame takes `MapFrameLayer`, from `vectorFrameLayer` or `rasterFrameLayer`, which take a tile-loading function rather than a `TileSource` and `TileClient`.

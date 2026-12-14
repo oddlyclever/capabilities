@@ -73,7 +73,7 @@ For code that builds its own map-view layer, `decodeRasterTile(bytes)` is the de
 
 ## What moved, and what it used to be called
 
-**The Maven group changed after 0.0.9.** `com.oddlyclever:wayfinder-raster` is now `com.oddlyclever.wayfinder:wayfinder-raster`; the old coordinate has no newer versions. The artifact name, the package and the imports are the same.
+**The Maven group changed in 0.0.10.** `com.oddlyclever:wayfinder-raster` is now `com.oddlyclever.wayfinder:wayfinder-raster`; the old coordinate has no newer versions. The artifact name, the package and the imports are the same.
 
 `wayfinder-raster` was first released in 0.0.3, so no earlier versions exist, and its API has not changed since.
 

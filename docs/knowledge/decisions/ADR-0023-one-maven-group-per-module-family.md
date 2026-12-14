@@ -1,6 +1,6 @@
 # One Maven group per module family
 
-ADR-0001 · 2026-11-30 · Status: accepted
+ADR-0023 · 2026-11-30 · Status: accepted
 Keywords: maven groupId, coordinates, why is the family name repeated, media:media-webp, wayfinder:wayfinder-raster, move a module to another repository, split a module into its own repo, gradle project dropped from classpath, same project name in two folders, nested gradle project name collision, shared group com.oddlyclever, artifactId without prefix, dependency skill name, com-oddlyclever-media-media-webp
 
 ## Context

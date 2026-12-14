@@ -7,7 +7,7 @@ Notes for working on the module itself: what it is pinned to, what it copies, an
 
 ## map-view
 
-`mapView` in `gradle/libs.versions.toml` is the one version of map-view, currently 0.4.0. map-view's artifacts are released in lockstep, so the one version covers every artifact of it the wayfinder modules use. wayfinder follows every map-view release.
+`mapView` in `gradle/libs.versions.toml` is the one version of map-view, 0.5.0 in wayfinder 0.0.10. map-view's artifacts are released in lockstep, so the one version covers every artifact of it the wayfinder modules use. wayfinder follows every map-view release.
 
 map-view is 0.x, and wayfinder exposes `map-view` and `map-view-tiles` as `api`, so their types are part of wayfinder's public API. A map-view release that changes them changes wayfinder's API, and the changelog entry for that release has to say so.
 
@@ -23,7 +23,7 @@ It must agree with map-view's to the last digit. `CameraTest` pins that with a r
 
 ## The camera-limits workaround
 
-`CameraLimits` holds the camera by moving it back after it leaves, because map-view holds a camera to its own `ZOOM_LIMITS` and nothing else, and its gestures move the camera directly. Holding it inside in the first place has to happen where map-view moves it, and is asked of map-view in [coderwise/libs-mobile#5](https://github.com/coderwise/libs-mobile/issues/5). When that lands, `HoldCamera` can go. See [Camera Limits Corrected After the Move](ADR-0015-camera-limits-corrected-after-the-move.md).
+`CameraLimits` holds the camera by moving it back after it leaves, because map-view's gestures move the camera directly and it has no box to hold the centre in. Since 0.5.0 it can hold the zoom itself, with `MapCameraState.zoomRange`, which wayfinder does not use yet. Holding it inside in the first place has to happen where map-view moves it, and is asked of map-view in [coderwise/libs-mobile#5](https://github.com/coderwise/libs-mobile/issues/5). When that lands, `HoldCamera` can go. See [Camera Limits Corrected After the Move](ADR-0015-camera-limits-corrected-after-the-move.md).
 
 ## The build
 

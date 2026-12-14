@@ -19,7 +19,7 @@ A key that fails to load is remembered as unavailable and not fetched again by t
 
 The service is Google's public one, `https://chromium-i18n.appspot.com/ssl-address`, unless your `ClientCacheManager` names another, and it is told which country, province and listed place an address is in. That interface is also where fetched data is kept between runs: the default keeps none.
 
-Keep one `CacheData` for the whole app. What it fetches stays in it, and one made for each screen fetches the same data again.
+Keep one `CacheData` for the whole app. What it fetches stays in it, and one made for each screen fetches the same data again. It may be used from many threads at once, as a server does: a region that several requests want at the same time is fetched once. Your `AddressHttpClient` and `ClientCacheManager` are called from several threads at once too, so they have to allow it.
 
 ## Verify
 
