@@ -20,8 +20,20 @@
  */
 package com.oddlyclever.addressinput
 
+/**
+ * Where [CacheData] keeps fetched region data between runs, and which server it asks. [SimpleClientCacheManager], the
+ * default, keeps none and asks Google's public service.
+ *
+ * [get] and [put] are called from background threads, for different keys at the same time, so an implementation has to
+ * allow that.
+ */
 interface ClientCacheManager {
+    /** The data kept for [key], as [put] was given it, or an empty string when there is none. */
     fun get(key: String): String
+
+    /** Keeps [data], a JSON object, for [key]. */
     fun put(key: String, data: String)
+
+    /** The address data service to ask, without a trailing slash. */
     fun getAddressServerUrl(): String
 }
