@@ -33,7 +33,7 @@ Why these live in the root is in [Shared Interfaces in the Root Module](Wayfinde
 
 ## What comes with the root
 
-wayfinder is built on [map-view](https://github.com/coderwise/libs-mobile), a tiled map for Compose Multiplatform, and exposes two of its artifacts as `api`: `map-view` and `map-view-tiles`. Their types are part of wayfinder's own API, so `LatLon`, `MapCameraState`, `MapState`, `TileKey` and `MapOverlayScope`, in `com.coderwise.libs.mapview`, are available without declaring them. map-view exposes Compose in turn, which is where wayfinder's Compose comes from.
+wayfinder is built on [map-view](https://github.com/coderwise/mapview-mobile), a tiled map for Compose Multiplatform, and exposes two of its artifacts as `api`: `map-view` and `map-view-tiles`. Their types are part of wayfinder's own API, so `LatLon`, `MapCameraState`, `MapState`, `TileKey` and `MapOverlayScope`, in `com.coderwise.libs.mapview`, are available without declaring them. map-view exposes Compose in turn, which is where wayfinder's Compose comes from.
 
 The map's ornaments, the compass, scale bar, zoom buttons and credits, are wayfinder's own. They began as map-view's `map-view-controls`, which wayfinder no longer depends on, and are internal to wayfinder apart from `ScaleUnits`, in `com.oddlyclever.wayfinder`.
 

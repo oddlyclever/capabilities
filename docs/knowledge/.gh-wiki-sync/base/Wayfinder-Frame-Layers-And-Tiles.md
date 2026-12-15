@@ -29,7 +29,7 @@ How the vector and raster layers fetch and decode tiles is documented with those
 Laying text out needs a `TextMeasurer`, and on Android that takes a context, so the app supplies it:
 
 - In a composable, `rememberTextMeasurer()`.
-- Outside one, build it from a font family resolver: `TextMeasurer(createFontFamilyResolver(), density, LayoutDirection.Ltr)`, where the platform has a resolver that needs no context, as the JVM does.
+- Outside one, build it from a font family resolver: `TextMeasurer(createFontFamilyResolver(), density, LayoutDirection.Ltr)`, where the platform has a resolver that needs no context, as the JVM does. In a process where no Compose window has opened, call Compose's `registerSkikoComposeImplementation()` first; [Platform Notes](Wayfinder-Frame-Platform-Notes) says why.
 
 Names cost a second decode of each tile, and they are laid out again every time the frame is drawn, so a `MapFramePainter` drawn many times lays them out each time.
 
