@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Ver
 
 ## [Unreleased]
 
+### Removed
+
+- **`kewah`** is now a part of [kgit](https://github.com/oddlyclever/kgit), the only library that used it. **Source-incompatible:** the dependency `com.oddlyclever.kewah:kewah` becomes `com.oddlyclever.kgit:kgit-ewah`, imports from `com.oddlyclever.kewah` become `com.oddlyclever.kgit.ewah`, and `KewahException` becomes `EwahException`. Nothing else in it changed.
+
 ## [0.0.10] - 2026-12-13
 
 ### Added

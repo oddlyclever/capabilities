@@ -59,8 +59,6 @@ include(":platform")
 // Uber H3 hexagonal grid indexing behind one String-cell API, on every standard target.
 include(":h3spatial")
 include(":jsonlogic")
-// EWAH compressed bitmaps, with the bytes JavaEWAH and git write. Standard library only.
-include(":kewah")
 
 // Each country's address fields, postal-code rules, verification and formatting, from Google's libaddressinput. The base
 // has no UI, so a server can use it; the Material 3 form is its part.
