@@ -9,7 +9,7 @@ A Kotlin Multiplatform port of Google's [libaddressinput](https://github.com/goo
 ## Install
 
 ```kotlin
-implementation("com.oddlyclever.addressinput:addressinput:0.0.10")
+implementation("com.oddlyclever.addressinput:addressinput:0.0.11")
 ```
 
 The package is `com.oddlyclever.addressinput`. There is no platform setup: everything is constructed directly, and Koin is not needed.

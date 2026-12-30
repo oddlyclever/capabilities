@@ -13,7 +13,7 @@ description: >-
   verifying the response belong to the verifier, not this library.
 license: Apache-2.0
 metadata:
-  version: "0.0.10"
+  version: "0.0.11"
   repository: https://github.com/oddlyclever/capabilities
 ---
 
@@ -66,7 +66,7 @@ when (val result = wallet.request(requestJson)) {
 
 ## What moved, and what it used to be called
 
-**After 0.0.10, a request that is empty or not a JSON object is `Failed` on Android.** In 0.0.10, the first release, `CredentialManagerWallet` threw `IllegalArgumentException` for it. Nothing has been renamed or moved.
+**Since 0.0.11, a request that is empty or not a JSON object is `Failed` on Android.** In 0.0.10, the first release, `CredentialManagerWallet` threw `IllegalArgumentException` for it. Nothing has been renamed or moved.
 
 The call is `Wallet.request(requestJson)`, and the platforms' own types, such as `GetDigitalCredentialOption` and the browser's `DigitalCredential`, do not appear in its API. There is no `expect` class or factory that picks the wallet for the platform.
 

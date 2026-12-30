@@ -6,9 +6,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Ver
 
 ## [Unreleased]
 
+## [0.0.11] - 2026-12-30
+
 ### Fixed
 
 - **`wallet`**: `CredentialManagerWallet` answers `Failed` for a request that is empty or not a JSON object. It threw Credential Manager's `IllegalArgumentException`, though every outcome is meant to be a `WalletResult`.
+
+- **`wayfinder`, `wayfinder-cache`**: the documented example of a cached `TileClient` returns null for a response that is not a success. The one before it kept whatever body came back, so an error page could be stored as a tile and served from the cache from then on; code copied from it should add the same check. The modules themselves are unchanged.
+
+### Changed
+
+- **Agent skills:** every module's skill but `media-image`'s is corrected or reorganized, with changes that compile unchanged but behave differently listed first.
 
 ### Removed
 
@@ -150,7 +158,8 @@ The first release, as `com.oddlyclever:<module>:0.0.3`. It is tagged here but no
 - **Android:** API level 24 or later. An app that calls one of these modules' inline functions compiles with `jvmTarget` 21.
 - **Built with:** Kotlin 2.4.21, Compose Multiplatform 1.12.2 (Skiko 0.150.2) and map-view 0.3.0.
 
-[Unreleased]: https://github.com/oddlyclever/capabilities/compare/v0.0.10...develop
+[Unreleased]: https://github.com/oddlyclever/capabilities/compare/v0.0.11...develop
+[0.0.11]: https://github.com/oddlyclever/capabilities/releases/tag/v0.0.11
 [0.0.10]: https://github.com/oddlyclever/capabilities/releases/tag/v0.0.10
 [0.0.9]: https://github.com/oddlyclever/capabilities/releases/tag/v0.0.9
 [0.0.8]: https://github.com/oddlyclever/capabilities/releases/tag/v0.0.8

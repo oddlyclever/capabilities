@@ -7,7 +7,7 @@ A Material 3 address form for Compose Multiplatform over [`addressinput`](../REA
 ## Install
 
 ```kotlin
-implementation("com.oddlyclever.addressinput:addressinput-compose:0.0.10")
+implementation("com.oddlyclever.addressinput:addressinput-compose:0.0.11")
 ```
 
 The package is `com.oddlyclever.addressinput.compose`. It brings `addressinput` with it. There is nothing to initialise, and Koin is not needed.

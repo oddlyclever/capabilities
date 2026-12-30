@@ -7,7 +7,7 @@ WebP encoding and native decoding for Kotlin Multiplatform: lossy or lossless en
 ## Install
 
 ```kotlin
-implementation("com.oddlyclever.media:media-webp:0.0.10")
+implementation("com.oddlyclever.media:media-webp:0.0.11")
 ```
 
 There is no dependency-injection container and nothing to initialise. Android, iOS and the native desktop targets encode with a libwebp built into this library. On the JVM and the web it uses Skia, which a Compose app already has; anything else adds Skia's native library itself, as [Platform Notes](../../docs/knowledge/media-webp/DOC-0018-platform-notes.md) describes.
