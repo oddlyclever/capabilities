@@ -43,7 +43,7 @@ val outline: List<H3LatLng> = h3.h3ToPolygon(cell)            // the boundary, n
 val geoJson: String = h3.cellsToGeoJson(nearby)               // a FeatureCollection, as text
 ```
 
-`H3SpatialService` holds no state and takes no configuration: construct it where it is needed, or bind it in your own container as a factory. No Koin module ships, and none is needed. Every function takes and returns cells as `String`, and the resolution, 0 (coarsest) to 15 (finest), is always an argument, never a default. The other calls are `getResolution`, `isPentagon`, `gridDistance`, `areNeighborCells`, `cellToChildren` and `cellToGeoJson` for one cell.
+`H3SpatialService` holds no state and takes no configuration: construct it where it is needed, or bind it in your own container as a factory. No Koin module ships, and none is needed. Every function takes and returns cells as `String`, and the resolution, 0 (coarsest) to 15 (finest), is always an argument, never a default. The service also measures the grid distance between two cells, says whether they are neighbours, lists a cell's children, and tells a cell's resolution and whether it is a pentagon.
 
 Coordinates come back as `H3LatLng(lat, lng)` in degrees, rounded to eight decimal places, so a centre or boundary computed on one target compares equal with `==` to the same one computed on another.
 

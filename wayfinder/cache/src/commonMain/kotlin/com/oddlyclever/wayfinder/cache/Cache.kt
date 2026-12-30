@@ -30,9 +30,14 @@ enum class CacheMode {
  * ```
  * val store = FileTileStore(FileSystem.SYSTEM, cacheDir / "tiles")
  * val client = TileClient { source, key ->
- *     cached(store, source.id, CacheMode.CacheFirst) { k -> http.get(source.url(k)).body<ByteArray>() }(key)
+ *     cached(store, source.id, CacheMode.CacheFirst) { k ->
+ *         http.get(source.url(k)).takeIf { it.status.isSuccess() }?.body<ByteArray>()
+ *     }(key)
  * }
  * ```
+ *
+ * Whatever bytes [fetch] returns are held, so it returns null for a response that is not a success: an error page
+ * returned as a tile would be answered from the store from then on.
  *
  * What is cached is the bytes, before they are decoded, so one cache serves every way a tile might
  * be turned into something to draw — and a style change redraws without fetching again.

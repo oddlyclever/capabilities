@@ -73,11 +73,13 @@ For code that builds its own map-view layer, `decodeRasterTile(bytes)` is the de
 
 ## What moved, and what it used to be called
 
+This change compiles unchanged and behaves differently:
+
+- **Since 0.0.7, `rasterBasemap` layers from equal arguments are equal.** Before it, each call was a new layer, and one made in a composable lost its tiles at every recomposition.
+
 **The Maven group changed in 0.0.10.** `com.oddlyclever:wayfinder-raster` is now `com.oddlyclever.wayfinder:wayfinder-raster`; the old coordinate has no newer versions. The artifact name, the package and the imports are the same.
 
 `wayfinder-raster` was first released in 0.0.3, so no earlier versions exist, and its API has not changed since.
-
-- **Since 0.0.7, `rasterBasemap` layers from equal arguments are equal.** Before it, each call was a new layer, and one made in a composable lost its tiles at every recomposition.
 
 - **There is no tile provider class.** A raster layer is `rasterBasemap(source, client)` in a `WayfinderMap`'s `layers`, not a `TileOverlay` or `UrlTileProvider`: the URL is the `TileSource`'s template, and the fetching is the app's `TileClient`.
 

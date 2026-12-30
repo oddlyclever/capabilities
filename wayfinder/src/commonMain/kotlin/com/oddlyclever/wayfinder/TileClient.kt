@@ -12,7 +12,9 @@ import com.coderwise.libs.mapview.TileKey
  *
  * ```
  * val client = TileClient { source, key ->
- *     cached(store, source.id, CacheMode.CacheFirst) { k -> http.get(source.url(k)).body<ByteArray>() }(key)
+ *     cached(store, source.id, CacheMode.CacheFirst) { k ->
+ *         http.get(source.url(k)).takeIf { it.status.isSuccess() }?.body<ByteArray>()
+ *     }(key)
  * }
  * ```
  *

@@ -92,7 +92,7 @@ It is harmless to call when the provider did run.
 
 **`OsFamily` members are exact, and overlapping ones are not related.** `isVisibleIf` and `isVisibleUnless` test whether this member is among those listed, and nothing more: `OsFamily.IOS.isVisibleIf(OsFamily.APPLE)` is `false`, and `WEB` and `WASM` are as separate as `IOS` and `ANDROID`. List every member that applies. With no arguments, `isVisibleIf()` is `false` and `isVisibleUnless()` is `true`.
 
-**Members are upper case, and their names are not stable.** It is `OsFamily.IOS` and `OsFamily.ANDROID`; `OsFamily.Ios` does not compile. They are upper case against this repository's naming rule, kept only until the apps that use them move with a rename, so never store or send `name` or `ordinal`; compare members, and map to your own stored values.
+**Members are upper case, and their names are not stable.** It is `OsFamily.IOS` and `OsFamily.ANDROID`; `OsFamily.Ios` does not compile. They may be renamed in a later version, so never store or send `name` or `ordinal`; compare members, and map to your own stored values.
 
 **`AppContext.get()` throws when the initializer never ran.** The `IllegalStateException` begins "The application context was never captured." It happens when the app removes App Startup's provider and does not call `PlatformInitializer.install`, and wherever no app process starts the provider, such as a plain JVM unit test, where a test has to install a context itself or pass one. `AppContext.getOrNull()` returns `null` instead, for a caller that can do without one. `ActivityProvider.get()` throws the same error in the same situations.
 
@@ -112,4 +112,4 @@ The shapes an agent will guess instead: the context is a call, `AppContext.get()
 
 ## What it is not for
 
-Only what must exist exactly once in a process belongs here. It does not detect the operating system, read device or OS versions, track the process lifecycle or foreground state, or provide a context or activity on any target but Android. It is not a dependency-injection container.
+It holds only what must exist exactly once in a process. It does not detect the operating system, read device or OS versions, track the process lifecycle or foreground state, or provide a context or activity on any target but Android. It is not a dependency-injection container.

@@ -94,4 +94,4 @@ An `operator` receives its arguments already evaluated. A `lazyOperator` receive
 
 ## What it is not for
 
-It evaluates rules; it doesn't parse JSON, author or validate rule documents, or store them. Operators specific to one domain or one app, such as distances, hashing or an app's business terms, don't belong in this module. Register them in the app with `operator` or `lazyOperator`. When a client and a server must agree on a rule's result, both need the same set of custom operators registered.
+It evaluates rules; it doesn't parse JSON, author or validate rule documents, or store them. It has no operators specific to one domain or one app, such as distances, hashing or an app's business terms: register those in the app with `operator` or `lazyOperator`. When a client and a server must agree on a rule's result, both need the same set of custom operators registered.

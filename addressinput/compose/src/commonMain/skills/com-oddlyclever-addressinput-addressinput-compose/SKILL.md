@@ -17,7 +17,7 @@ metadata:
 
 # addressinput-compose
 
-`com.oddlyclever.addressinput:addressinput-compose`, package `com.oddlyclever.addressinput.compose`. JVM, Android, iOS, JS, wasmJs and macOS arm64.
+`com.oddlyclever.addressinput:addressinput-compose`, package `com.oddlyclever.addressinput.compose`. Called from Kotlin only: there is no Swift or JavaScript surface. JVM, Android, iOS, JS, wasmJs and macOS arm64.
 
 ## What it solves
 
@@ -29,13 +29,15 @@ The caller holds the address, and the form hands back a new one at every change:
 
 ```kotlin
 var address by remember { mutableStateOf(AddressData.builder().setCountry("CA").build()) }
+val verifier = remember(clientData) { StandardAddressVerifier(FieldVerifier(clientData)) }
+val formOptions = remember { FormOptions().setHidden(AddressField.ORGANIZATION).createSnapshot() }
 
 AddressInputForm(
     address = address,
     onAddressChanged = { address = it },
     clientData = clientData,
-    verifier = StandardAddressVerifier(FieldVerifier(clientData)),
-    formOptions = FormOptions().setHidden(AddressField.ORGANIZATION).createSnapshot(),
+    verifier = verifier,
+    formOptions = formOptions,
 )
 ```
 
