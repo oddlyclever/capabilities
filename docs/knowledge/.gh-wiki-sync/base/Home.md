@@ -10,7 +10,6 @@ Each module has a section of its own: its full documentation, and the decisions 
 - [addressinput-compose](Addressinput-Compose)
 - [h3spatial](H3spatial)
 - [jsonlogic](Jsonlogic)
-- [kewah](Kewah)
 - [media-image](Media-Image)
 - [media-webp](Media-Webp)
 - [platform](Platform)

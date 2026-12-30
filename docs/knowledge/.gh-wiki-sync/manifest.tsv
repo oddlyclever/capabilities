@@ -21,10 +21,6 @@ jsonlogic/DOC-0010-standard-operators.md	Jsonlogic-Standard-Operators
 jsonlogic/DOC-0011-custom-operators.md	Jsonlogic-Custom-Operators
 jsonlogic/DOC-0012-conformance-and-tests.md	Jsonlogic-Conformance-And-Tests
 jsonlogic/README.md	Jsonlogic
-kewah/DOC-0045-building-and-combining-bitmaps.md	Kewah-Building-And-Combining-Bitmaps
-kewah/DOC-0046-the-serialised-format.md	Kewah-The-Serialised-Format
-kewah/DOC-0047-porting-from-javaewah.md	Kewah-Porting-From-Javaewah
-kewah/README.md	Kewah
 media-image/ADR-0007-no-metadata-unless-asked.md	Media-Image-No-Metadata-Unless-Asked
 media-image/ADR-0008-the-format-asked-for-or-a-typed-failure.md	Media-Image-The-Format-Asked-For-Or-A-Typed-Failure
 media-image/ADR-0009-webp-through-media-webp-on-every-target.md	Media-Image-Webp-Through-Media-Webp-On-Every-Target
