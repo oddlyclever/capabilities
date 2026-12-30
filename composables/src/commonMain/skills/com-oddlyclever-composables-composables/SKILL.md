@@ -18,7 +18,7 @@ description: >-
   with the app's own resources.
 license: Apache-2.0
 metadata:
-  version: "0.0.10"
+  version: "0.0.11"
   repository: https://github.com/oddlyclever/capabilities
 ---
 
@@ -132,14 +132,13 @@ DisposableEffect(titleBar) { onDispose { titleBar.close() } }
 
 A double-click in that strip does what the person chose in Desktop & Dock: fills the screen the window is on and then puts it back, minimizes, or does nothing. `titleBar.zoom()` does the first of these from the app's own control. Leave the top `titleBarHeight` points of the content clear, except in full screen, where there is no bar. `TitleBarAction`, `titleBarAction`, `WindowFrame` and `zoomed` are the same choices in common code, for a window this call does not cover.
 
-## Mistakes that compile
+## Invariants and traps
 
 - **Leaving `strings` at its default where the label matters.** The defaults say only "Copy" and "Copied", in English. A screen reader user hears nothing else, so pass `CopyStrings` that say what is copied, in the app's language.
 - **Calling `copy` outside a click.** Some browsers copy only in answer to a user gesture; from a `LaunchedEffect` or a timer the state will be `Refused`.
-- **Importing `com.oddlyclever.sundries`.** That was the package until 0.0.10, as `sundries-compose`; the module's code is now in `com.oddlyclever.composables` and `com.oddlyclever.composables.text`.
 - **Expecting `addIfNull` to hand over the value.** It runs only when the value is null, so its lambda takes nothing; `addIfNotNull` is the one that passes the value in.
 - **Keeping `rememberIsMultiPane()` in a variable across recompositions.** It follows the window as it is resized or turned.
-- **`String.toColor` with a colour name.** It reads `#RRGGBB` and `#AARRGGBB` only, and answers `Color.Unspecified` for anything else, "red" included.
+- **`String.toColor` with a colour name.** It reads `#RRGGBB` and `#AARRGGBB` only, with or without the `#`, and answers `Color.Unspecified` for anything else, "red" included.
 - **A `TextShimmer` whose band does not show.** The band recolours the letters to `colors`, so a `color` as bright as the band hides it. Keep `color` dimmer, as the default half-colour does, or pass a band colour that stands out from the text.
 - **Dimming content with alpha under `Modifier.shimmer`.** The band keeps each pixel's opacity, so a half-transparent text stays half-transparent where the band crosses it. Draw the content opaque and pass the dim colour as `base`.
 - **Leaving a shimmer running after the work is done.** It runs while it is on screen; pass `active = false`, or show plain text, once the work it stands for has finished.
@@ -153,7 +152,7 @@ A double-click in that strip does what the person chose in Desktop & Dock: fills
 - **Calling `drawUnderTitleBar` outside `remember`.** Each call adds another watch for the double-click, so a window that recomposes ends up zooming several times for one double-click. Call it once for each window, and `close()` the `TitleBar` when done.
 - **Looking for `drawUnderTitleBar` in common or JVM code.** It is an extension on AppKit's `NSWindow` and exists in the native macOS target only; a desktop JVM window has no equivalent here.
 
-## What changed between versions
+## What moved, and what it used to be called
 
 The module was first released in 0.0.7 as `sundries-compose`, and its API has only grown since.
 
@@ -168,3 +167,7 @@ The module was first released in 0.0.7 as `sundries-compose`, and its API has on
 - **Since 0.0.10, `GlassSurface`, `Modifier.glassBackdrop`, `rememberGlassBackdrop`, `GlassDefaults` and `LocalBackdropBlur` exist.** Code written for 0.0.9 or earlier that drew a translucent overlay over scrolling content can use them instead.
 
 - **Since 0.0.10, `TextShimmer`, `Modifier.shimmer` and `ShimmerMotion` exist.** Code written for 0.0.9 or earlier that drew its own animated gradient over a "loading" label can use them instead.
+
+## What it is not for
+
+It puts plain text on the clipboard; it does not read the clipboard, or copy images, files or styled text. `VoiceIndicator` draws a loudness the app gives it, and does not record or measure sound. No animation here follows the system's reduced-motion setting by itself: the app reads it and passes `active` or `animated` as false. It is a set of separate pieces over Material 3, not a design system or a theme.

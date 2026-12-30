@@ -7,7 +7,7 @@ Notes for working on the module itself: what it is pinned to, what it copies, an
 
 ## map-view
 
-`mapView` in `gradle/libs.versions.toml` is the one version of map-view, currently 0.3.0. map-view's artifacts are released in lockstep, so the one version covers every artifact of it the wayfinder modules use. wayfinder follows every map-view release.
+`mapView` in `gradle/libs.versions.toml` is the one version of map-view, 0.5.0 in wayfinder 0.0.10. map-view's artifacts are released in lockstep, so the one version covers every artifact of it the wayfinder modules use. wayfinder follows every map-view release.
 
 map-view is 0.x, and wayfinder exposes `map-view` and `map-view-tiles` as `api`, so their types are part of wayfinder's public API. A map-view release that changes them changes wayfinder's API, and the changelog entry for that release has to say so.
 
@@ -23,10 +23,11 @@ It must agree with map-view's to the last digit. `CameraTest` pins that with a r
 
 ## The camera-limits workaround
 
-`CameraLimits` holds the camera by moving it back after it leaves, because map-view holds a camera to its own `ZOOM_LIMITS` and nothing else, and its gestures move the camera directly. Holding it inside in the first place has to happen where map-view moves it, and is asked of map-view in [coderwise/libs-mobile#5](https://github.com/coderwise/libs-mobile/issues/5). When that lands, `HoldCamera` can go. See [Camera Limits Corrected After the Move](Wayfinder-Camera-Limits-Corrected-After-The-Move).
+`CameraLimits` holds the camera by moving it back after it leaves, because map-view's gestures move the camera directly and it has no box to hold the centre in. Since 0.5.0 it can hold the zoom itself, with `MapCameraState.zoomRange`, which wayfinder does not use yet. Holding it inside in the first place has to happen where map-view moves it, and is asked of map-view in [coderwise/libs-mobile#5](https://github.com/coderwise/libs-mobile/issues/5). When that lands, `HoldCamera` can go. See [Camera Limits Corrected After the Move](Wayfinder-Camera-Limits-Corrected-After-The-Move).
 
 ## The build
 
+- **Compose's Skia graphics are installed by hand where there is no window.** Since Compose 1.13 only a window installs Compose's graphics and text on the targets that draw with Skia, so `ImageBitmap(…)`, `Path()` and `TextMeasurer` outside one fail with "No Compose UI graphics implementation is registered". `wayfinder-frame` installs them before it draws, and `wayfinder-headless` before it measures names, with Compose's `registerSkikoComposeImplementation`, which is marked internal but is the only way to do it; installing twice is harmless. The tests' `awaitSkia` helpers install them too, and a JVM test that draws without `awaitSkia` installs them in its initialiser.
 - **`binaries.executable()` on both web targets.** Since Compose 1.12, a browser test that has Skiko on its classpath must be bundled by webpack to load it, and the build refuses to run without one (JetBrains' CMP-4906). Nothing published changes: the klibs and Gradle metadata are the same with and without it.
 - **Skia in the JS tests loads late.** On JS, Skia's WebAssembly module loads in the background after the page starts, so a test that decodes or draws before then fails on a missing function. The track tests call `awaitSkia()` first; on every other target it returns at once.
 - **The KLIB unique-name workaround.** The `metadata { }` block gives the common metadata compilation a module name made of the group, the project name and the root project's name, to avoid KLIB `uniqueName` clashes between modules of the same repository (Kotlin's KT-66568).
@@ -40,4 +41,4 @@ Common behaviour is pinned in `commonTest`, which runs on every target: camera f
 
 ## The agent skill
 
-The module's agent skill is at `src/commonMain/skills/com-oddlyclever-wayfinder/SKILL.md`. The build copies it into every sources jar, at `commonMain/skills/com-oddlyclever-wayfinder/`, where a consumer's tooling reads it.
+The module's agent skill is at `src/commonMain/skills/com-oddlyclever-wayfinder-wayfinder/SKILL.md`. The build copies it into every sources jar, at `commonMain/skills/com-oddlyclever-wayfinder-wayfinder/`, where a consumer's tooling reads it.

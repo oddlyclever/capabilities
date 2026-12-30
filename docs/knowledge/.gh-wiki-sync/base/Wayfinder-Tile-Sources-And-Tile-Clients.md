@@ -47,7 +47,9 @@ A template missing a placeholder is refused because it would fetch the same tile
 A `TileClient` is one call, `suspend fun fetch(source: TileSource, key: TileKey): ByteArray?`. The app builds the URL with `source.url(key)`, adds its keys and headers, sends the request with its own HTTP client, and returns the body:
 
 ```kotlin
-val client = TileClient { source, key -> http.get(source.url(key)).body<ByteArray>() }
+val client = TileClient { source, key ->
+    http.get(source.url(key)).takeIf { it.status.isSuccess() }?.body<ByteArray>()
+}
 ```
 
 `source.fetch(client, key)` is the same call the other way round, for code that writes its own layer.
@@ -59,12 +61,14 @@ val client = TileClient { source, key -> http.get(source.url(key)).body<ByteArra
 
 ## Caching
 
-Caching is the app's choice. [wayfinder-cache](Wayfinder-Cache) (`com.oddlyclever:wayfinder-cache`) fits in front of a client without translation, since its stores are keyed by source and tile too:
+Caching is the app's choice. [wayfinder-cache](Wayfinder-Cache) (`com.oddlyclever.wayfinder:wayfinder-cache`) fits in front of a client without translation, since its stores are keyed by source and tile too:
 
 ```kotlin
 val store = FileTileStore(FileSystem.SYSTEM, cacheDir / "tiles", maxBytes = 200L * 1024 * 1024)
 val client = TileClient { source, key ->
-    cached(store, source.id, CacheMode.CacheFirst) { k -> http.get(source.url(k)).body<ByteArray>() }(key)
+    cached(store, source.id, CacheMode.CacheFirst) { k ->
+        http.get(source.url(k)).takeIf { it.status.isSuccess() }?.body<ByteArray>()
+    }(key)
 }
 ```
 

@@ -36,8 +36,11 @@ kotlin {
             jvmTarget.set(JvmTarget.fromTarget(libs.versions.javaVersion.get()))
         }
 
-        // Reading Credential Manager's exceptions is plain Kotlin, so it is tested on the host.
-        withHostTest {}
+        // Reading Credential Manager's exceptions is plain Kotlin, so it is tested on the host. Its request option fills a
+        // Bundle before it checks the text, and the host's stub Bundle throws unless told to return defaults.
+        withHostTest {
+            isReturnDefaultValues = true
+        }
     }
 
     js {

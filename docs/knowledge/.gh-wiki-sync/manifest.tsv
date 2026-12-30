@@ -1,4 +1,8 @@
 README.md	Home
+addressinput-compose/README.md	Addressinput-Compose
+addressinput/README.md	Addressinput
+composables/README.md	Composables
+decisions/ADR-0023-one-maven-group-per-module-family.md	Decisions-One-Maven-Group-Per-Module-Family
 decisions/README.md	Decisions
 guides/README.md	Guides
 h3spatial/ADR-0002-ubers-own-h3-on-every-target-at-one-release.md	H3spatial-Ubers-Own-H3-On-Every-Target-At-One-Release
@@ -40,7 +44,7 @@ reference/README.md	Reference
 requirements/README.md	Requirements
 research/README.md	Research
 specifications/README.md	Specifications
-sundries-compose/README.md	Sundries-Compose
+wallet/README.md	Wallet
 wayfinder-cache/README.md	Wayfinder-Cache
 wayfinder-frame/ADR-0017-frame-layers-and-projection-live-in-the-base-module.md	Wayfinder-Frame-Frame-Layers-And-Projection-Live-In-The-Base-Module
 wayfinder-frame/DOC-0031-rendering-a-map-image.md	Wayfinder-Frame-Rendering-A-Map-Image
@@ -50,6 +54,7 @@ wayfinder-frame/DOC-0034-encoding-png-and-webp.md	Wayfinder-Frame-Encoding-Png-A
 wayfinder-frame/DOC-0035-platform-notes.md	Wayfinder-Frame-Platform-Notes
 wayfinder-frame/README.md	Wayfinder-Frame
 wayfinder-geojson/ADR-0018-geojson-comes-in-as-text-and-is-fetched-by-the-app.md	Wayfinder-Geojson-Geojson-Comes-In-As-Text-And-Is-Fetched-By-The-App
+wayfinder-geojson/ADR-0022-the-geojson-model-is-aughtone-types.md	Wayfinder-Geojson-The-Geojson-Model-Is-Aughtone-Types
 wayfinder-geojson/DOC-0036-drawing-geojson-on-a-map.md	Wayfinder-Geojson-Drawing-Geojson-On-A-Map
 wayfinder-geojson/DOC-0037-parsing-and-loading-geojson.md	Wayfinder-Geojson-Parsing-And-Loading-Geojson
 wayfinder-geojson/README.md	Wayfinder-Geojson

@@ -14,7 +14,7 @@ description: >-
   are com.oddlyclever.wayfinder:wayfinder-raster.
 license: Apache-2.0
 metadata:
-  version: "0.0.10"
+  version: "0.0.11"
   repository: https://github.com/oddlyclever/capabilities
 ---
 
@@ -85,11 +85,13 @@ val layer = vectorFrameLayer(streets.zoomRange, style = MapStyles.Dark, names = 
 
 ## What moved, and what it used to be called
 
+This change compiles unchanged and behaves differently:
+
+- **Since 0.0.7, `vectorBasemap` layers from equal arguments are equal.** Before it, each call was a new layer, and one made in a composable lost its tiles at every recomposition.
+
 **The Maven group changed in 0.0.10.** `com.oddlyclever:wayfinder-vector` is now `com.oddlyclever.wayfinder:wayfinder-vector`; the old coordinate has no newer versions. The artifact name, the package and the imports are the same.
 
 `wayfinder-vector` was first released in 0.0.3, so no earlier versions exist, and its API has not changed since.
-
-- **Since 0.0.7, `vectorBasemap` layers from equal arguments are equal.** Before it, each call was a new layer, and one made in a composable lost its tiles at every recomposition.
 
 - **There is no MapLibre or Mapbox style JSON.** A style is a Kotlin `VectorStyle`, and a vector basemap is `vectorBasemap(source, client)`, not a style URL.
 - **There is no device list.** The ground is drawn as paths on the GPU on every device unless the app passes `rasterize = true`.

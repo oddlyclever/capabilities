@@ -10,16 +10,17 @@ description: >-
   instead of a hand-written postal-code regex, a country-to-fields table or a
   list of states. Works on a server as well as in an app, with no UI. Not for
   finding or autocompleting an address, geocoding it, or telling whether it
-  exists; the ready-made Compose form is addressinput-compose.
+  exists; the ready-made Compose form is
+  com.oddlyclever.addressinput:addressinput-compose.
 license: Apache-2.0
 metadata:
-  version: "0.0.10"
+  version: "0.0.11"
   repository: https://github.com/oddlyclever/capabilities
 ---
 
 # addressinput
 
-`com.oddlyclever.addressinput:addressinput`, package `com.oddlyclever.addressinput`. JVM, Android, iOS, JS, wasmJs, macOS arm64, Linux x64 and arm64, Windows x64.
+`com.oddlyclever.addressinput:addressinput`, package `com.oddlyclever.addressinput`. Called from Kotlin only: there is no Swift or JavaScript surface. JVM, Android, iOS, JS, wasmJs, macOS arm64, Linux x64 and arm64, Windows x64.
 
 ## What it solves
 

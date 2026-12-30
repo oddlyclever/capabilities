@@ -8,12 +8,12 @@ description: >-
   the desktop, native macOS, Linux or Windows, or a server, to make a map work from what it has seen when the
   network is down, to keep tiles fresh with a fallback, or to stay within a
   tile service's request quota or usage policy. Wraps any function from a
-  TileKey to bytes, so it also fits wayfinder-headless's tiles function and a
-  map frame's load function. Cache-first, network-first, offline-only and
+  TileKey to bytes, so it also fits the tiles function of
+  com.oddlyclever.wayfinder:wayfinder-headless and a map frame's load function. Cache-first, network-first, offline-only and
   no-cache modes.
 license: Apache-2.0
 metadata:
-  version: "0.0.10"
+  version: "0.0.11"
   repository: https://github.com/oddlyclever/capabilities
 ---
 
@@ -38,19 +38,23 @@ import okio.Path.Companion.toPath
 
 val store = FileTileStore(FileSystem.SYSTEM, cacheDir.toPath() / "tiles", maxBytes = 200L * 1024 * 1024)
 val client = TileClient { source, key ->
-    cached(store, source.id, CacheMode.CacheFirst) { k -> http.get(source.url(k)).body<ByteArray>() }(key)
+    cached(store, source.id, CacheMode.CacheFirst) { k ->
+        http.get(source.url(k)).takeIf { it.status.isSuccess() }?.body<ByteArray>()
+    }(key)
 }
 ```
 
-On the web there is no `FileSystem.SYSTEM`: use `MemoryTileStore(maxBytes)`. On a server, wrap `wayfinder-headless`'s `tiles` function the same way, with a fixed source name.
+On the web there is no `FileSystem.SYSTEM`: use `MemoryTileStore(maxBytes)`. On a server, wrap the `tiles` function of `com.oddlyclever.wayfinder:wayfinder-headless` the same way, with a fixed source name.
 
 ## Invariants and traps
 
 **Name every source differently.** The second argument of `cached` is what keeps one source's tile 14/4824/6159 from answering for another's. Pass `source.id`, and give two `TileSource`s sharing a store different ids. A constant string for every source mixes them silently.
 
+**Return null for a response that is not a success.** Whatever bytes the function given to `cached` returns are kept, so with `CacheFirst` an error page returned as a tile is answered from the store from then on, and that tile stays missing after the server has recovered. Many HTTP clients, Ktor's by default, hand back an error's body without throwing: check the status, as above.
+
 **Make the client and the store once.** A `TileClient` is compared by identity, so one built in a composable makes the map refetch everything on each recomposition, cache or not. Two `FileTileStore`s over one directory each keep their own count and evict each other's files; use one per directory.
 
-**A broken store never shows.** A store that cannot be read is a miss and one that cannot be written is skipped, so a cache in an unwritable directory looks exactly like no cache. Check the directory exists and is writable if tiles keep being fetched.
+**A broken store never shows.** A store that cannot be read is a miss and one that cannot be written is skipped, so a cache in an unwritable directory looks exactly like no cache. Check that the directory is writable if tiles keep being fetched; the store creates it when it is missing.
 
 **It is not offline maps.** Nothing downloads an area ahead of time, and `FileTileStore` evicts the least recently used tiles once it is over `maxBytes`, from a directory the operating system may clear. Tiles that must stay go in a separate store with room for them, outside the cache directory. Many tile services limit bulk downloading; check their terms.
 
@@ -62,7 +66,7 @@ On the web there is no `FileSystem.SYSTEM`: use `MemoryTileStore(maxBytes)`. On 
 
 **The Maven group changed in 0.0.10.** `com.oddlyclever:wayfinder-cache` is now `com.oddlyclever.wayfinder:wayfinder-cache`; the old coordinate has no newer versions. The artifact name, the package and the imports are the same.
 
-New in 0.0.7. It is map-view's `map-view-cache` 0.3.0 (`com.coderwise.libs.mapview.cache`), moved into `com.oddlyclever.wayfinder.cache`. Code written against map-view-cache changes its imports and nothing else, except `tileUrl`, which is gone: build URLs with wayfinder's `TileSource.url(key)`.
+New in 0.0.7. It is map-view's `map-view-cache` (`com.coderwise.libs.mapview.cache`), moved into `com.oddlyclever.wayfinder.cache`. Code written against map-view-cache changes its imports and nothing else, except `tileUrl`, which is gone: build URLs with wayfinder's `TileSource.url(key)`.
 
 ## What it is not for
 

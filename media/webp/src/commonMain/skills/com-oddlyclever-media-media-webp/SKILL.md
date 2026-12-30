@@ -15,7 +15,7 @@ description: >-
   or URI, downsizing or choosing JPEG or PNG, see com.oddlyclever.media:media-image.
 license: Apache-2.0
 metadata:
-  version: "0.0.10"
+  version: "0.0.11"
   repository: https://github.com/oddlyclever/capabilities
 ---
 
@@ -84,13 +84,13 @@ For a WebP from somewhere else, `webp.withWebpMetadata(metadata)` rewrites only 
 
 **On iOS and the other native targets, a second static libwebp in the same binary can clash at link time,** for instance one carried by an image library's WebP coder. On Android this library's native code exports only its JNI entry point, and its keep rule for R8 is published with it, so a second libwebp in an Android app does not clash and minification needs nothing from the app.
 
-**`ByteArray.decodeWebp()` is Kotlin/Native only, and still WebP only.** It exists on `iosArm64`, `iosSimulatorArm64`, `macosArm64`, `linuxX64`, `linuxArm64` and `mingwX64`, and is not provided on JVM, Android, JS or wasmJs yet. It returns straight (unpremultiplied) RGBA pixels in R, G, B, A order for lossy, lossless, alpha and metadata-carrying still WebP images, and throws `WebpException` on empty, non-WebP, corrupt, truncated or animated WebP bytes (`libwebp`'s `demux` library is not vendored).
+**`ByteArray.decodeWebp()` is Kotlin/Native only, and still WebP only.** It exists on `iosArm64`, `iosSimulatorArm64`, `macosArm64`, `linuxX64`, `linuxArm64` and `mingwX64`, and is not provided on JVM, Android, JS or wasmJs yet. It returns straight (unpremultiplied) RGBA pixels in R, G, B, A order for lossy, lossless, alpha and metadata-carrying still WebP images, and throws `WebpException` on empty, non-WebP, corrupt, truncated or animated WebP bytes.
 
 ## What moved, and what it used to be called
 
 **The Maven group changed in 0.0.10.** `com.oddlyclever:media-webp` is now `com.oddlyclever.media:media-webp`; the old coordinate has no newer versions. The artifact name, the package and the imports are the same.
 
-`media-webp` was first released in 0.0.3, and its API has only grown since, so code written for an earlier version still compiles. `ByteArray.decodeWebp()` came in 0.0.10: in 0.0.9 and earlier the module only encodes, and the call is an unresolved reference. Before 0.0.3 it was built only from source, as the `:webp` module with package `com.oddlyclever.webp`, and never published under that name; imports of `com.oddlyclever.webp` are now `com.oddlyclever.media.webp`.
+`media-webp` was first released in 0.0.3, and its API has only grown since, so code written for an earlier version still compiles. `ByteArray.decodeWebp()` came in 0.0.10: in 0.0.9 and earlier the module only encodes, and the call is an unresolved reference.
 
 The shapes an agent is likely to guess instead do not exist here:
 
