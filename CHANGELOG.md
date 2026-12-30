@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Ver
 
 ## [Unreleased]
 
+### Fixed
+
+- **`wallet`**: `CredentialManagerWallet` answers `Failed` for a request that is empty or not a JSON object. It threw Credential Manager's `IllegalArgumentException`, though every outcome is meant to be a `WalletResult`.
+
 ### Removed
 
 - **`kewah`** is now a part of [kgit](https://github.com/oddlyclever/kgit), the only library that used it. **Source-incompatible:** the dependency `com.oddlyclever.kewah:kewah` becomes `com.oddlyclever.kgit:kgit-ewah`, imports from `com.oddlyclever.kewah` become `com.oddlyclever.kgit.ewah`, and `KewahException` becomes `EwahException`. Nothing else in it changed.

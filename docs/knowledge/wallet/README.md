@@ -18,6 +18,7 @@ The full documentation of [`wallet`](../../../wallet/README.md): one call that a
 | The user dismissed the sheet | `GetCredentialCancellationException` | `NotAllowedError` | `Declined` |
 | The wallet held nothing that answers | `NoCredentialException` | `NotAllowedError`, as browsers do not say | `NoCredential` on Android, `Declined` in a browser |
 | No wallet or provider | `GetCredentialUnsupportedException`, `GetCredentialProviderConfigurationException` | no `DigitalCredential`, or `NotSupportedError` | `NotSupported` |
+| The request is not a JSON object | `IllegalArgumentException` from `GetDigitalCredentialOption`, before any sheet | `SyntaxError` for text that is not JSON | `Failed`, keeping the error |
 | Anything else | any other `GetCredentialException` | any other error | `Failed`, keeping the error |
 
 The request and the response are JSON text. On both platforms the response is `{"protocol":…,"data":…}`: Credential Manager's `credentialJson` on Android, and the browser's `DigitalCredential` written out as JSON on the web.

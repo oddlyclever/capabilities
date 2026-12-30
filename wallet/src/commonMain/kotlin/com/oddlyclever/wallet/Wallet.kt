@@ -20,6 +20,7 @@ public fun interface Wallet {
      * @param requestJson a Digital Credentials request, `{"requests":[{"protocol":…,"data":…}, …]}`, offering one or
      *   more protocols, of which the wallet answers one.
      * @return what came of it. Every outcome is a [WalletResult]; only cancellation of the calling coroutine throws.
+     *   Text a platform cannot read as a request is a [WalletResult.Failed].
      */
     public suspend fun request(requestJson: String): WalletResult
 }

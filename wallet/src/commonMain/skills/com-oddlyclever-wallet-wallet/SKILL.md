@@ -55,18 +55,20 @@ when (val result = wallet.request(requestJson)) {
 }
 ```
 
-## Mistakes that compile
+## Invariants and traps
 
 - **Parsing or re-encoding the request or the response.** Both are the verifier's: the response is often encrypted to it, and re-encoding the request can change what the wallet shows. Pass the text through.
 - **Holding an `Activity` in the lambda given to `CredentialManagerWallet`.** Return the one in front when called, or null; a captured activity outlives itself.
 - **Calling `BrowserWallet.request` outside a user gesture,** such as on page load. The browser refuses it, and the refusal reads as `Failed` or `Declined`.
 - **Treating `Declined` on the web as the user saying no.** Browsers answer the same way when the wallet had nothing to share, so a page cannot learn what a user holds.
-- **Catching exceptions around `request`.** Every outcome is a `WalletResult`; only coroutine cancellation throws, and that should propagate.
+- **Catching exceptions around `request`.** Every outcome is a `WalletResult`, a request that is not JSON included, which is `Failed`; only coroutine cancellation throws, and that should propagate.
 - **Leaving out `androidx.credentials:credentials-play-services-auth`.** On a device whose Credential Manager comes from Google Play services, every request without it is `NotSupported`, which looks like a device with no wallet. The app brings it, not this library.
 
 ## What moved, and what it used to be called
 
-This is the first release, in 0.0.10, so nothing has. The call is `Wallet.request(requestJson)`, and the platforms' own types, such as `GetDigitalCredentialOption` and the browser's `DigitalCredential`, do not appear in its API. There is no `expect` class or factory that picks the wallet for the platform.
+**After 0.0.10, a request that is empty or not a JSON object is `Failed` on Android.** In 0.0.10, the first release, `CredentialManagerWallet` threw `IllegalArgumentException` for it. Nothing has been renamed or moved.
+
+The call is `Wallet.request(requestJson)`, and the platforms' own types, such as `GetDigitalCredentialOption` and the browser's `DigitalCredential`, do not appear in its API. There is no `expect` class or factory that picks the wallet for the platform.
 
 ## What it is not for
 
