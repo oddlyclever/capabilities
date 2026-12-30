@@ -1,6 +1,6 @@
 # Capabilities
 
-Independent, composable Kotlin Multiplatform libraries, one capability each: maps, spatial indexing, image and WebP encoding, postal addresses, compressed bitmaps, and the platform plumbing they share. Each is a small library you depend on, not code you copy, and none knows anything about the app that uses it.
+Independent, composable Kotlin Multiplatform libraries, one capability each: maps, spatial indexing, image and WebP encoding, postal addresses, digital credentials, and the platform plumbing they share. Each is a small library you depend on, not code you copy, and none knows anything about the app that uses it.
 
 Every module's coordinates are `com.oddlyclever.<family>:<artifactId>`: a family's group, and an artifactId that names the family first, such as `com.oddlyclever.media:media-webp` or `com.oddlyclever.wayfinder:wayfinder-raster`. A module in no family is a family of one, `com.oddlyclever.platform:platform`. Every module builds for the same targets:
 
@@ -55,7 +55,7 @@ Some modules also build for native desktop, for command-line tools and desktop a
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation("com.oddlyclever.example:example:0.0.10")
+            implementation("com.oddlyclever.example:example:0.0.11")
         }
     }
 }

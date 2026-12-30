@@ -9,7 +9,7 @@ The Compose Multiplatform parts every app ends up writing for itself: text that 
 ## Install
 
 ```kotlin
-implementation("com.oddlyclever.composables:composables:0.0.10")
+implementation("com.oddlyclever.composables:composables:0.0.11")
 ```
 
 There is nothing to set up and no dependency-injection container.

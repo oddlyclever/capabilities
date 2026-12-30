@@ -14,7 +14,7 @@ description: >-
   com.oddlyclever.addressinput:addressinput-compose.
 license: Apache-2.0
 metadata:
-  version: "0.0.10"
+  version: "0.0.11"
   repository: https://github.com/oddlyclever/capabilities
 ---
 
